@@ -4,9 +4,20 @@ import math, random
 from PIL import Image, ImageDraw
 from models import shade, hexc
 
-N = 32
-SS = 4
-RAMP = (-0.48, -0.24, 0.0, 0.2, 0.42)
+N = 16
+SS = 8
+U = N * SS / 32          # drawing coordinates stay in a 32-unit space
+RAMP = (-0.42, -0.18, 0.06, 0.3)
+
+
+def jappa(c):
+    """Pull colours toward the muted vanilla (Jappa) palette: less saturation, no pure extremes."""
+    import colorsys
+    h, l, sat = colorsys.rgb_to_hls(*(v / 255 for v in c[:3]))
+    sat *= 0.78
+    l = 0.12 + l * 0.8
+    r, g, b = colorsys.hls_to_rgb(h, l, sat)
+    return (int(r * 255), int(g * 255), int(b * 255))
 
 
 def q(k):
@@ -36,22 +47,26 @@ class Icon:
 
     def add(self, mask, col, kind="metal", **kw):
         if isinstance(col, str): col = hexc(col)
+        col = jappa(col)
+        if "center" in kw: kw["center"] = (kw["center"][0] / 2, kw["center"][1] / 2)
+        kw["glint"] = [(int(x / 2), int(y / 2)) for x, y in kw.get("glint", [])]
         self.layers.append((mask, col, kind, kw))
         return mask
 
     def poly(self, pts, col, kind="metal", **kw):
-        return self.add(self._mask(lambda d, s: d.polygon([(x * s, y * s) for x, y in pts], fill=255)), col, kind, **kw)
+        return self.add(self._mask(lambda d, s: d.polygon([(x * U, y * U) for x, y in pts], fill=255)), col, kind, **kw)
 
     def line(self, pts, width, col, kind="metal", **kw):
         def f(d, s):
-            d.line([(x * s, y * s) for x, y in pts], fill=255, width=int(width * s), joint="curve")
+            wpx = max(width * U, SS * 1.05)
+            d.line([(x * U, y * U) for x, y in pts], fill=255, width=int(wpx), joint="curve")
             for x, y in (pts[0], pts[-1]):
-                r = width * s / 2
-                d.ellipse((x * s - r, y * s - r, x * s + r, y * s + r), fill=255)
+                r = wpx / 2
+                d.ellipse((x * U - r, y * U - r, x * U + r, y * U + r), fill=255)
         return self.add(self._mask(f), col, kind, **kw)
 
     def ellipse(self, cx, cy, rx, ry, col, kind="metal", **kw):
-        return self.add(self._mask(lambda d, s: d.ellipse(((cx - rx) * s, (cy - ry) * s, (cx + rx) * s, (cy + ry) * s), fill=255)), col, kind, **kw)
+        return self.add(self._mask(lambda d, s: d.ellipse(((cx - max(rx, 1.1)) * U, (cy - max(ry, 1.1)) * U, (cx + max(rx, 1.1)) * U, (cy + max(ry, 1.1)) * U), fill=255)), col, kind, **kw)
 
     def arc(self, cx, cy, r, a0, a1, width, col, kind="metal", steps=24, **kw):
         pts = [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / steps)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / steps)))
@@ -59,7 +74,7 @@ class Icon:
         return self.line(pts, width, col, kind, **kw)
 
     def pixels(self, pts, col, kind="flat", **kw):
-        return self.add(set(pts), col, kind, **kw)
+        return self.add({(int(x / 2), int(y / 2)) for x, y in pts}, col, kind, **kw)
 
     # ------------------------------------------------------------ shading
     def render(self):
@@ -77,15 +92,14 @@ class Icon:
                 lit = (not inside(x - 1, y)) + (not inside(x, y - 1)) + 0.5 * (not inside(x - 1, y - 1))
                 dark = (not inside(x + 1, y)) + (not inside(x, y + 1)) + 0.5 * (not inside(x + 1, y + 1))
                 k = 0.17 * lit - 0.2 * dark + kw.get("k", 0.0)
-                k += 0.10 - 0.20 * (x + y) / (2 * N)          # global top-left light
+                k += 0.08 - 0.18 * (x + y) / (2 * N)          # global top-left light
                 if kind in ("metal", "gold"):
                     if axis:
                         ax, ay = axis
                         # perpendicular offset from the part's centre line -> sharp ridge (fuller)
                         cx, cy = kw.get("center", (16, 16))
                         perp = (x - cx) * -ay + (y - cy) * ax
-                        k += 0.22 if abs(perp) < 0.6 else (0.08 if perp < 0 else -0.12)
-                    if self.rnd.random() < 0.03: k += 0.15
+                        k += 0.2 if abs(perp) < 0.5 else (0.06 if perp < 0 else -0.14)
                 elif kind == "gem":
                     cx, cy = kw.get("center", (x, y))
                     k += 0.3 if (x - cx) + (y - cy) < -1 else (-0.25 if (x - cx) + (y - cy) > 1 else 0.05)
@@ -103,9 +117,9 @@ class Icon:
                     k += -0.08 if (x + y) % 2 else 0.04
                 elif kind == "glow":
                     cx, cy = kw.get("center", (x, y))
-                    k += 0.35 - 0.12 * math.hypot(x - cx, y - cy)
+                    k += 0.35 - 0.22 * math.hypot(x - cx, y - cy)
                 elif kind == "organic":
-                    k += (self.rnd.random() - 0.5) * 0.2
+                    k += (self.rnd.random() - 0.5) * 0.12
                 elif kind == "crystal":
                     k += 0.28 if (x - y) % 4 == 0 else (-0.12 if (x - y) % 4 == 2 else 0.04)
                 elif kind == "fur":
@@ -125,7 +139,7 @@ class Icon:
         # glints
         for li, (mask, col, kind, kw) in enumerate(self.layers):
             for gx, gy in kw.get("glint", []):
-                if (gx, gy) in mask: img.putpixel((gx, gy), (255, 255, 255, 255))
+                if (gx, gy) in mask and owner.get((gx, gy)) == li: img.putpixel((gx, gy), shade(col, 0.5) + (255,))
         # selective outline: darker, hue-shifted version of the neighbour, lighter on the lit side
         out = img.copy()
         for y in range(N):
@@ -138,7 +152,7 @@ class Icon:
                         if p[3]: nb.append((p, lit))
                 if nb:
                     (p, lit) = nb[0]
-                    out.putpixel((x, y), shade(p[:3], -0.62 if lit else -0.72) + (255,))
+                    out.putpixel((x, y), shade(p[:3], -0.55 if lit else -0.62) + (255,))
         return out
 
 
@@ -189,7 +203,7 @@ def draw_katana(ic, pal): blade_item(ic, pal, 1.1, 2.6, 4.5, curve=-1.6, gem=Fal
 
 def draw_axe(ic, pal, big=False):
     h, m, j = C(pal, "grip", "#5a3a20"), C(pal, "blade", "#c8c8d0"), C(pal, "gem", "#ff3040")
-    ic.line([(6, 28), (23, 8)], 2.6, "#6a4a2a" if h == "#2a1a1a" else h, "wood", axis=(0.65, -0.76))
+    ic.line([(6, 28), (23, 8)], 2.6, "#896727", "wood", axis=(0.65, -0.76))
     s = 1.25 if big else 1.0
     ic.poly([(19, 9), (19 + 5 * s, 2), (28 + 2 * s, 7 - s), (30, 14 + 2 * s), (24 + s, 17 + 2 * s), (21, 13)], m, "metal",
             axis=(0.6, 0.8), center=(25, 10), glint=[(27, 8)])
@@ -201,7 +215,7 @@ def draw_big_axe(ic, pal): draw_axe(ic, pal, True)
 
 def draw_pickaxe(ic, pal):
     h, m, j = C(pal, "grip", "#5a3a20"), C(pal, "blade", "#c8c8d0"), C(pal, "gem", "#b37bff")
-    ic.line([(6, 28), (22, 8)], 2.6, "#6a4a2a" if h in ("#2a1a1a", "#2a2a4a") else h, "wood", axis=(0.62, -0.78))
+    ic.line([(6, 28), (22, 8)], 2.6, "#896727", "wood", axis=(0.62, -0.78))
     ic.arc(30, 30, 25, 196, 254, 3.2, m, "metal", axis=(0.7, -0.7), center=(13, 7), glint=[(14, 5)])
     ic.ellipse(21.5, 8.5, 1.6, 1.6, j, "gem", center=(21.5, 8.5))
 
