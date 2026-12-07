@@ -45,7 +45,7 @@ public final class MiniBosses {
 				double a = self.getRandom().nextDouble() * Math.PI * 2, r = 1 + self.getRandom().nextDouble() * 3;
 				Vec3 p = target.position().add(Math.cos(a) * r, 0, Math.sin(a) * r);
 				line(level, p.add(0, 12, 0), p, ParticleTypes.END_ROD);
-				fx(level, ParticleTypes.FLASH, p.x, p.y + 0.2, p.z, 1, 0, 0, 0, 0);
+				fx(level, ParticleTypes.EXPLOSION, p.x, p.y + 0.2, p.z, 1, 0, 0, 0, 0);
 				hurtArea(self, level, p, 1.8, damage, 0.3, MobEffects.GLOWING, 100, 0);
 			}
 			sound(level, self, SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, 2.0f, 0.8f);
@@ -182,7 +182,7 @@ public final class MiniBosses {
 			a.add(Ability.of(180, 0, 14, starfall(5, 7)).anim(ACTION_ROAR).delay(120));
 			a.add(Ability.of(130, 0, 5, shardRing(10, 3.5, 7, dust(0xA8D8FF, 1.6f), MobEffects.SLOWNESS)).anim(ACTION_SLAM));
 			a.add(Ability.of(200, 0, 14, lightning()).anim(ACTION_CAST).enragedOnly());
-			a.add(Ability.of(400, 0, 14, heal(30, ParticleTypes.END_ROD)).enragedOnly());
+			a.add(Ability.of(400, 0, 14, Abilities.heal(30, ParticleTypes.END_ROD)).enragedOnly());
 		}
 
 		@Override
