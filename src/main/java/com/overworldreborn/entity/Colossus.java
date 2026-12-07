@@ -68,6 +68,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("misc.idle");
 	private static final RawAnimation WALK = RawAnimation.begin().thenLoop("move.walk");
+	private static final RawAnimation LEGS = RawAnimation.begin().thenLoop("legs.walk");
 	private static final RawAnimation DEATH = RawAnimation.begin().thenPlayAndHold("misc.death");
 	private static final int PURPLE = 0xB040FF;
 
@@ -702,11 +703,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
 		controllers.add(new AnimationController<Colossus>("main", 6, test -> {
 					if (this.isDeadOrDying()) return test.setAndContinue(DEATH);
-					double dx = this.getX() - this.xo, dz = this.getZ() - this.zo;
-					double v = Math.sqrt(dx * dx + dz * dz);
-					boolean moving = this.entityData.get(WALKING);
-					test.setControllerSpeed(moving ? (float) Mth.clamp(v / 0.11, 0.8, 2.0) : 1.0f);
-					return test.setAndContinue(moving ? WALK : IDLE);
+					return test.setAndContinue(this.entityData.get(WALKING) ? WALK : IDLE);
 				})
 						.triggerableAnim("sweep", RawAnimation.begin().thenPlay("attack.sweep"))
 						.triggerableAnim("stomp", RawAnimation.begin().thenPlay("attack.stomp"))
@@ -719,8 +716,25 @@ public class Colossus extends RebornBoss implements GeoEntity {
 						.triggerableAnim("stagger", RawAnimation.begin().thenPlay("misc.stagger"))
 						.triggerableAnim("charge", RawAnimation.begin().thenPlay("attack.charge"))
 						.triggerableAnim("phase", RawAnimation.begin().thenPlay("misc.phase_transition")),
+				// legs step whenever the body actually moves (also while attacking), speed matched to ground speed
+				new AnimationController<Colossus>("legs", 4, test -> {
+					if (this.isDeadOrDying()) return PlayState.STOP;
+					double v = this.clientSpeed();
+					if (v < 0.015 && !this.entityData.get(WALKING)) return PlayState.STOP;
+					test.setControllerSpeed((float) Mth.clamp(v / 0.1, 0.8, 2.2));
+					return test.setAndContinue(LEGS);
+				}),
 				new AnimationController<Colossus>("hurt", 0, test -> PlayState.STOP)
 						.triggerableAnim("hurt", RawAnimation.begin().thenPlay("misc.hurt")));
+	}
+
+	private double smoothedSpeed;
+
+	/** Horizontal ground speed in blocks/tick, smoothed (works on the client from interpolated positions). */
+	private double clientSpeed() {
+		double dx = this.getX() - this.xo, dz = this.getZ() - this.zo;
+		this.smoothedSpeed = this.smoothedSpeed * 0.7 + Math.sqrt(dx * dx + dz * dz) * 0.3;
+		return this.smoothedSpeed;
 	}
 
 	@Override

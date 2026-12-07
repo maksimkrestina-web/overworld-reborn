@@ -189,7 +189,9 @@ def write_animations():
         "head": {"rotation": [-6, sin(W, -4), 0]},
         "cape1": {"rotation": [f"12+{sin(2 * W, 4)}", 0, 0]}, "cape2": {"rotation": [f"8+{sin(2 * W, 5, 40)}", 0, 0]},
         "cape3": {"rotation": [f"6+{sin(2 * W, 6, 80)}", 0, 0]}})
+    legs = {k: walk.pop(k) for k in ("leg_l", "leg_r", "shin_l", "shin_r", "foot_l", "foot_r")}
     A["move.walk"] = {"loop": True, "animation_length": 1.0, "bones": walk}
+    A["legs.walk"] = {"loop": True, "animation_length": 1.0, "bones": legs}
     A["attack.sweep"] = {"animation_length": 1.25, "bones": {
         "shoulder_r": {"rotation": kf([(0, [0, 0, 0]), (0.45, [-60, -35, -50]), (0.62, [-95, 55, -10]), (0.9, [-40, 30, 0]), (1.25, [0, 0, 0])])},
         "forearm_r": {"rotation": kf([(0, [0, 0, 0]), (0.45, [-50, 0, 0]), (0.62, [-10, 0, 0]), (1.25, [0, 0, 0])])},
