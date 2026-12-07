@@ -47,6 +47,7 @@ public class SpecRenderer<E extends Mob> extends MobRenderer<E, SpecRenderState,
 
 	@Override
 	protected void scale(SpecRenderState state, PoseStack poseStack) {
-		poseStack.scale(this.modelScale, this.modelScale, this.modelScale);
+		float s = state.isBaby ? this.modelScale * 0.5f : this.modelScale;
+		poseStack.scale(s, s, s);
 	}
 }

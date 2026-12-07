@@ -113,7 +113,9 @@
    "overworld_reborn:marsh_fireflies",
    "overworld_reborn:marsh_lilies",
    "overworld_reborn:marsh_mushroom_patches",
-   "overworld_reborn:marsh_grass"
+   "overworld_reborn:marsh_grass",
+   "overworld_reborn:deco_bush",
+   "overworld_reborn:deco_firefly_bush"
   ],
   [
    "minecraft:freeze_top_layer"
@@ -149,6 +151,12 @@
     "weight": 4,
     "minCount": 2,
     "maxCount": 3
+   },
+   {
+    "type": "overworld_reborn:bog_capybara",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 4
    }
   ],
   "misc": [],

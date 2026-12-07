@@ -3,6 +3,7 @@ import json, os, re, sys, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 from content import ITEMS, ENTITIES, BIOME_NAMES, P
 import sprites
+import armor as armor_painter
 import models
 from PIL import Image
 
@@ -12,7 +13,7 @@ ASSETS = f"{RES}/assets/overworld_reborn"
 JAVA = f"{ROOT}/src/main/java/com/overworldreborn"
 CJAVA = f"{ROOT}/src/client/java/com/overworldreborn/client"
 
-for d in ("textures/item", "textures/entity", "models/item", "items", "reborn_models", "lang"):
+for d in ("textures/item", "textures/entity", "models/item", "items", "reborn_models", "lang", "equipment"):
     p = f"{ASSETS}/{d}"
     if os.path.exists(p):
         shutil.rmtree(p)
@@ -23,6 +24,11 @@ def wjson(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
+
+
+def sprites_hex(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
 def const(s):
@@ -105,7 +111,8 @@ for it in ITEMS:
     elif kind == "pickaxe":
         props.append(f".pickaxe(ToolMaterial.{it['mat']}, 1.0f, -2.8f)")
     elif kind == "armor":
-        props.append(f".humanoidArmor(ArmorMaterials.{it['mat']}, ArmorType.{it['piece']})")
+        dur = {"DIAMOND": 33, "IRON": 18, "GOLD": 20, "LEATHER": 12, "NETHERITE": 37}[it["mat"]]
+        props.append(f'.humanoidArmor(armor("{iid}", {dur}), ArmorType.{it["piece"]})')
     elif kind == "bow":
         props.append(".durability(500).enchantable(1)")
     elif kind in ("relic", "charm", "totem"):
@@ -115,8 +122,6 @@ for it in ITEMS:
     if kind != "material":
         props.append(f".rarity(Rarity.{it.get('rarity', 'RARE')})")
         props.append(f'.component(DataComponents.LORE, lore("{iid}", {nfl}, {len(ab)}, {len(dr)}))')
-    if it.get("dye"):
-        props.append(f".component(DataComponents.DYED_COLOR, new DyedItemColor({it['dye']}))")
     if kind == "totem":
         props.append(".component(DataComponents.DEATH_PROTECTION, DeathProtection.TOTEM_OF_UNDYING)")
     if kind in ("relic", "charm", "totem") or it.get("rarity") == "EPIC":
@@ -135,6 +140,18 @@ for it in ITEMS:
     # sprite + models
     pal = it["pal"] if isinstance(it["pal"], dict) else P[it["pal"]]
     sprites.render(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png")
+    if kind == "armor":
+        style = {"crown": "crown", "mask": "mask"}.get(it["shape"], "plate")
+        style = {"smith_apron": "apron", "beastfolk_cloak": "cloak", "yeti_fur_boots": "fur"}.get(iid, style)
+        mat = {"beastfolk_cloak": "cloth", "smith_apron": "cloth", "tracker_boots": "cloth", "yeti_fur_boots": "fur",
+               "elder_bark_chestplate": "bark"}.get(iid, "metal")
+        main = pal.get("blade", "#888888")
+        trim = pal.get("guard") or "#%02x%02x%02x" % tuple(max(0, int(c * 0.6)) for c in sprites_hex(main))
+        img = armor_painter.paint_armor(it["piece"], main, trim, pal.get("gem", main), mat, style, hash(iid) % 999)
+        layer = "humanoid_leggings" if it["piece"] == "LEGGINGS" else "humanoid"
+        os.makedirs(f"{ASSETS}/textures/entity/equipment/{layer}", exist_ok=True)
+        img.save(f"{ASSETS}/textures/entity/equipment/{layer}/{iid}.png")
+        wjson(f"{ASSETS}/equipment/{iid}.json", {"layers": {layer: [{"texture": f"overworld_reborn:{iid}"}]}})
     parent = "minecraft:item/handheld" if kind in ("sword", "axe", "pickaxe", "hoe", "relic_sword") or it["shape"] in ("staff",) else "minecraft:item/generated"
     wjson(f"{ASSETS}/models/item/{iid}.json", {"parent": parent, "textures": {"layer0": f"overworld_reborn:item/{iid}"}})
     wjson(f"{ASSETS}/items/{iid}.json", {"model": {"type": "minecraft:model", "model": f"overworld_reborn:item/{iid}"}})
@@ -149,7 +166,7 @@ for e in ENTITIES:
     w, h = e["size"]
     fire = "true" if e.get("fire") else "false"
     if e["cat"] == "creature":
-        java_entities.append(f'\tpublic static final EntityType<{cls}> {const(eid)} = creature("{eid}", {cls}::new, {cls}::createAttributes, {w}f, {h}f);')
+        java_entities.append(f'\tpublic static final EntityType<{cls}> {const(eid)} = creature("{eid}", {cls}::new, {e.get("attrs", cls + "::createAttributes")}, {w}f, {h}f, {fire});')
     else:
         natural = "true" if e["cat"] == "monster" else "false"
         java_entities.append(f'\tpublic static final EntityType<{cls}> {const(eid)} = monster("{eid}", {cls}::new, {cls}::createAttributes, {w}f, {h}f, {fire}, {natural});')
@@ -180,10 +197,12 @@ ITEMS_JAVA = '''package com.overworldreborn.registry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 
 import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.Beastfolk;
+import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.item.RelicItem;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -208,10 +227,12 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.DeathProtection;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.equipment.ArmorType;
 
 /** Generated by tools/gen_mod.py — do not edit by hand. */
@@ -235,6 +256,12 @@ public final class ModItems {
 			builder.add(m.attribute(), new AttributeModifier(m.id(), m.amount(), m.op()), m.slot());
 		}
 		return builder.build();
+	}
+
+	private static ArmorMaterial armor(String asset, int durability) {
+		return new ArmorMaterial(durability, Map.of(ArmorType.HELMET, 3, ArmorType.CHESTPLATE, 8, ArmorType.LEGGINGS, 6, ArmorType.BOOTS, 3, ArmorType.BODY, 11),
+				15, SoundEvents.ARMOR_EQUIP_IRON, 0.0f, 0.0f, ItemTags.REPAIRS_IRON_ARMOR,
+				ResourceKey.create(EquipmentAssets.ROOT_ID, OverworldReborn.id(asset)));
 	}
 
 	private static ItemLore lore(String id, int flavor, int abilities, int drawbacks) {
@@ -277,6 +304,7 @@ import java.util.function.Supplier;
 
 import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.Beastfolk;
+import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.ModMobs;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
@@ -308,12 +336,13 @@ public final class ModEntities {
 	}
 
 	private static <T extends Mob> EntityType<T> creature(String name, EntityType.EntityFactory<T> factory, Supplier<AttributeSupplier.Builder> attributes,
-														  float width, float height) {
+														  float width, float height, boolean fireImmune) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, OverworldReborn.id(name));
 		EntityType.Builder<T> builder = FabricEntityType.Builder.createMob(factory, MobCategory.CREATURE, mob -> mob
 				.defaultAttributes(attributes)
 				.spawnRestriction(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules))
 				.sized(width, height).clientTrackingRange(10);
+		if (fireImmune) builder = builder.fireImmune();
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
 	}
 
@@ -329,6 +358,7 @@ with open(f"{JAVA}/registry/ModEntities.java", "w") as f:
 CLIENT_JAVA = '''package com.overworldreborn.client;
 
 import com.overworldreborn.entity.Beastfolk;
+import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.registry.ModEntities;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;

@@ -119,6 +119,12 @@
     "maxCount": 1,
     "minCount": 1,
     "weight": 1
+   },
+   {
+    "type": "overworld_reborn:sand_fennec",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 3
    }
   ],
   "misc": [],

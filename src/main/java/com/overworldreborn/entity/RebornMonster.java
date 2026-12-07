@@ -1,5 +1,9 @@
 package com.overworldreborn.entity;
 
+import net.minecraft.sounds.SoundEvents;
+
+import net.minecraft.core.particles.ParticleTypes;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -102,7 +106,7 @@ public abstract class RebornMonster extends Monster {
 				this.cooldowns[i] = Math.max(0, this.cooldowns[i] - speed);
 				continue;
 			}
-			if (used || target == null || !target.isAlive()) {
+			if (used || this.pendingAbility >= 0 || target == null || !target.isAlive()) {
 				continue;
 			}
 			Ability ability = this.abilities.get(i);
@@ -120,12 +124,35 @@ public abstract class RebornMonster extends Monster {
 				this.cooldowns[i] = 20;
 				continue;
 			}
-			if (ability.action.use(this, target, level)) {
-				this.cooldowns[i] = ability.cooldown;
-				this.setAction(ability.animation, 14);
-				used = true;
+			// telegraph: wind up first, strike later (gives the player time to react)
+			this.cooldowns[i] = (int) (ability.cooldown * 1.3f);
+			this.pendingAbility = i;
+			this.pendingTicks = this.windupTicks();
+			this.setAction(ability.animation, this.pendingTicks + 12);
+			level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + this.getBbHeight() + 0.4, this.getZ(), 12, 0.3, 0.2, 0.3, 0.05);
+			this.playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 0.8f, 1.3f);
+			used = true;
+		}
+		if (this.pendingAbility >= 0 && --this.pendingTicks <= 0) {
+			Ability ability = this.abilities.get(this.pendingAbility);
+			this.pendingAbility = -1;
+			if (target != null && target.isAlive() && this.distanceTo(target) <= ability.maxRange + 3) {
+				ability.action.use(this, target, level);
 			}
 		}
+	}
+
+	protected int pendingAbility = -1;
+	protected int pendingTicks;
+
+	/** Ticks between the warning and the hit. */
+	protected int windupTicks() {
+		return 12;
+	}
+
+	/** Multiplier for all area/ability damage of this creature. */
+	public float abilityDamageScale() {
+		return 0.75f;
 	}
 
 	@Override

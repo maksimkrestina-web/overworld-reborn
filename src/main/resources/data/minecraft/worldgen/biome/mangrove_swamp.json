@@ -116,6 +116,12 @@
     "maxCount": 5,
     "minCount": 2,
     "weight": 10
+   },
+   {
+    "type": "overworld_reborn:bog_capybara",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 3
    }
   ],
   "misc": [],

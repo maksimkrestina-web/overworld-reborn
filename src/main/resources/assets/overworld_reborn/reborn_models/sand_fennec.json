@@ -1,0 +1,400 @@
+{
+  "tex": [
+    64,
+    32
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "parent": "",
+      "pivot": [
+        0,
+        16.5,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "sway",
+          "axis": "z",
+          "speed": 0.07,
+          "amp": 0.025
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "from": [
+            -2.5,
+            -2.5,
+            -4.5
+          ],
+          "size": [
+            5,
+            5,
+            9
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pivot": [
+        0,
+        -2.5,
+        -3.5
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "head"
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            14
+          ],
+          "from": [
+            -2.5,
+            -2.0,
+            -4
+          ],
+          "size": [
+            5,
+            4,
+            5
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        },
+        {
+          "uv": [
+            8,
+            23
+          ],
+          "from": [
+            -1.5,
+            0,
+            -6
+          ],
+          "size": [
+            3,
+            2,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        },
+        {
+          "uv": [
+            18,
+            23
+          ],
+          "from": [
+            -0.5,
+            0,
+            -7
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "parent": "",
+      "pivot": [
+        -1.5,
+        19,
+        -2.5
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 0,
+          "amp": 0.8
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            20,
+            14
+          ],
+          "from": [
+            -1.0,
+            0,
+            -1.0
+          ],
+          "size": [
+            2,
+            5,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "parent": "",
+      "pivot": [
+        1.5,
+        19,
+        -2.5
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 1,
+          "amp": 0.8
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            28,
+            14
+          ],
+          "from": [
+            -1.0,
+            0,
+            -1.0
+          ],
+          "size": [
+            2,
+            5,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "leg_br",
+      "parent": "",
+      "pivot": [
+        -1.5,
+        19,
+        2.5
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 1,
+          "amp": 0.8
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            36,
+            14
+          ],
+          "from": [
+            -1.0,
+            0,
+            -1.0
+          ],
+          "size": [
+            2,
+            5,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "leg_bl",
+      "parent": "",
+      "pivot": [
+        1.5,
+        19,
+        2.5
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 0,
+          "amp": 0.8
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            44,
+            14
+          ],
+          "from": [
+            -1.0,
+            0,
+            -1.0
+          ],
+          "size": [
+            2,
+            5,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "ear_-1",
+      "parent": "head",
+      "pivot": [
+        -2,
+        -2,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -0.35
+      ],
+      "anim": [],
+      "cubes": [
+        {
+          "uv": [
+            52,
+            14
+          ],
+          "from": [
+            -1.5,
+            -5,
+            -0.5
+          ],
+          "size": [
+            3,
+            5,
+            1
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "ear_1",
+      "parent": "head",
+      "pivot": [
+        2,
+        -2,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0.35
+      ],
+      "anim": [],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            23
+          ],
+          "from": [
+            -1.5,
+            -5,
+            -0.5
+          ],
+          "size": [
+            3,
+            5,
+            1
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pivot": [
+        0,
+        -1,
+        4.5
+      ],
+      "rot": [
+        0.6,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "tail",
+          "speed": 0.15,
+          "amp": 0.25
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            28,
+            0
+          ],
+          "from": [
+            -1.5,
+            -1.5,
+            0
+          ],
+          "size": [
+            3,
+            3,
+            8
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    }
+  ]
+}

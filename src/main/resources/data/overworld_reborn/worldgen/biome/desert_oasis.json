@@ -93,7 +93,9 @@
    "overworld_reborn:oasis_palms",
    "overworld_reborn:oasis_grass",
    "overworld_reborn:oasis_reeds",
-   "overworld_reborn:oasis_flowers"
+   "overworld_reborn:oasis_flowers",
+   "overworld_reborn:deco_bush",
+   "overworld_reborn:deco_dry_grass"
   ],
   [
    "minecraft:freeze_top_layer"
@@ -135,6 +137,12 @@
     "weight": 3,
     "minCount": 2,
     "maxCount": 3
+   },
+   {
+    "type": "overworld_reborn:sand_fennec",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 4
    }
   ],
   "misc": [],

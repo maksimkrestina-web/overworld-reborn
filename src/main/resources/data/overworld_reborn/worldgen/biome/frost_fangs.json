@@ -138,6 +138,12 @@
     "weight": 4,
     "minCount": 2,
     "maxCount": 4
+   },
+   {
+    "type": "overworld_reborn:snow_hare",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 4
    }
   ],
   "misc": [],

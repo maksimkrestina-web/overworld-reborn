@@ -115,7 +115,13 @@
    "overworld_reborn:forest_leaf_litter",
    "overworld_reborn:forest_bushes",
    "overworld_reborn:forest_tall_grass",
-   "overworld_reborn:forest_fireflies"
+   "overworld_reborn:forest_fireflies",
+   "overworld_reborn:deco_fallen_oak",
+   "overworld_reborn:deco_leaf_litter",
+   "overworld_reborn:deco_bush",
+   "overworld_reborn:deco_wildflowers",
+   "overworld_reborn:deco_berry_bush",
+   "overworld_reborn:deco_firefly_bush"
   ],
   [
    "minecraft:freeze_top_layer"
@@ -187,6 +193,12 @@
     "weight": 2,
     "minCount": 1,
     "maxCount": 2
+   },
+   {
+    "type": "overworld_reborn:forest_deer",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 4
    }
   ],
   "misc": [],

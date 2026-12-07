@@ -28,7 +28,7 @@ public final class Ability {
 		this.action = action;
 		this.cooldown = cooldown;
 		this.minRange = minRange;
-		this.maxRange = maxRange;
+		this.maxRange = Math.min(maxRange, 14.0);
 	}
 
 	public static Ability of(int cooldown, double minRange, double maxRange, Action action) {

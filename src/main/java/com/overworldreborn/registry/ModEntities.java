@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.Beastfolk;
+import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.ModMobs;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
@@ -35,12 +36,13 @@ public final class ModEntities {
 	}
 
 	private static <T extends Mob> EntityType<T> creature(String name, EntityType.EntityFactory<T> factory, Supplier<AttributeSupplier.Builder> attributes,
-														  float width, float height) {
+														  float width, float height, boolean fireImmune) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, OverworldReborn.id(name));
 		EntityType.Builder<T> builder = FabricEntityType.Builder.createMob(factory, MobCategory.CREATURE, mob -> mob
 				.defaultAttributes(attributes)
 				.spawnRestriction(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules))
 				.sized(width, height).clientTrackingRange(10);
+		if (fireImmune) builder = builder.fireImmune();
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
 	}
 
@@ -52,8 +54,15 @@ public final class ModEntities {
 	public static final EntityType<ModMobs.BogLurker> BOG_LURKER = monster("bog_lurker", ModMobs.BogLurker::new, ModMobs.BogLurker::createAttributes, 0.8f, 2.0f, false, true);
 	public static final EntityType<ModMobs.Scarecrow> SCARECROW = monster("scarecrow", ModMobs.Scarecrow::new, ModMobs.Scarecrow::createAttributes, 0.7f, 2.3f, false, true);
 	public static final EntityType<ModMobs.JadeMantis> JADE_MANTIS = monster("jade_mantis", ModMobs.JadeMantis::new, ModMobs.JadeMantis::createAttributes, 0.8f, 1.6f, false, true);
-	public static final EntityType<Beastfolk.Trader> BEASTFOLK = creature("beastfolk", Beastfolk.Trader::new, Beastfolk.Trader::createAttributes, 0.6f, 1.95f);
-	public static final EntityType<Beastfolk.Warrior> BEASTFOLK_WARRIOR = creature("beastfolk_warrior", Beastfolk.Warrior::new, Beastfolk.Warrior::createAttributes, 0.6f, 1.95f);
+	public static final EntityType<Beastfolk.Trader> BEASTFOLK = creature("beastfolk", Beastfolk.Trader::new, Beastfolk.Trader::createAttributes, 0.6f, 1.95f, false);
+	public static final EntityType<Beastfolk.Warrior> BEASTFOLK_WARRIOR = creature("beastfolk_warrior", Beastfolk.Warrior::new, Beastfolk.Warrior::createAttributes, 0.6f, 1.95f, false);
+	public static final EntityType<ModCreatures.Critter> FOREST_DEER = creature("forest_deer", ModCreatures.Critter::new, () -> ModCreatures.attrs(14, 0.28), 0.8f, 1.7f, false);
+	public static final EntityType<ModCreatures.Critter> CRYSTAL_BEETLE = creature("crystal_beetle", ModCreatures.Critter::new, () -> ModCreatures.attrs(10, 0.2), 0.9f, 0.6f, false);
+	public static final EntityType<ModCreatures.Critter> ASH_BOAR = creature("ash_boar", ModCreatures.Critter::new, () -> ModCreatures.attrs(16, 0.25), 0.9f, 0.9f, true);
+	public static final EntityType<ModCreatures.Critter> SNOW_HARE = creature("snow_hare", ModCreatures.Critter::new, () -> ModCreatures.attrs(6, 0.33), 0.45f, 0.55f, false);
+	public static final EntityType<ModCreatures.Critter> SAND_FENNEC = creature("sand_fennec", ModCreatures.Critter::new, () -> ModCreatures.attrs(8, 0.32), 0.5f, 0.6f, false);
+	public static final EntityType<ModCreatures.Critter> BOG_CAPYBARA = creature("bog_capybara", ModCreatures.Critter::new, () -> ModCreatures.attrs(14, 0.22), 0.9f, 0.9f, false);
+	public static final EntityType<ModCreatures.Critter> JADE_RED_PANDA = creature("jade_red_panda", ModCreatures.Critter::new, () -> ModCreatures.attrs(10, 0.25), 0.6f, 0.7f, false);
 	public static final EntityType<ModMobs.AmethystColossus> AMETHYST_COLOSSUS = monster("amethyst_colossus", ModMobs.AmethystColossus::new, ModMobs.AmethystColossus::createAttributes, 2.4f, 4.6f, false, false);
 	public static final EntityType<ModMobs.ElderTreant> ELDER_TREANT = monster("elder_treant", ModMobs.ElderTreant::new, ModMobs.ElderTreant::createAttributes, 2.0f, 5.0f, false, false);
 	public static final EntityType<ModMobs.MagmaTyrant> MAGMA_TYRANT = monster("magma_tyrant", ModMobs.MagmaTyrant::new, ModMobs.MagmaTyrant::createAttributes, 2.2f, 4.4f, true, false);

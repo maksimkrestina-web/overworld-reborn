@@ -73,4 +73,14 @@ public abstract class RebornBoss extends RebornMonster {
 	protected double chaseSpeed() {
 		return 1.0;
 	}
+
+	@Override
+	protected int windupTicks() {
+		return 20;
+	}
+
+	@Override
+	public float abilityDamageScale() {
+		return 0.55f;
+	}
 }

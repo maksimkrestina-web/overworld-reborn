@@ -177,7 +177,7 @@ public final class ModMobs {
 	public static class AmethystColossus extends RebornBoss {
 		public AmethystColossus(EntityType<? extends Monster> type, Level level) { super(type, level, BossEvent.BossBarColor.PURPLE); }
 
-		public static AttributeSupplier.Builder createAttributes() { return stats(320, 14, 0.24, 14, 1.0, 40); }
+		public static AttributeSupplier.Builder createAttributes() { return stats(240, 8, 0.24, 14, 1.0, 40); }
 
 		@Override
 		protected void addAbilities(List<Ability> a) {
@@ -192,7 +192,7 @@ public final class ModMobs {
 	public static class ElderTreant extends RebornBoss {
 		public ElderTreant(EntityType<? extends Monster> type, Level level) { super(type, level, BossEvent.BossBarColor.GREEN); }
 
-		public static AttributeSupplier.Builder createAttributes() { return stats(340, 12, 0.22, 10, 1.0, 40); }
+		public static AttributeSupplier.Builder createAttributes() { return stats(255, 7, 0.22, 10, 1.0, 40); }
 
 		@Override
 		protected void addAbilities(List<Ability> a) {
@@ -208,7 +208,7 @@ public final class ModMobs {
 	public static class MagmaTyrant extends RebornBoss {
 		public MagmaTyrant(EntityType<? extends Monster> type, Level level) { super(type, level, BossEvent.BossBarColor.RED); }
 
-		public static AttributeSupplier.Builder createAttributes() { return stats(320, 14, 0.24, 12, 1.0, 40); }
+		public static AttributeSupplier.Builder createAttributes() { return stats(240, 8, 0.24, 12, 1.0, 40); }
 
 		@Override
 		protected void addAbilities(List<Ability> a) {
@@ -223,7 +223,7 @@ public final class ModMobs {
 	public static class YetiKing extends RebornBoss {
 		public YetiKing(EntityType<? extends Monster> type, Level level) { super(type, level, BossEvent.BossBarColor.BLUE); }
 
-		public static AttributeSupplier.Builder createAttributes() { return stats(340, 15, 0.26, 10, 1.0, 40); }
+		public static AttributeSupplier.Builder createAttributes() { return stats(255, 9, 0.26, 10, 1.0, 40); }
 
 		@Override
 		protected void addAbilities(List<Ability> a) {
@@ -238,7 +238,7 @@ public final class ModMobs {
 	public static class ScorpionQueen extends RebornBoss {
 		public ScorpionQueen(EntityType<? extends Monster> type, Level level) { super(type, level, BossEvent.BossBarColor.YELLOW); }
 
-		public static AttributeSupplier.Builder createAttributes() { return stats(300, 12, 0.3, 12, 1.0, 40); }
+		public static AttributeSupplier.Builder createAttributes() { return stats(225, 7, 0.3, 12, 1.0, 40); }
 
 		@Override
 		protected void addAbilities(List<Ability> a) {
@@ -258,7 +258,7 @@ public final class ModMobs {
 	public static class BogMother extends RebornBoss {
 		public BogMother(EntityType<? extends Monster> type, Level level) { super(type, level, BossEvent.BossBarColor.GREEN); }
 
-		public static AttributeSupplier.Builder createAttributes() { return stats(320, 10, 0.22, 8, 1.0, 40); }
+		public static AttributeSupplier.Builder createAttributes() { return stats(240, 6, 0.22, 8, 1.0, 40); }
 
 		@Override
 		protected void addAbilities(List<Ability> a) {
@@ -274,7 +274,7 @@ public final class ModMobs {
 	public static class PumpkinKing extends RebornBoss {
 		public PumpkinKing(EntityType<? extends Monster> type, Level level) { super(type, level, BossEvent.BossBarColor.YELLOW); }
 
-		public static AttributeSupplier.Builder createAttributes() { return stats(300, 12, 0.28, 10, 1.0, 40); }
+		public static AttributeSupplier.Builder createAttributes() { return stats(225, 7, 0.28, 10, 1.0, 40); }
 
 		@Override
 		protected void addAbilities(List<Ability> a) {
@@ -290,7 +290,7 @@ public final class ModMobs {
 	public static class JadeRonin extends RebornBoss {
 		public JadeRonin(EntityType<? extends Monster> type, Level level) { super(type, level, BossEvent.BossBarColor.GREEN); }
 
-		public static AttributeSupplier.Builder createAttributes() { return stats(280, 16, 0.34, 10, 0.9, 40); }
+		public static AttributeSupplier.Builder createAttributes() { return stats(210, 10, 0.34, 10, 0.9, 40); }
 
 		@Override
 		protected void addAbilities(List<Ability> a) {

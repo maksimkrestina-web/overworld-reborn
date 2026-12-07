@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "overworld_reborn:item/jade_red_panda_spawn_egg"
+  }
+}

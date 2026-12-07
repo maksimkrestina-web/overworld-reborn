@@ -102,7 +102,9 @@
    "overworld_reborn:jade_trees",
    "overworld_reborn:jade_moss",
    "overworld_reborn:jade_ferns",
-   "overworld_reborn:jade_azaleas"
+   "overworld_reborn:jade_azaleas",
+   "overworld_reborn:deco_bush",
+   "overworld_reborn:deco_wildflowers"
   ],
   [
    "minecraft:freeze_top_layer"
@@ -144,6 +146,12 @@
     "weight": 4,
     "minCount": 2,
     "maxCount": 3
+   },
+   {
+    "type": "overworld_reborn:jade_red_panda",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 4
    }
   ],
   "misc": [],

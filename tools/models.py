@@ -78,9 +78,6 @@ class Model:
         return img
 
 
-FACE_LIGHT = {"top": 1.12, "bottom": 0.72, "right": 0.9, "front": 1.0, "left": 0.9, "back": 0.82}
-
-
 def faces(c):
     u, v = c["uv"]
     w, h, d = c["size"]
@@ -88,74 +85,129 @@ def faces(c):
             "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
 
 
-def pattern(pat, x, y, w, h, base, col2, rnd, face):
-    n = rnd.uniform(-9, 9)
-    c = mul(base, 1.0, n)
+FACE_K = {"top": 0.10, "bottom": -0.22, "right": -0.04, "front": 0.0, "left": -0.04, "back": -0.08}
+import colorsys
+
+
+def shade(c, k):
+    """Hue-shifted shading: highlights drift warm, shadows drift cool and more saturated."""
+    r, g, b = [v / 255 for v in c[:3]]
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    if k >= 0:
+        l = l + (1 - l) * min(1.0, k * 1.1)
+        tgt = 0.14
+        s = s * (1 - 0.15 * k)
+    else:
+        l = l * max(0.0, 1 + k * 1.15)
+        tgt = 0.68
+        s = min(1.0, s * (1 - 0.35 * k) + 0.03 * -k)
+    d = ((tgt - h + 0.5) % 1.0) - 0.5
+    h = (h + d * min(0.18, abs(k) * 0.35)) % 1.0
+    rr, gg, bb = colorsys.hls_to_rgb(h, max(0, min(1, l)), max(0, min(1, s)))
+    return (clamp(rr * 255), clamp(gg * 255), clamp(bb * 255))
+
+
+class Noise:
+    def __init__(self, rnd, w, h, cell=2):
+        self.cell = cell
+        self.g = [[rnd.random() for _ in range(w // cell + 3)] for _ in range(h // cell + 3)]
+
+    def __call__(self, x, y):
+        c = self.cell
+        gx, gy = x / c, y / c
+        x0, y0 = int(gx), int(gy)
+        fx, fy = gx - x0, gy - y0
+        g = self.g
+        a = g[y0][x0] * (1 - fx) + g[y0][x0 + 1] * fx
+        b = g[y0 + 1][x0] * (1 - fx) + g[y0 + 1][x0 + 1] * fx
+        return a * (1 - fy) + b * fy
+
+
+def pattern(pat, x, y, w, h, face, n, n2, rnd, col2):
+    """returns (k offset, override colour or None)"""
+    k, over = (n - 0.5) * 0.16, None
+    side = face not in ("top", "bottom")
     if pat == "fur":
-        if (x * 7 + y * 3 + rnd.randint(0, 2)) % 5 == 0: c = mul(c, 0.82)
-        if y == 0 and face not in ("top", "bottom"): c = mul(c, 1.12)
+        k += 0.10 if (x + int(n2 * 3)) % 3 == 0 else -0.03
+        if side and (y + x // 2) % 4 == 3: k -= 0.07
     elif pat == "stone":
-        r = rnd.random()
-        if r < 0.1: c = mul(c, 0.75)
-        elif r < 0.16: c = mul(c, 1.18)
+        k += (n2 - 0.5) * 0.22
+        if abs(n2 - 0.5) < 0.035: k -= 0.28
+        if rnd.random() < 0.05: k += 0.14
     elif pat == "crystal":
-        if (x + y) % 6 == 0: c = mix(c, (255, 255, 255), 0.35)
-        elif (x - y) % 7 == 0: c = mul(c, 0.78)
-        if rnd.random() < 0.03: c = (255, 255, 255)
+        band = (x + y) % 5
+        k += 0.24 if band == 0 else 0.10 if band == 1 else -0.08
+        if (x - y) % 7 == 0: k -= 0.15
+        if rnd.random() < 0.025: over = (255, 255, 255)
     elif pat == "bark":
-        if x % 3 == 0: c = mul(c, 0.72)
-        if rnd.random() < 0.04: c = mul(c, 0.6)
+        groove = (x + int(n2 * 2.5)) % 3 == 0
+        k += -0.24 if groove else 0.05
+        if rnd.random() < 0.04: k -= 0.2
+        if col2 and n2 > 0.82: over = hexc(col2)
     elif pat == "leaf":
-        r = rnd.random()
-        c = mul(c, 0.75) if r < 0.25 else mul(c, 1.15) if r < 0.4 else c
+        k += (n2 - 0.5) * 0.45
+        if rnd.random() < 0.06: k += 0.22
+        if col2 and rnd.random() < 0.05: over = hexc(col2)
     elif pat == "cloth":
-        if (x + y) % 2 == 0: c = mul(c, 0.94)
-        if col2 and y >= h - 2: c = hexc(col2)
+        if (x + y) % 2 == 0: k -= 0.04
+        if side and y % 5 == 4: k -= 0.08
+        if col2 and side and (y >= h - 2 or y == 0): over = hexc(col2)
     elif pat == "metal":
-        if y == 0 or x == 0: c = mul(c, 1.25)
-        if y == h - 1 or x == w - 1: c = mul(c, 0.7)
-        if col2 and (x, y) in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2)): c = hexc(col2)
+        k += 0.08 - 0.1 * (y / max(1, h - 1))
+        if x == 0 or y == 0: k += 0.22
+        if x == w - 1 or y == h - 1: k -= 0.22
+        if (x + y) % 6 == 2 and 0 < x < w - 1: k += 0.12
+        if col2 and w > 3 and h > 3 and (x, y) in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2)): over = hexc(col2)
     elif pat == "scale":
-        if (x + (y % 2)) % 3 == 0: c = mul(c, 0.8)
-        if (x + y) % 5 == 0: c = mul(c, 1.15)
+        r = (x + (y // 2 % 2) * 2) % 4
+        k += 0.16 if (y % 2 == 0 and r in (1, 2)) else -0.12 if r == 0 else 0.0
     elif pat == "bone":
-        if rnd.random() < 0.05: c = mul(c, 0.7)
+        k += 0.06 - 0.06 * (y % 3)
+        if abs(n2 - 0.5) < 0.03: k -= 0.25
     elif pat == "magma":
-        c = mul(c, 0.9)
-        if col2 and ((x * 3 + y * 5) % 11 == 0 or (x * 5 - y * 2) % 13 == 0 or rnd.random() < 0.05):
-            c = hexc(col2)
+        k = -0.30 + (n - 0.5) * 0.2
+        if col2 and (abs(n2 - 0.5) < 0.035 or rnd.random() < 0.01):
+            over = shade(hexc(col2), 0.15 if abs(n2 - 0.5) < 0.03 else 0)
     elif pat == "ice":
-        if (x - y) % 5 == 0: c = mix(c, (255, 255, 255), 0.4)
+        k += 0.08
+        if (x - y) % 6 == 0: k += 0.3
+        if (x - y) % 6 == 1: k += 0.12
     elif pat == "pumpkin":
-        if x % 3 == 0: c = mul(c, 0.8)
-        if y == 0: c = mul(c, 0.9)
+        k += -0.22 if x % 4 == 0 else 0.08 if x % 4 == 2 else 0
     elif pat == "chitin":
-        if y % 4 == 3: c = mul(c, 0.7)
-        if y % 4 == 0: c = mul(c, 1.15)
+        k += [0.18, 0.06, -0.02, -0.22][y % 4]
+        if x == 0 or x == w - 1: k -= 0.08
     elif pat == "mud":
-        r = rnd.random()
-        c = mul(c, 0.75) if r < 0.3 else c
-        if col2 and rnd.random() < 0.12: c = hexc(col2)
+        k += (n2 - 0.5) * 0.4
+        if col2 and n2 > 0.72: over = shade(hexc(col2), (n - 0.5) * 0.3)
     elif pat == "skin":
-        pass
+        k += (n - 0.5) * 0.06
     elif pat == "wood":
-        if y % 4 == 0: c = mul(c, 0.85)
+        k += -0.2 if y % 4 == 3 else 0.05
+        if x % 7 == (y // 4) % 7 and y % 4 == 1: k -= 0.25
     elif pat == "glow":
-        c = mix(c, (255, 255, 255), 0.15 if (x + y) % 3 == 0 else 0)
-    return c
+        k += 0.18 if (x + y) % 3 == 0 else 0.05
+    return k, over
 
 
 def paint_cube(img, c, rnd, recolor):
     base = hexc((recolor or {}).get(c["col"], c["col"]))
     col2 = (recolor or {}).get(c["col2"], c["col2"]) if c["col2"] else None
     for name, (u, v, w, h) in faces(c).items():
-        f = FACE_LIGHT[name]
+        if w <= 0 or h <= 0: continue
+        n1 = Noise(rnd, w, h, 2)
+        n2 = Noise(rnd, w, h, 3)
+        side = name not in ("top", "bottom")
         for y in range(h):
             for x in range(w):
-                col = pattern(c["pat"], x, y, w, h, mul(base, f), col2, rnd, name)
-                # soft edge shading
-                if name not in ("top", "bottom") and y == h - 1:
-                    col = mul(col, 0.85)
+                k, over = pattern(c["pat"], x, y, w, h, name, n1(x, y), n2(x, y), rnd, col2)
+                k += FACE_K[name]
+                if side:
+                    k += 0.10 - 0.26 * (y / max(1, h - 1))        # top-lit gradient
+                    if y == 0: k += 0.06
+                    if y == h - 1: k -= 0.10                      # contact shadow
+                    if (x == 0 or x == w - 1) and w > 2: k -= 0.06  # edge bevel
+                col = over if over else shade(base, k)
                 if 0 <= u + x < img.width and 0 <= v + y < img.height:
                     img.putpixel((u + x, v + y), col + (255,))
         if name == "front" and c["face"]:
@@ -463,3 +515,96 @@ VARIANTS = {
                   {"#8a7a6a": "#d8d4cc", "#7a6a5a": "#c8c4bc", "#c8baa8": "#f0ece4"}],
     "beastfolk_warrior": [None, {"#8a7a6a": "#6a5a4a", "#7a6a5a": "#5a4a3a"}],
 }
+
+
+# ================================================================ peaceful creatures
+def critter(m, body, bcol, head, hcol, leg, lcol, pat="fur", col2=None, neck_up=2, face="eyes", eye="#16121a", hpat=None):
+    bw, bh, bl = body
+    lw, ll, ld = leg
+    by = 24 - ll - bh / 2
+    m.part("body", "", (0, by, 0), (0, 0, 0), [{"t": "sway", "axis": "z", "speed": 0.07, "amp": 0.025}])
+    m.cube("body", (-bw / 2, -bh / 2, -bl / 2), body, pat, bcol, col2)
+    hw, hh, hl = head
+    m.part("head", "body", (0, -bh / 2 + 1 - neck_up, -bl / 2 + 1), (0, 0, 0), [{"t": "head"}])
+    m.cube("head", (-hw / 2, -hh / 2, -hl + 1), head, hpat or pat, hcol, None, face, eye=eye)
+    quad_legs(m, bw / 2 - lw / 2, -bl / 2 + ld / 2 + 1, bl / 2 - ld / 2 - 1, 24 - ll, (lw, ll, ld), pat, lcol)
+    return by
+
+
+def ears(m, size, x, y, z, col, pat="fur", tilt=0.25):
+    for side in (-1, 1):
+        n = f"ear_{side}"
+        m.part(n, "head", (side * x, y, z), (0, 0, side * tilt))
+        m.cube(n, (-size[0] / 2, -size[1], -size[2] / 2), size, pat, col)
+
+
+def tail(m, size, y, z, col, col2=None, pat="fur", up=0.5):
+    m.part("tail", "body", (0, y, z), (up, 0, 0), [{"t": "tail", "speed": 0.15, "amp": 0.25}])
+    m.cube("tail", (-size[0] / 2, -size[1] / 2, 0), size, pat, col, col2)
+
+
+def build_creature(name):
+    m = Model(name)
+    if name == "forest_deer":
+        critter(m, (6, 6, 12), "#8a5a34", (4, 4, 6), "#946038", (2, 11, 2), "#6e4628", neck_up=5, col2="#e8d8b8")
+        m.part("neck", "body", (0, -3, -5), (0.5, 0, 0))
+        m.cube("neck", (-1.5, -5, -1.5), (3, 6, 3), "fur", "#8a5a34")
+        m.cube("head", (-1, 0, -7), (2, 2, 2), "skin", "#2a1a14")
+        for side in (-1, 1):
+            n = f"antler_{side}"
+            m.part(n, "head", (side * 1.5, -2, -2), (0.2, 0, side * 0.45))
+            m.cube(n, (-0.5, -7, -0.5), (1, 7, 1), "bone", "#e8dcc0")
+            m.cube(n, (-0.5, -5, -3), (1, 1, 3), "bone", "#e8dcc0")
+            m.cube(n, (side * 0.5 - 0.5, -8, 0), (1, 1, 2), "bone", "#f0e6cc")
+        ears(m, (1, 3, 2), 2.5, -1, -1, "#7a4e2c", tilt=0.9)
+        tail(m, (2, 3, 1), -2, 6, "#f4ecdc", up=0.3)
+    elif name == "crystal_beetle":
+        m.part("body", "", (0, 19, 0), (0, 0, 0), [{"t": "sway", "axis": "y", "speed": 0.06, "amp": 0.04}])
+        m.cube("body", (-4, -3, -4), (8, 5, 10), "chitin", "#4a3a7a")
+        m.part("head", "body", (0, 0, -4), (0, 0, 0), [{"t": "head"}])
+        m.cube("head", (-3, -2, -4), (6, 4, 4), "chitin", "#3a2e60", None, "glow_eyes", eye="#e0b0ff")
+        spikes(m, "body", None, [(-2, -3, 0, -0.2, -0.3), (2, -3, 2, -0.3, 0.3), (0, -3, 4, -0.4, 0)], "crystal", "#c88bff", (2, 4, 2))
+        legs6(m, "body", 1, 4, 5, "chitin", "#2e2450", count=3, z_spread=3, thick=1)
+    elif name == "ash_boar":
+        critter(m, (9, 8, 13), "#4a4040", (7, 6, 6), "#524646", (3, 6, 3), "#3a3232", neck_up=0, col2="#ff7a1a", pat="fur")
+        m.cube("head", (-2, 0, -7), (4, 3, 2), "skin", "#6a5050")
+        for side in (-1, 1):
+            n = f"tusk_{side}"
+            m.part(n, "head", (side * 2.5, 2, -5), (0.4, 0, 0))
+            m.cube(n, (-0.5, -3, -0.5), (1, 3, 1), "bone", "#f0e8d0")
+        m.part("mane", "body", (0, -4, -2), (0, 0, 0))
+        m.cube("mane", (-1.5, -2, -5), (3, 2, 10), "magma", "#2a2020", "#ff8a2a")
+        ears(m, (2, 2, 1), 3, -3, -1, "#3e3434")
+        tail(m, (1, 4, 1), -3, 6.5, "#3a3232", up=0.8)
+    elif name == "snow_hare":
+        critter(m, (5, 5, 7), "#f0f4f8", (4, 4, 4), "#f4f8fc", (2, 3, 2), "#e0e8f0", neck_up=1)
+        ears(m, (1, 6, 2), 1, -2, -1, "#f4f8fc", tilt=0.12)
+        tail(m, (3, 3, 2), -1, 3.5, "#ffffff", up=0.0)
+        m.cube("head", (-0.5, 0, -4), (1, 1, 1), "skin", "#e8a0a8")
+    elif name == "sand_fennec":
+        critter(m, (5, 5, 9), "#e8c088", (5, 4, 5), "#ecc690", (2, 5, 2), "#d8a868", neck_up=1)
+        m.cube("head", (-1.5, 0, -6), (3, 2, 2), "skin", "#f4dcb0")
+        m.cube("head", (-0.5, 0, -7), (1, 1, 1), "skin", "#221814")
+        ears(m, (3, 5, 1), 2, -2, 0, "#e0b478", tilt=0.35)
+        tail(m, (3, 3, 8), -1, 4.5, "#e8c088", "#fff4e0", up=0.6)
+    elif name == "bog_capybara":
+        critter(m, (9, 8, 13), "#8a6a48", (6, 6, 7), "#7e6042", (3, 4, 3), "#6a5038", neck_up=0, hpat="fur")
+        m.cube("head", (-2.5, 0, -8), (5, 3, 2), "skin", "#6a4e36")
+        ears(m, (1, 1, 1), 2.5, -3, -1, "#5a4030")
+        m.part("lily", "head", (0, -3, -3), (0, 0.3, 0))
+        m.cube("lily", (-2, -1, -2), (4, 1, 4), "leaf", "#4f8a3a", "#ffb0d0")
+    elif name == "jade_red_panda":
+        critter(m, (6, 6, 10), "#c8502a", (6, 5, 5), "#d05a30", (2, 5, 2), "#2e221e", neck_up=1, face="beast", eye="#1a1410")
+        m.cube("head", (-2, 0, -5), (4, 2, 2), "skin", "#f4ece0")
+        ears(m, (2, 2, 1), 2.5, -2.5, -1, "#f0e8dc", tilt=0.3)
+        tail(m, (3, 3, 9), -2, 5, "#c8502a", "#5a2a18", pat="cloth", up=0.4)
+    m.pack()
+    return m
+
+
+CREATURE_IDS = ("forest_deer", "crystal_beetle", "ash_boar", "snow_hare", "sand_fennec", "bog_capybara", "jade_red_panda")
+_build_monster = build
+
+
+def build(name):
+    return build_creature(name) if name in CREATURE_IDS else _build_monster(name)

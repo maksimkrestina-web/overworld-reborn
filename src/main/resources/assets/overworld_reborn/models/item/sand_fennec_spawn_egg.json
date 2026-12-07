@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "overworld_reborn:item/sand_fennec_spawn_egg"
+  }
+}

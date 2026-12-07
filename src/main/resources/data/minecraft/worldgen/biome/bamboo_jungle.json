@@ -147,6 +147,12 @@
     "maxCount": 2,
     "minCount": 1,
     "weight": 80
+   },
+   {
+    "type": "overworld_reborn:jade_red_panda",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 3
    }
   ],
   "misc": [],

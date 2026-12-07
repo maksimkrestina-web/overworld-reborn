@@ -127,7 +127,8 @@
   [
    "minecraft:glow_lichen",
    "overworld_reborn:volcanic_charred_trees",
-   "overworld_reborn:fumaroles"
+   "overworld_reborn:fumaroles",
+   "overworld_reborn:deco_dry_grass"
   ],
   [
    "minecraft:freeze_top_layer"
@@ -145,7 +146,14 @@
    }
   ],
   "axolotls": [],
-  "creature": [],
+  "creature": [
+   {
+    "type": "overworld_reborn:ash_boar",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
   "misc": [],
   "monster": [
    {

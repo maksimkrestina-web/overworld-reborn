@@ -48,7 +48,7 @@ public final class Abilities {
 		List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, box,
 				e -> e != self && e.isAlive() && !(e instanceof Monster) && e.distanceToSqr(center) <= radius * radius);
 		for (LivingEntity e : list) {
-			e.hurtServer(level, self.damageSources().mobAttack(self), damage);
+			e.hurtServer(level, self.damageSources().mobAttack(self), damage * self.abilityDamageScale());
 			if (knock > 0) {
 				double dx = e.getX() - center.x;
 				double dz = e.getZ() - center.z;
@@ -206,7 +206,7 @@ public final class Abilities {
 			for (LivingEntity e : list) {
 				Vec3 to = e.getEyePosition().subtract(eye);
 				if (to.length() <= range && to.normalize().dot(dir) > 0.8) {
-					e.hurtServer(level, self.damageSources().mobAttack(self), damage);
+					e.hurtServer(level, self.damageSources().mobAttack(self), damage * self.abilityDamageScale());
 					if (fire) e.igniteForSeconds(4);
 					if (effect != null) e.addEffect(new MobEffectInstance(effect, 80, 1), self);
 				}

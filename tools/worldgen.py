@@ -228,6 +228,10 @@ CUSTOM_SPAWNS = {
     "crimson": {"monster": [M("scarecrow", 60, 1, 2)]},
     "jade": {"monster": [M("jade_mantis", 60, 1, 2)]},
 }
+WILD = {"crystal": "crystal_beetle", "forest": "forest_deer", "volcano": "ash_boar", "frost": "snow_hare",
+        "oasis": "sand_fennec", "marsh": "bog_capybara", "jade": "jade_red_panda", "crimson": "forest_deer"}
+for key, eid in WILD.items():
+    CUSTOM_SPAWNS[key].setdefault("creature", []).append(M(eid, 12, 2, 4))
 for key, cats in CUSTOM_SPAWNS.items():
     b = FILES[f"data/{NS}/worldgen/biome/{B[key].split(':')[1]}.json"]
     for cat, lst in cats.items():
@@ -237,11 +241,67 @@ VANILLA_SPAWNS = {"desert": [M("desert_scorpion", 25, 1, 2)], "badlands": [M("de
                   "snowy_plains": [M("snow_troll", 6, 1, 1)], "snowy_slopes": [M("snow_troll", 8, 1, 1)],
                   "swamp": [M("bog_lurker", 25, 1, 2)], "mangrove_swamp": [M("bog_lurker", 25, 1, 2)],
                   "meadow": [M("crystal_crawler", 10, 1, 2)], "dripstone_caves": [M("crystal_crawler", 20, 1, 2)]}
+VANILLA_WILD = {"snowy_plains": "snow_hare", "snowy_taiga": "snow_hare", "grove": "snow_hare", "desert": "sand_fennec",
+                "swamp": "bog_capybara", "mangrove_swamp": "bog_capybara", "forest": "forest_deer", "birch_forest": "forest_deer",
+                "taiga": "forest_deer", "old_growth_spruce_taiga": "forest_deer", "bamboo_jungle": "jade_red_panda", "savanna": "sand_fennec"}
+for name, eid in VANILLA_WILD.items():
+    path = f"data/minecraft/worldgen/biome/{name}.json"
+    b = FILES.get(path) or vload(f"worldgen/biome/{name}.json")
+    b["spawners"]["creature"] = b["spawners"].get("creature", []) + [M(eid, 6, 2, 3)]
+    put(path, b)
 for name, lst in VANILLA_SPAWNS.items():
     path = f"data/minecraft/worldgen/biome/{name}.json"
     b = FILES.get(path) or vload(f"worldgen/biome/{name}.json")
     b["spawners"]["monster"] = b["spawners"].get("monster", []) + lst
     put(path, b)
+
+# ================================================================ LIVELIER BIOMES (modern ground cover, own ids -> no order cycles)
+DECO_ORDER = []
+def deco(name, feature, count=None, rarity=None, hm="MOTION_BLOCKING_NO_LEAVES"):
+    first = {"type": "minecraft:rarity_filter", "chance": rarity} if rarity else {"type": "minecraft:count", "count": count}
+    put(f"data/{NS}/worldgen/placed_feature/{name}.json", {"feature": feature, "placement": [
+        first, {"type": "minecraft:in_square"}, {"type": "minecraft:heightmap", "heightmap": hm}, {"type": "minecraft:biome"}]})
+    DECO_ORDER.append(f"{NS}:{name}")
+deco("deco_fallen_oak", "minecraft:fallen_oak_tree", rarity=5, hm="WORLD_SURFACE_WG")
+deco("deco_leaf_litter", "minecraft:patch_leaf_litter", count=3)
+deco("deco_bush", "minecraft:patch_bush", count=2)
+deco("deco_wildflowers", "minecraft:wildflowers_meadow", count=2)
+deco("deco_berry_bush", "minecraft:patch_berry_bush", rarity=4)
+deco("deco_dry_grass", "minecraft:patch_dry_grass", count=3)
+deco("deco_firefly_bush", "minecraft:patch_firefly_bush", count=3)
+BIOME_DECO = {"forest": ["deco_fallen_oak", "deco_leaf_litter", "deco_bush", "deco_wildflowers", "deco_berry_bush", "deco_firefly_bush"],
+              "marsh": ["deco_bush", "deco_firefly_bush"], "crimson": ["deco_fallen_oak", "deco_leaf_litter", "deco_bush"],
+              "jade": ["deco_bush", "deco_wildflowers"], "oasis": ["deco_bush", "deco_dry_grass"], "volcano": ["deco_dry_grass"],
+              "frost": [], "crystal": []}
+for key, names in BIOME_DECO.items():
+    b = FILES[f"data/{NS}/worldgen/biome/{B[key].split(':')[1]}.json"]
+    want = {f"{NS}:{n}" for n in names}
+    b["features"][9] += [d for d in DECO_ORDER if d in want]
+
+# ================================================================ BIGGER, PRETTIER VANILLA TREES
+VCF = "/home/claude/vanilla/data/data/minecraft/worldgen/configured_feature"
+n_trees = 0
+for fn in sorted(os.listdir(VCF)):
+    d = json.load(open(os.path.join(VCF, fn)))
+    if d.get("type") != "minecraft:tree": continue
+    cfg = d["config"]; tp = cfg["trunk_placer"]; fp = cfg["foliage_placer"]; t = tp["type"]; name = fn[:-5]
+    if t == "minecraft:straight_trunk_placer" and name.startswith("oak"):
+        tp.update(base_height=6, height_rand_a=3); fp.update(radius=3, height=4) if fp["type"] == "minecraft:blob_foliage_placer" else None
+    elif t == "minecraft:straight_trunk_placer" and name.startswith("birch"):
+        tp.update(base_height=7, height_rand_a=3); fp.update(radius=3, height=4) if fp["type"] == "minecraft:blob_foliage_placer" else None
+    elif t == "minecraft:straight_trunk_placer" and name.startswith(("super_birch", "birch_tall")):
+        tp.update(base_height=9, height_rand_a=4, height_rand_b=4)
+    elif t == "minecraft:straight_trunk_placer" and name.startswith(("spruce", "pine")):
+        tp["base_height"] = tp["base_height"] + 4; tp["height_rand_a"] = tp["height_rand_a"] + 2
+        if isinstance(fp.get("radius"), dict): fp["radius"]["max_inclusive"] = fp["radius"].get("max_inclusive", 3) + 1
+    elif t == "minecraft:fancy_trunk_placer":
+        tp.update(base_height=9, height_rand_a=4); fp.update(radius=3, height=5)
+    elif t in ("minecraft:dark_oak_trunk_placer", "minecraft:forking_trunk_placer", "minecraft:cherry_trunk_placer", "minecraft:mega_jungle_trunk_placer", "minecraft:giant_trunk_placer"):
+        tp["base_height"] = min(tp["base_height"] + 3, 32)
+    else:
+        continue
+    put(f"data/minecraft/worldgen/configured_feature/{fn}", d); n_trees += 1
+print("vanilla trees enlarged:", n_trees)
 
 # ================================================================ LOOT
 def it(name, weight=1, *fns):
@@ -357,21 +417,7 @@ for e in BOSSES:
         {"rolls": 1, "entries": [it("diamond", 1, cnt(2, 4), looting(0, 1))]},
         {"rolls": 1, "entries": [it("experience_bottle", 1, cnt(4, 8))]},
         {"rolls": R(2, 3), "entries": [it(f"{NS}:{m}", 1, cnt(1, 3)) for m in SETS["material"]]}]})
-DROPS_EXTRA = {"crystal_crawler": ("amethyst_shard", 0, 2), "forest_goblin": ("arrow", 0, 3), "magma_salamander": ("magma_cream", 0, 1),
-               "snow_troll": ("snowball", 1, 4), "desert_scorpion": ("string", 0, 2), "bog_lurker": ("slime_ball", 0, 2),
-               "scarecrow": ("wheat", 1, 3), "jade_mantis": ("emerald", 0, 1)}
-for e in ENTITIES:
-    if e["cat"] == "monster":
-        x, a, b = DROPS_EXTRA[e["id"]]
-        pools = [{"rolls": 1, "entries": [it(f"{NS}:{e['drop']}", 1, cnt(0, 1), looting())], "conditions": [PLAYER]},
-                 {"rolls": 1, "entries": [it(x, 1, cnt(a, b), looting())]}]
-    elif e["id"] == "beastfolk":
-        pools = []
-    elif e["id"] == "beastfolk_warrior":
-        pools = [{"rolls": 1, "entries": [it("leather", 1, cnt(0, 2), looting())]}, {"rolls": 1, "entries": [it("bone", 1, cnt(0, 2))]}]
-    else:
-        continue
-    put(f"data/{NS}/loot_table/entities/{e['id']}.json", {"type": "minecraft:entity", "random_sequence": f"{NS}:entities/{e['id']}", "pools": pools})
+# regular mobs and wildlife drop nothing (by request); only bosses have loot
 
 # ================================================================ WRITE
 DATA = os.path.join(RES, "data")

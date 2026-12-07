@@ -1,6 +1,7 @@
 package com.overworldreborn.client;
 
 import com.overworldreborn.entity.Beastfolk;
+import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.registry.ModEntities;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
@@ -29,6 +30,20 @@ public final class ClientRegistry {
 		EntityRenderers.register(ModEntities.BEASTFOLK, ctx -> new SpecRenderer<Beastfolk.Trader>(ctx, "beastfolk", 0.33f, 1.0f, 3));
 		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("beastfolk_warrior"), () -> ModelSpec.get("beastfolk_warrior").createLayer());
 		EntityRenderers.register(ModEntities.BEASTFOLK_WARRIOR, ctx -> new SpecRenderer<Beastfolk.Warrior>(ctx, "beastfolk_warrior", 0.33f, 1.0f, 2));
+		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("forest_deer"), () -> ModelSpec.get("forest_deer").createLayer());
+		EntityRenderers.register(ModEntities.FOREST_DEER, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "forest_deer", 0.44f, 1.0f, 1));
+		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("crystal_beetle"), () -> ModelSpec.get("crystal_beetle").createLayer());
+		EntityRenderers.register(ModEntities.CRYSTAL_BEETLE, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "crystal_beetle", 0.5f, 1.0f, 1));
+		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("ash_boar"), () -> ModelSpec.get("ash_boar").createLayer());
+		EntityRenderers.register(ModEntities.ASH_BOAR, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "ash_boar", 0.5f, 1.0f, 1));
+		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("snow_hare"), () -> ModelSpec.get("snow_hare").createLayer());
+		EntityRenderers.register(ModEntities.SNOW_HARE, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "snow_hare", 0.25f, 1.0f, 1));
+		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("sand_fennec"), () -> ModelSpec.get("sand_fennec").createLayer());
+		EntityRenderers.register(ModEntities.SAND_FENNEC, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "sand_fennec", 0.28f, 1.0f, 1));
+		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("bog_capybara"), () -> ModelSpec.get("bog_capybara").createLayer());
+		EntityRenderers.register(ModEntities.BOG_CAPYBARA, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "bog_capybara", 0.5f, 1.0f, 1));
+		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("jade_red_panda"), () -> ModelSpec.get("jade_red_panda").createLayer());
+		EntityRenderers.register(ModEntities.JADE_RED_PANDA, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "jade_red_panda", 0.33f, 1.0f, 1));
 		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("amethyst_colossus"), () -> ModelSpec.get("amethyst_colossus").createLayer());
 		EntityRenderers.register(ModEntities.AMETHYST_COLOSSUS, ctx -> new SpecRenderer<ModMobs.AmethystColossus>(ctx, "amethyst_colossus", 1.32f, 1.6f, 1));
 		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("elder_treant"), () -> ModelSpec.get("elder_treant").createLayer());

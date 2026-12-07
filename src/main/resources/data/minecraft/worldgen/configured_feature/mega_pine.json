@@ -52,7 +52,7 @@
   },
   "trunk_placer": {
    "type": "minecraft:giant_trunk_placer",
-   "base_height": 17,
+   "base_height": 16,
    "height_rand_a": 2,
    "height_rand_b": 14
   },

@@ -132,6 +132,12 @@
     "maxCount": 4,
     "minCount": 4,
     "weight": 8
+   },
+   {
+    "type": "overworld_reborn:forest_deer",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 3
    }
   ],
   "misc": [],
