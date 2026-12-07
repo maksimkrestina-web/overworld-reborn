@@ -74,6 +74,7 @@ for k, (ru, en) in {"beam_charge": ("Колосс заряжает луч", "Col
                     "hurt": ("Колосс ранен", "Colossus hurts"), "roar": ("Колосс ревёт", "Colossus roars"), "death": ("Колосс рассыпается", "Colossus shatters"),
                     "shoot": ("Летят кристаллы", "Crystals fly"), "step": ("Тяжёлые шаги", "Heavy footsteps"), "slam": ("Удар о землю", "Ground slam")}.items():
     L(f"subtitles.overworld_reborn.colossus.{k}", ru, en)
+L("boss.overworld_reborn.frenzy", "Колосс впадает в кристальное безумие!", "The Colossus enters a crystal frenzy!")
 L("boss.overworld_reborn.pylons", "Колосс поднимает резонансные кристаллы! Разбейте аметистовые столпы киркой, чтобы снять щит.", "The Colossus raises resonance crystals! Mine the amethyst pillars to break its shield.")
 L("boss.overworld_reborn.enraged", "%s впадает в ярость!", "%s becomes enraged!")
 BOSS_TITLES = {

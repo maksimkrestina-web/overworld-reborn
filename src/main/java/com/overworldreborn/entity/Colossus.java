@@ -25,6 +25,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -62,6 +63,8 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private static final EntityDataAccessor<Float> BEAM_X = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Float> BEAM_Y = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT);
 	private static final EntityDataAccessor<Float> BEAM_Z = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.FLOAT);
+	private static final EntityDataAccessor<Byte> PHASE = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.BYTE);
+	private static final EntityDataAccessor<Boolean> WALKING = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.BOOLEAN);
 
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("misc.idle");
 	private static final RawAnimation WALK = RawAnimation.begin().thenLoop("move.walk");
@@ -69,7 +72,8 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private static final int PURPLE = 0xB040FF;
 
 	private enum Attack {
-		NONE(0, 0), SWEEP(25, 50), STOMP(30, 90), BARRAGE(40, 120), FAN(30, 90), WAVE(34, 110), BEAM(0, 260), DASH(15, 140), ROAR(50, 0);
+		NONE(0, 0), SWEEP(25, 32), STOMP(30, 60), BARRAGE(40, 80), FAN(30, 60), WAVE(34, 75), BEAM(0, 180), DASH(15, 90), ROAR(50, 0),
+		CHARGE(34, 110), SHATTER(30, 90), PHASE(50, 0);
 		final int length, cooldown;
 
 		Attack(int length, int cooldown) {
@@ -106,6 +110,8 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private final Deque<BlockPos> placed = new ArrayDeque<>();
 	private final List<BlockPos> pylons = new ArrayList<>();
 	private BlockPos center;
+	private Vec3 chargeDir;
+	private final java.util.Set<java.util.UUID> chargeHit = new java.util.HashSet<>();
 
 	public Colossus(EntityType<? extends Monster> type, Level level) {
 		super(type, level, BossEvent.BossBarColor.PURPLE);
@@ -113,10 +119,11 @@ public class Colossus extends RebornBoss implements GeoEntity {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
-				.add(Attributes.MAX_HEALTH, 360)
-				.add(Attributes.ATTACK_DAMAGE, 10)
-				.add(Attributes.MOVEMENT_SPEED, 0.24)
-				.add(Attributes.ARMOR, 10)
+				.add(Attributes.MAX_HEALTH, 760)
+				.add(Attributes.ATTACK_DAMAGE, 12)
+				.add(Attributes.MOVEMENT_SPEED, 0.28)
+				.add(Attributes.ARMOR, 16)
+				.add(Attributes.ARMOR_TOUGHNESS, 8)
 				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
 				.add(Attributes.FOLLOW_RANGE, 48)
 				.add(Attributes.STEP_HEIGHT, 1.5);
@@ -129,6 +136,8 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		builder.define(BEAM_X, 0f);
 		builder.define(BEAM_Y, 0f);
 		builder.define(BEAM_Z, 0f);
+		builder.define(PHASE, (byte) 0);
+		builder.define(WALKING, false);
 	}
 
 	@Override
@@ -163,7 +172,16 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		float yaw = Mth.lerp(partialTick, this.yBodyRotO, this.yBodyRot) * Mth.DEG_TO_RAD;
 		Vec3 fwd = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
 		Vec3 left = new Vec3(Mth.cos(yaw), 0, Mth.sin(yaw));
-		return this.getPosition(partialTick).add(0, 3.2, 0).add(fwd.scale(2.3)).add(left.scale(1.3));
+		return this.getPosition(partialTick).add(0, 3.6, 0).add(fwd.scale(2.3)).add(left.scale(1.1));
+	}
+
+	/** 0 = first phase, 1 = below 50% (pillars), 2 = below 25% (frenzy). */
+	public int phase() {
+		return this.entityData.get(PHASE);
+	}
+
+	private float dmg(float base) {
+		return base * (this.phase() == 2 ? 1.35f : this.phase() == 1 ? 1.15f : 1.0f);
 	}
 
 	// ------------------------------------------------------------ main loop
@@ -174,6 +192,16 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		this.tickGrowths(level);
 		this.tickPylons(level);
 		if (this.hurtAnimCooldown > 0) this.hurtAnimCooldown--;
+		this.entityData.set(WALKING, this.attack == Attack.NONE && this.getNavigation().isInProgress()
+				&& this.getDeltaMovement().horizontalDistanceSqr() > 0.0004);
+		if (this.phase() == 1 && this.getHealth() < this.getMaxHealth() * 0.25f && this.attack != Attack.ROAR) {
+			if (this.attack != Attack.NONE) this.endAttack();
+			this.entityData.set(PHASE, (byte) 2);
+			this.setInvulnerableFor(50);
+			this.setBarColor(BossEvent.BossBarColor.WHITE);
+			this.startAttack(level, Attack.PHASE);
+			Abilities.announce(level, this, Component.translatable("boss.overworld_reborn.frenzy").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+		}
 		for (int i = 0; i < this.cooldowns.length; i++) if (this.cooldowns[i] > 0) this.cooldowns[i]--;
 
 		LivingEntity target = this.getTarget();
@@ -191,7 +219,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		}
 		double dist = this.distanceTo(target);
 		this.getLookControl().setLookAt(target, 30f, 30f);
-		if (dist > 4.5) this.getNavigation().moveTo(target, 1.0);
+		if (dist > 4.5) this.getNavigation().moveTo(target, this.phase() == 2 ? 1.3 : 1.0);
 		else this.getNavigation().stop();
 		this.closeTicks = dist < 6 ? this.closeTicks + 1 : 0;
 		if (this.tickCount % 18 == 0 && this.getDeltaMovement().horizontalDistanceSqr() > 0.003) this.playSound(ModSounds.STEP, 1.5f, 0.9f);
@@ -209,7 +237,9 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			if (this.ready(Attack.SWEEP)) addN(pool, Attack.SWEEP, 4);
 			if (this.ready(Attack.WAVE)) addN(pool, Attack.WAVE, 1);
 			if (this.ready(Attack.DASH) && this.closeTicks > 80) addN(pool, Attack.DASH, 2);
+			if (this.phase() == 2 && this.ready(Attack.SHATTER)) addN(pool, Attack.SHATTER, 4);
 		} else if (dist < 15) {
+			if (this.phase() >= 1 && this.ready(Attack.CHARGE)) addN(pool, Attack.CHARGE, this.phase() == 2 ? 5 : 3);
 			if (this.ready(Attack.BARRAGE)) addN(pool, Attack.BARRAGE, 3);
 			if (this.ready(Attack.FAN)) addN(pool, Attack.FAN, 3);
 			if (this.ready(Attack.WAVE)) addN(pool, Attack.WAVE, 3);
@@ -217,6 +247,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			if (this.ready(Attack.DASH)) addN(pool, Attack.DASH, 1);
 		} else {
 			if (this.ready(Attack.DASH)) addN(pool, Attack.DASH, 4);
+			if (this.phase() >= 1 && this.ready(Attack.CHARGE)) addN(pool, Attack.CHARGE, 3);
 			if (this.ready(Attack.BEAM)) addN(pool, Attack.BEAM, 3);
 			if (this.ready(Attack.BARRAGE)) addN(pool, Attack.BARRAGE, 2);
 		}
@@ -234,7 +265,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private void startAttack(ServerLevel level, Attack a) {
 		this.attack = a;
 		this.attackTick = 0;
-		this.cooldowns[a.ordinal()] = (int) (a.cooldown * (this.isEnragedState() ? 0.65f : 1.0f));
+		this.cooldowns[a.ordinal()] = (int) (a.cooldown * (this.phase() == 2 ? 0.45f : this.phase() == 1 ? 0.65f : 1.0f));
 		this.getNavigation().stop();
 		switch (a) {
 			case SWEEP -> this.triggerAnim("main", "sweep");
@@ -244,6 +275,15 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			case WAVE -> this.triggerAnim("main", "slam");
 			case DASH -> this.triggerAnim("main", "dash");
 			case ROAR -> this.triggerAnim("main", "roar");
+			case CHARGE -> {
+				this.triggerAnim("main", "charge");
+				this.playSound(ModSounds.ROAR, 3.0f, 1.4f);
+			}
+			case SHATTER -> this.triggerAnim("main", "stomp");
+			case PHASE -> {
+				this.triggerAnim("main", "phase");
+				this.playSound(ModSounds.BEAM_CHARGE, 4.0f, 0.6f);
+			}
 			case BEAM -> {
 				this.triggerAnim("main", "beam");
 				this.beamLength = this.isEnragedState() ? 100 : 70;
@@ -262,7 +302,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			this.entityData.set(BEAM, (byte) 0);
 		}
 		this.attack = Attack.NONE;
-		this.globalCooldown = this.isEnragedState() ? 12 : 26;
+		this.globalCooldown = this.phase() == 2 ? 6 : this.phase() == 1 ? 10 : 16;
 	}
 
 	private void runAttack(ServerLevel level, LivingEntity target) {
@@ -276,7 +316,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 					for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(4.5, 1, 4.5))) {
 						Vec3 to = p.position().subtract(this.position()).multiply(1, 0, 1);
 						if (to.length() < 6 && to.normalize().dot(fwd) > 0.15) {
-							p.hurtServer(level, this.damageSources().mobAttack(this), 10f);
+							p.hurtServer(level, this.damageSources().mobAttack(this), this.dmg(10f));
 							p.knockback(1.4, -fwd.x, -fwd.z);
 						}
 					}
@@ -289,7 +329,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			}
 			case STOMP -> {
 				if (t == 17) {
-					this.shockwave(level, 7.5, 8f, 2.2);
+					this.shockwave(level, 7.5, this.dmg(8f), 2.2);
 					for (int i = 0; i < 10; i++) {
 						double a = i * Math.PI / 5;
 						this.grow(level, BlockPos.containing(this.getX() + Math.cos(a) * 4, this.getY(), this.getZ() + Math.sin(a) * 4), i, false);
@@ -302,7 +342,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 					Vec3 hand = this.approxHand(1f);
 					Vec3 dir = target.getEyePosition().subtract(hand).normalize()
 							.add(this.random.nextGaussian() * 0.05, this.random.nextGaussian() * 0.03, this.random.nextGaussian() * 0.05);
-					CrystalShard.fire(level, this, hand, dir, 0.85, p2 ? 5f : 4f, (t / 3) % 2 == 0 ? target : null);
+					CrystalShard.fire(level, this, hand, dir, 0.85, this.dmg(4f), (t / 3) % 2 == 0 ? target : null);
 					this.playSound(ModSounds.SHOOT, 2.0f, 1.4f + this.random.nextFloat() * 0.4f);
 				}
 			}
@@ -314,7 +354,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 					double base = Math.atan2(dir.z, dir.x);
 					for (int i = 0; i < n; i++) {
 						double a = base + Math.toRadians(-40 + 80.0 * i / (n - 1));
-						CrystalShard.fire(level, this, hand, new Vec3(Math.cos(a), dir.y, Math.sin(a)), 0.7, 4f, null);
+						CrystalShard.fire(level, this, hand, new Vec3(Math.cos(a), dir.y, Math.sin(a)), 0.7, this.dmg(4f), null);
 					}
 					this.playSound(ModSounds.SHOOT, 3.0f, 0.9f);
 				}
@@ -346,6 +386,62 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			case DASH -> {
 				if (t == 1) this.playSound(ModSounds.DASH, 2.5f, 1.0f);
 				if (t == 6) this.dash(level, target);
+			}
+			case CHARGE -> {
+				if (t == 11 && target != null) {
+					this.chargeDir = target.position().subtract(this.position()).multiply(1, 0, 1).normalize();
+					this.chargeHit.clear();
+				}
+				if (t >= 12 && t < 30 && this.chargeDir != null) {
+					this.setDeltaMovement(this.chargeDir.x * 1.05, this.getDeltaMovement().y, this.chargeDir.z * 1.05);
+					this.setYRot((float) (Mth.atan2(this.chargeDir.z, this.chargeDir.x) * Mth.RAD_TO_DEG) - 90f);
+					this.yBodyRot = this.getYRot();
+					Abilities.fx(level, Abilities.dust(PURPLE, 2.0f), this.getX(), this.getY() + 0.4, this.getZ(), 6, 0.8, 0.2, 0.8, 0);
+					if (t % 3 == 0) this.grow(level, this.blockPosition(), 2, false);
+					for (Player p : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(0.9))) {
+						if (this.chargeHit.add(p.getUUID())) {
+							p.hurtServer(level, this.damageSources().mobAttack(this), this.dmg(12f));
+							p.push(this.chargeDir.x * 2.6, 0.7, this.chargeDir.z * 2.6);
+							p.hurtMarked = true;
+							this.playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 2.0f, 0.5f);
+						}
+					}
+					if (this.horizontalCollision) {          // slammed into a wall: shockwave and recover
+						this.shockwave(level, 4.5, this.dmg(6f), 1.5);
+						this.attackTick = 30;
+					}
+				}
+			}
+			case SHATTER -> {
+				if (t == 17) {
+					this.shockwave(level, 10, this.dmg(10f), 2.6);
+					for (int ring = 0; ring < 2; ring++) {
+						int n = 14 + ring * 6;
+						for (int i = 0; i < n; i++) {
+							double a = i * Math.PI * 2 / n;
+							double r = 5 + ring * 3.5;
+							this.grow(level, BlockPos.containing(this.getX() + Math.cos(a) * r, this.getY(), this.getZ() + Math.sin(a) * r), 4 + ring * 8, true);
+						}
+					}
+				}
+			}
+			case PHASE -> {
+				if (t == 34) {
+					this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 5.0f, 0.7f);
+					this.playSound(ModSounds.ROAR, 5.0f, 0.7f);
+					this.shockwave(level, 11, 6f, 3.0);
+					for (int i = 0; i < 6; i++) {
+						double a = i * Math.PI / 3;
+						var bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+						if (bolt != null) {
+							bolt.setPos(this.getX() + Math.cos(a) * 7, this.getY(), this.getZ() + Math.sin(a) * 7);
+							bolt.setVisualOnly(true);
+							level.addFreshEntity(bolt);
+						}
+					}
+					Abilities.fx(level, ParticleTypes.END_ROD, this.getX(), this.getY() + 3, this.getZ(), 150, 2.5, 2.5, 2.5, 0.4);
+					Abilities.fx(level, ParticleTypes.REVERSE_PORTAL, this.getX(), this.getY() + 2, this.getZ(), 120, 3, 2, 3, 0.2);
+				}
 			}
 			case ROAR -> {
 				if (t == 10) {
@@ -410,7 +506,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		if (ft % 5 == 0) {
 			for (Player p : level.getEntitiesOfClass(Player.class, new AABB(hand, end).inflate(1.0))) {
 				if (p.getBoundingBox().inflate(0.3).clip(hand, end).isPresent()) {
-					p.hurtServer(level, this.damageSources().indirectMagic(this, this), this.isEnragedState() ? 4f : 3f);
+					p.hurtServer(level, this.damageSources().indirectMagic(this, this), this.dmg(3.5f));
 					p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1));
 				}
 			}
@@ -487,7 +583,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				Abilities.fx(level, ParticleTypes.END_ROD, g.pos.getX() + 0.5, g.pos.getY() + 0.8, g.pos.getZ() + 0.5, 3, 0.2, 0.3, 0.2, 0.04);
 				if (g.hurts) {
 					for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(g.pos).inflate(0.4, 1.0, 0.4), e -> !(e instanceof Monster))) {
-						e.hurtServer(level, this.damageSources().mobAttack(this), 7f);
+						e.hurtServer(level, this.damageSources().mobAttack(this), this.dmg(7f));
 						e.push(0, 0.75, 0);
 						e.hurtMarked = true;
 					}
@@ -506,6 +602,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	@Override
 	protected void onEnrage(ServerLevel level) {
 		super.onEnrage(level);
+		this.entityData.set(PHASE, (byte) 1);
 		if (this.attack != Attack.NONE) this.endAttack();
 		this.startAttack(level, Attack.ROAR);
 		Abilities.announce(level, this, Component.translatable("boss.overworld_reborn.pylons").withStyle(ChatFormatting.LIGHT_PURPLE));
@@ -605,7 +702,11 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
 		controllers.add(new AnimationController<Colossus>("main", 6, test -> {
 					if (this.isDeadOrDying()) return test.setAndContinue(DEATH);
-					return test.setAndContinue(test.isMoving() ? WALK : IDLE);
+					double dx = this.getX() - this.xo, dz = this.getZ() - this.zo;
+					double v = Math.sqrt(dx * dx + dz * dz);
+					boolean moving = this.entityData.get(WALKING);
+					test.setControllerSpeed(moving ? (float) Mth.clamp(v / 0.11, 0.8, 2.0) : 1.0f);
+					return test.setAndContinue(moving ? WALK : IDLE);
 				})
 						.triggerableAnim("sweep", RawAnimation.begin().thenPlay("attack.sweep"))
 						.triggerableAnim("stomp", RawAnimation.begin().thenPlay("attack.stomp"))
@@ -615,7 +716,9 @@ public class Colossus extends RebornBoss implements GeoEntity {
 						.triggerableAnim("beam", RawAnimation.begin().thenPlay("attack.beam_charge").thenLoop("attack.beam_loop"))
 						.triggerableAnim("dash", RawAnimation.begin().thenPlay("move.dash"))
 						.triggerableAnim("roar", RawAnimation.begin().thenPlay("misc.roar"))
-						.triggerableAnim("stagger", RawAnimation.begin().thenPlay("misc.stagger")),
+						.triggerableAnim("stagger", RawAnimation.begin().thenPlay("misc.stagger"))
+						.triggerableAnim("charge", RawAnimation.begin().thenPlay("attack.charge"))
+						.triggerableAnim("phase", RawAnimation.begin().thenPlay("misc.phase_transition")),
 				new AnimationController<Colossus>("hurt", 0, test -> PlayState.STOP)
 						.triggerableAnim("hurt", RawAnimation.begin().thenPlay("misc.hurt")));
 	}

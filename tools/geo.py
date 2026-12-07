@@ -69,85 +69,86 @@ class Geo:
 
 # ================================================================ the Colossus
 def colossus():
+    """Humanoid crystal knight-tyrant, ~78px tall. Legs ~45% of the height, joints pivoted at hips/knees/shoulders/elbows/neck."""
     g = Geo("amethyst_colossus")
     ST, ST2, VEIN, CR, CRL = "#2c2440", "#1c1830", "#c060ff", "#9a4ae8", "#e0a8ff"
     g.bone("root", None, (0, 0, 0))
     for s, n in ((1, "l"), (-1, "r")):
-        g.bone(f"leg_{n}", "root", (7 * s, 24, 1))
-        g.cube(f"leg_{n}", (7 * s - 5, 12, -4), (10, 12, 10), "magma", ST2, VEIN)
-        g.bone(f"shin_{n}", f"leg_{n}", (7 * s, 13, 1))
-        g.cube(f"shin_{n}", (7 * s - 5.5, 2, -4.5), (11, 11, 11), "magma", ST, VEIN)
-        g.cube(f"shin_{n}", (7 * s - 6.5, 0, -7), (13, 3, 14), "stone", ST2)
-        g.spike(f"knee_{n}", f"shin_{n}", (7 * s, 9, -5), (-60, 0, 0), 3, 8, CRL)
-        g.spike(f"calf_{n}", f"shin_{n}", (7 * s + 5 * s, 6, 1), (0, 0, -50 * s), 3, 6, CR)
-    g.bone("hurt_root", "root", (0, 24, 0))
-    g.bone("torso", "hurt_root", (0, 24, 0))
-    g.cube("torso", (-12, 22, -8), (24, 8, 16), "magma", ST2, VEIN)
-    g.cube("torso", (-9, 30, -6), (18, 8, 12), "magma", ST, VEIN)
-    g.bone("chest", "torso", (0, 36, 0))
-    g.cube("chest", (-16, 38, -10), (32, 20, 20), "magma", ST, VEIN)
-    g.cube("chest", (-11, 57, -8), (22, 3, 16), "stone", ST2)
-    g.bone("core", "chest", (0, 48, -11))
-    g.cube("core", (-6, 41, -12), (12, 14, 3), "glow", "#e070ff")
-    g.cube("core", (-3, 44, -13), (6, 8, 1), "glow", "#ffd0ff")
-    for i in range(7):
+        hx = 6 * s
+        g.bone(f"leg_{n}", "root", (hx, 34, 0))                       # hip joint
+        g.cube(f"leg_{n}", (hx - 4.5, 18, -4.5), (9, 16, 9), "magma", ST2, VEIN)
+        g.cube(f"leg_{n}", (hx - 5, 25, -5.5), (10, 6, 2), "stone", ST)         # thigh plate
+        g.bone(f"shin_{n}", f"leg_{n}", (hx, 18, 0))                  # knee joint
+        g.cube(f"shin_{n}", (hx - 4, 3, -4), (8, 15, 8), "magma", ST, VEIN)
+        g.cube(f"shin_{n}", (hx - 4.5, 10, -5), (9, 8, 2), "stone", ST2)        # greave
+        g.spike(f"knee_{n}", f"shin_{n}", (hx, 16, -4.5), (-70, 0, 0), 3, 6, CRL)
+        g.bone(f"foot_{n}", f"shin_{n}", (hx, 3, 0))                  # ankle
+        g.cube(f"foot_{n}", (hx - 5, 0, -7), (10, 3, 12), "stone", ST2)
+    g.bone("hurt_root", "root", (0, 34, 0))
+    g.bone("torso", "hurt_root", (0, 34, 0))                           # waist joint
+    g.cube("torso", (-11, 32, -6), (22, 7, 12), "magma", ST2, VEIN)            # pelvis / belt
+    g.cube("torso", (-12, 26, -6.5), (8, 7, 1), "stone", ST)                   # tassets
+    g.cube("torso", (4, 26, -6.5), (8, 7, 1), "stone", ST)
+    g.cube("torso", (-8, 39, -5), (16, 6, 10), "magma", ST, VEIN)              # waist
+    g.bone("chest", "torso", (0, 44, 0))
+    g.cube("chest", (-14, 45, -8), (28, 19, 16), "magma", ST, VEIN)
+    g.cube("chest", (-10, 63, -6), (20, 2, 12), "stone", ST2)                  # collar
+    g.bone("core", "chest", (0, 54, -9))
+    g.cube("core", (-5, 48, -10), (10, 12, 3), "glow", "#e070ff")
+    g.cube("core", (-2.5, 51, -11), (5, 6, 1), "glow", "#ffd0ff")
+    for i in range(6):
         x = (-1) ** i * (2 + i % 3 * 3)
-        g.spike(f"spine{i}", "chest", (x, 57 - i * 3, 9), (-35 - i * 5, 0, x * 2.5), 3 + (i < 3), 9 + (6 - i) * 2, CRL if i % 3 == 0 else CR)
-    for i, (x, y, rz) in enumerate(((-16, 52, 55), (16, 48, -60), (-15, 42, 70), (16, 40, -65))):
-        g.spike(f"side{i}", "chest", (x, y, 0), (0, 0, rz), 3, 6 + i % 2 * 3, CR)
-    # crystal mantle (three swinging plates)
-    g.bone("cape1", "chest", (0, 57, 10))
-    g.cube("cape1", (-12, 44, 10), (24, 13, 2), "magma", ST, VEIN)
-    g.bone("cape2", "cape1", (0, 44, 10))
-    g.cube("cape2", (-11, 32, 10), (22, 12, 2), "magma", ST2, VEIN)
-    g.bone("cape3", "cape2", (0, 32, 10))
-    g.cube("cape3", (-10, 22, 10), (20, 10, 2), "magma", ST, VEIN)
-    for i, x in enumerate((-7, 0, 7)):
-        g.spike(f"capeshard{i}", "cape3", (x, 22, 11), (180, 0, 0), 2, 6 + (i == 1) * 4, CRL)
-    # head
-    g.bone("head", "chest", (0, 58, -3))
-    g.cube("head", (-6, 58, -9), (12, 11, 12), "magma", ST, VEIN, "glow_eyes", eye="#ff60e0")
-    g.cube("head", (-7, 63, -10), (14, 3, 1), "stone", ST2)
-    g.bone("jaw", "head", (0, 60, -3))
-    g.cube("jaw", (-5, 56, -9), (10, 4, 8), "magma", ST2, VEIN)
+        g.spike(f"spine{i}", "chest", (x, 63 - i * 3, 7), (-40 - i * 5, 0, 0), 3, 8 + (5 - i) * 2, CRL if i % 3 == 0 else CR)
+    g.bone("cape1", "chest", (0, 63, 8))
+    g.cube("cape1", (-11, 50, 8), (22, 13, 2), "magma", ST, VEIN)
+    g.bone("cape2", "cape1", (0, 50, 8))
+    g.cube("cape2", (-10, 38, 8), (20, 12, 2), "magma", ST2, VEIN)
+    g.bone("cape3", "cape2", (0, 38, 8))
+    g.cube("cape3", (-9, 27, 8), (18, 11, 2), "magma", ST, VEIN)
+    g.bone("neck", "chest", (0, 64, -1))                               # neck joint
+    g.cube("neck", (-3, 64, -4), (6, 3, 6), "magma", ST2, VEIN)
+    g.bone("head", "neck", (0, 66, -1))
+    g.cube("head", (-5, 66, -6), (10, 10, 10), "magma", ST, VEIN, "glow_eyes", eye="#ff60e0")
+    g.cube("head", (-5.5, 70, -7), (11, 2, 1), "stone", ST2)                   # brow
+    g.bone("jaw", "head", (0, 68, 2))
+    g.cube("jaw", (-4, 64, -6), (8, 3, 7), "magma", ST2, VEIN)
     for s, n in ((1, "l"), (-1, "r")):
-        g.bone(f"horn_{n}", "head", (6 * s, 66, -3), (20, 0, -55 * s))
-        g.cube(f"horn_{n}", (6 * s - 2, 66, -5), (4, 9, 4), "crystal", CR)
-        g.bone(f"horn2_{n}", f"horn_{n}", (6 * s, 75, -3), (35, 0, 45 * s))
-        g.cube(f"horn2_{n}", (6 * s - 1.5, 75, -4.5), (3, 8, 3), "crystal", CRL)
-        g.bone(f"horn3_{n}", f"horn2_{n}", (6 * s, 83, -3), (30, 0, 30 * s))
-        g.cube(f"horn3_{n}", (6 * s - 1, 83, -4), (2, 6, 2), "glow", "#ffd0ff")
-    for i, (x, h, rz) in enumerate(((-3, 10, 12), (0, 15, 0), (3, 10, -12))):
-        g.spike(f"crown{i}", "head", (x, 69, -2), (-8, 0, rz), 2 + (i == 1), h, CRL if i == 1 else CR)
-    g.bone("halo", "head", (0, 65, 8))
+        g.bone(f"horn_{n}", "head", (4.5 * s, 75, -1), (-25, 0, 0))
+        g.cube(f"horn_{n}", (4.5 * s - 1.5, 75, -2.5), (3, 7, 3), "crystal", CR)
+        g.bone(f"horn2_{n}", f"horn_{n}", (4.5 * s, 82, -1), (-35, 0, 0))
+        g.cube(f"horn2_{n}", (4.5 * s - 1, 82, -2), (2, 6, 2), "crystal", CRL)
+        g.bone(f"horn3_{n}", f"horn2_{n}", (4.5 * s, 88, -1), (-30, 0, 0))
+        g.cube(f"horn3_{n}", (4.5 * s - 0.5, 88, -1.5), (1, 4, 1), "glow", "#ffd0ff")
+    g.spike("crown", "head", (0, 76, -2), (-10, 0, 0), 2, 9, CRL)
+    g.bone("halo", "head", (0, 73, 7))
     for i in range(12):
         a = i * math.pi / 6
         ln = 4 if i % 2 else 2
-        g.cube("halo", (math.cos(a) * 12 - 1, 65 + math.sin(a) * 12 - ln / 2, 7), (2, ln, 2), "glow", "#f0c0ff")
-    # arms: left = prism cannon (beam), right = crystal talons
+        g.cube("halo", (math.cos(a) * 10 - 1, 73 + math.sin(a) * 10 - ln / 2, 6), (2, ln, 2), "glow", "#f0c0ff")
     for s, n in ((1, "l"), (-1, "r")):
-        g.bone(f"shoulder_{n}", "chest", (21 * s, 54, 0))
-        g.cube(f"shoulder_{n}", (21 * s - 8, 51, -8), (16, 9, 16), "magma", ST, VEIN)
-        for j, (dx, h, rx) in enumerate(((-5, 8, -15), (-1, 14, 0), (3, 10, 15), (6, 6, 5))):
-            g.spike(f"pd{n}{j}", f"shoulder_{n}", (21 * s + dx * s, 60, 0), (rx, 0, -25 * s), 3, h, CRL if j == 1 else CR)
-        g.bone(f"arm_{n}", f"shoulder_{n}", (21 * s, 53, 0))
-        g.cube(f"arm_{n}", (21 * s - 5, 40, -5), (10, 13, 10), "magma", ST2, VEIN)
-        g.bone(f"forearm_{n}", f"arm_{n}", (21 * s, 41, 0))
-        g.cube(f"forearm_{n}", (21 * s - 6, 29, -6), (12, 12, 12), "magma", ST, VEIN)
-        g.bone(f"hand_{n}", f"forearm_{n}", (21 * s, 29, 0))
+        sx = 18 * s
+        g.bone(f"shoulder_{n}", "chest", (sx, 61, 0))                 # shoulder joint
+        g.cube(f"shoulder_{n}", (sx - 6.5, 58, -6.5), (13, 8, 13), "magma", ST, VEIN)     # pauldron
+        for j, (dz, h) in enumerate(((-3, 7), (0, 11), (3, 7))):
+            g.spike(f"pd{n}{j}", f"shoulder_{n}", (sx + 2 * s, 66, dz), (dz * -6, 0, 0), 3, h, CRL if j == 1 else CR)
+        g.bone(f"arm_{n}", f"shoulder_{n}", (sx, 61, 0))
+        g.cube(f"arm_{n}", (sx - 4, 47, -4), (8, 13, 8), "magma", ST2, VEIN)
+        g.bone(f"forearm_{n}", f"arm_{n}", (sx, 47, 0))              # elbow joint
+        g.cube(f"forearm_{n}", (sx - 4.5, 34, -4.5), (9, 13, 9), "magma", ST, VEIN)
+        g.bone(f"hand_{n}", f"forearm_{n}", (sx, 34, 0))             # wrist
         if n == "l":
-            g.cube("hand_l", (21 - 4.5, 17, -4.5), (9, 12, 9), "glow", "#e070ff")
-            for j, (dx, dz) in enumerate(((-4, -4), (4, -4), (-4, 4), (4, 4))):
-                g.spike(f"prism{j}", "hand_l", (21 + dx, 21, dz), (180 + dz * 7, 0, dx * 7), 2, 8, CRL)
-            g.bone("beam_origin", "hand_l", (21, 14, 0))
+            g.cube("hand_l", (sx - 3.5, 25, -3.5), (7, 9, 7), "glow", "#e070ff")
+            for j, (dx, dz) in enumerate(((-3, -3), (3, -3), (-3, 3), (3, 3))):
+                g.spike(f"prism{j}", "hand_l", (sx + dx, 30, dz), (180, 0, 0), 2, 6, CRL)
+            g.bone("beam_origin", "hand_l", (sx, 24, 0))
         else:
-            g.cube("hand_r", (-21 - 5.5, 21, -5.5), (11, 8, 11), "magma", ST2, VEIN)
-            for j, dx in enumerate((-4, 0, 4)):
-                g.spike(f"claw{j}", "hand_r", (-21 + dx, 22, -3), (160, 0, dx * 3), 2, 9, CRL)
-    g.bone("orbit", "root", (0, 40, 0))
+            g.cube("hand_r", (sx - 4, 27, -4), (8, 7, 8), "magma", ST2, VEIN)
+            for j, dx in enumerate((-3, 0, 3)):
+                g.spike(f"claw{j}", "hand_r", (sx + dx, 28, -2), (180, 0, 0), 2, 7, CRL)
+    g.bone("orbit", "root", (0, 48, 0))
     for i in range(8):
         a = i * math.pi / 4
-        g.cube("orbit", (math.cos(a) * 25 - 1.5, 34 + (i % 4) * 4, math.sin(a) * 25 - 1.5), (3, 8 if i % 2 else 5, 3), "crystal", CRL)
+        g.cube("orbit", (math.cos(a) * 24 - 1.5, 42 + (i % 4) * 4, math.sin(a) * 24 - 1.5), (3, 8 if i % 2 else 5, 3), "crystal", CRL)
     g.export()
 
 
@@ -175,13 +176,20 @@ def write_animations():
                                                                          "position": [0, sin(120, 1.5), 0]},
             "core": {"scale": [f"1+{sin(180, 0.06)}", f"1+{sin(180, 0.06)}", 1]}, "jaw": {"rotation": [f"2+{sin(60, 2)}", 0, 0]}}
     A["misc.idle"] = {"loop": True, "animation_length": 4.0, "bones": idle}
-    walk = dict(idle)
-    walk.update({"leg_l": {"rotation": [sin(225, 24), 0, 0]}, "leg_r": {"rotation": [sin(225, -24), 0, 0]},
-                 "shin_l": {"rotation": [f"math.max(0,{sin(225, -28, -90)})", 0, 0]}, "shin_r": {"rotation": [f"math.max(0,{sin(225, 28, -90)})", 0, 0]},
-                 "torso": {"rotation": [6, sin(225, 5), sin(225, 3)], "position": [0, f"math.abs({sin(225, 1.5)})*-1", 0]},
-                 "shoulder_l": {"rotation": [sin(225, -16), 0, 0]}, "shoulder_r": {"rotation": [sin(225, 16), 0, 0]},
-                 "head": {"rotation": [-4, sin(225, -4), 0]}})
-    A["move.walk"] = {"loop": True, "animation_length": 1.6, "bones": walk}
+    walk = {k: v for k, v in idle.items() if k not in ("shoulder_l", "shoulder_r", "head")}
+    W = 360
+    walk.update({
+        "leg_l": {"rotation": [sin(W, -32), 0, 0]}, "leg_r": {"rotation": [sin(W, 32), 0, 0]},
+        "shin_l": {"rotation": [f"math.max(0,{sin(W, 45, 90)})", 0, 0]}, "shin_r": {"rotation": [f"math.max(0,{sin(W, -45, 90)})", 0, 0]},
+        "foot_l": {"rotation": [sin(W, 10, 30), 0, 0]}, "foot_r": {"rotation": [sin(W, -10, 30), 0, 0]},
+        "torso": {"rotation": [8, sin(W, 7), sin(W, -3)], "position": [0, f"math.abs({sin(W, 2)})*-1", 0]},
+        "chest": {"rotation": [sin(2 * W, 2), sin(W, -5), 0]},
+        "shoulder_l": {"rotation": [sin(W, 26), 0, -4]}, "shoulder_r": {"rotation": [sin(W, -26), 0, 4]},
+        "forearm_l": {"rotation": [f"-12+{sin(W, -10)}", 0, 0]}, "forearm_r": {"rotation": [f"-12+{sin(W, 10)}", 0, 0]},
+        "head": {"rotation": [-6, sin(W, -4), 0]},
+        "cape1": {"rotation": [f"12+{sin(2 * W, 4)}", 0, 0]}, "cape2": {"rotation": [f"8+{sin(2 * W, 5, 40)}", 0, 0]},
+        "cape3": {"rotation": [f"6+{sin(2 * W, 6, 80)}", 0, 0]}})
+    A["move.walk"] = {"loop": True, "animation_length": 1.0, "bones": walk}
     A["attack.sweep"] = {"animation_length": 1.25, "bones": {
         "shoulder_r": {"rotation": kf([(0, [0, 0, 0]), (0.45, [-60, -35, -50]), (0.62, [-95, 55, -10]), (0.9, [-40, 30, 0]), (1.25, [0, 0, 0])])},
         "forearm_r": {"rotation": kf([(0, [0, 0, 0]), (0.45, [-50, 0, 0]), (0.62, [-10, 0, 0]), (1.25, [0, 0, 0])])},
@@ -263,6 +271,37 @@ def write_animations():
         "halo": {"scale": kf([(0, [1, 1, 1]), (1.6, [1.3, 1.3, 1.3]), (2.6, [0.01, 0.01, 0.01])])},
         "orbit": {"position": kf([(0, [0, 0, 0]), (2.0, [0, -38, 0])], "linear"),
                   "scale": kf([(0, [1, 1, 1]), (2.4, [0.6, 0.6, 0.6]), (3.0, [0.01, 0.01, 0.01])])}}}
+    A["misc.phase_transition"] = {"animation_length": 2.5, "bones": {
+        "torso": {"rotation": kf([(0, [0, 0, 0]), (0.8, [35, 0, 0]), (1.4, [35, 0, 0]), (1.7, [-30, 0, 0]), (2.2, [-25, 0, 0]), (2.5, [0, 0, 0])]),
+                  "position": kf([(0, [0, 0, 0]), (0.8, [0, -6, 0]), (1.4, [0, -6, 0]), (1.7, [0, 3, 0]), (2.5, [0, 0, 0])])},
+        "leg_l": {"rotation": kf([(0, [0, 0, 0]), (0.8, [-35, 0, 0]), (1.4, [-35, 0, 0]), (1.7, [0, 0, 0])])},
+        "leg_r": {"rotation": kf([(0, [0, 0, 0]), (0.8, [-35, 0, 0]), (1.4, [-35, 0, 0]), (1.7, [0, 0, 0])])},
+        "shin_l": {"rotation": kf([(0, [0, 0, 0]), (0.8, [60, 0, 0]), (1.4, [60, 0, 0]), (1.7, [0, 0, 0])])},
+        "shin_r": {"rotation": kf([(0, [0, 0, 0]), (0.8, [60, 0, 0]), (1.4, [60, 0, 0]), (1.7, [0, 0, 0])])},
+        "shoulder_l": {"rotation": kf([(0, [0, 0, 0]), (0.8, [-70, -40, 0]), (1.4, [-70, -40, 0]), (1.7, [-60, 0, -80]), (2.2, [-60, 0, -80]), (2.5, [0, 0, 0])])},
+        "shoulder_r": {"rotation": kf([(0, [0, 0, 0]), (0.8, [-70, 40, 0]), (1.4, [-70, 40, 0]), (1.7, [-60, 0, 80]), (2.2, [-60, 0, 80]), (2.5, [0, 0, 0])])},
+        "forearm_l": {"rotation": kf([(0, [0, 0, 0]), (0.8, [-80, 0, 0]), (1.4, [-80, 0, 0]), (1.7, [0, 0, 0])])},
+        "forearm_r": {"rotation": kf([(0, [0, 0, 0]), (0.8, [-80, 0, 0]), (1.4, [-80, 0, 0]), (1.7, [0, 0, 0])])},
+        "head": {"rotation": kf([(0, [0, 0, 0]), (0.8, [30, 0, 0]), (1.7, [-40, 0, 0]), (2.2, [-35, 0, 0]), (2.5, [0, 0, 0])])},
+        "jaw": {"rotation": kf([(0, [0, 0, 0]), (1.7, [45, 0, 0]), (2.2, [45, 0, 0]), (2.5, [0, 0, 0])])},
+        "core": {"scale": kf([(0, [1, 1, 1]), (1.4, [0.6, 0.6, 0.6]), (1.7, [2.2, 2.2, 1.5]), (2.5, [1.3, 1.3, 1.1])])},
+        "halo": {"scale": kf([(0, [1, 1, 1]), (1.4, [0.5, 0.5, 0.5]), (1.7, [1.6, 1.6, 1.6]), (2.5, [1.2, 1.2, 1.2])]),
+                 "rotation": [0, 0, "query.anim_time*-500"]},
+        "orbit": {"scale": kf([(0, [1, 1, 1]), (1.4, [0.4, 1, 0.4]), (1.7, [1.8, 1, 1.8]), (2.5, [1, 1, 1])])}}}
+    A["attack.charge"] = {"animation_length": 1.6, "bones": {
+        "torso": {"rotation": kf([(0, [0, 0, 0]), (0.5, [30, 0, 0]), (1.4, [38, 0, 0]), (1.6, [0, 0, 0])]),
+                  "position": kf([(0, [0, 0, 0]), (0.5, [0, -4, 0]), (0.6, [0, 0, 0])])},
+        "shoulder_l": {"rotation": kf([(0, [0, 0, 0]), (0.5, [55, 0, -25]), (1.4, [40, 0, -25]), (1.6, [0, 0, 0])])},
+        "shoulder_r": {"rotation": kf([(0, [0, 0, 0]), (0.5, [55, 0, 25]), (1.4, [40, 0, 25]), (1.6, [0, 0, 0])])},
+        "leg_l": {"rotation": [sin(900, -42), 0, 0]},
+        "leg_r": {"rotation": [sin(900, 42), 0, 0]},
+        "shin_l": {"rotation": [f"math.max(0,{sin(900, 60, 90)})", 0, 0]},
+        "shin_r": {"rotation": [f"math.max(0,{sin(900, -60, 90)})", 0, 0]},
+        "head": {"rotation": kf([(0, [0, 0, 0]), (0.5, [-30, 0, 0]), (1.6, [0, 0, 0])])},
+        "jaw": {"rotation": kf([(0, [0, 0, 0]), (0.5, [40, 0, 0]), (1.4, [35, 0, 0]), (1.6, [0, 0, 0])])},
+        "cape1": {"rotation": kf([(0, [0, 0, 0]), (0.7, [-55, 0, 0]), (1.4, [-55, 0, 0]), (1.6, [0, 0, 0])])},
+        "cape2": {"rotation": kf([(0, [0, 0, 0]), (0.7, [-25, 0, 0]), (1.6, [0, 0, 0])])}}}
+    A["attack.shatter"] = A["attack.stomp"]
     os.makedirs(f"{OUT}/geckolib/animations/entity", exist_ok=True)
     json.dump({"format_version": "1.8.0", "animations": A}, open(f"{OUT}/geckolib/animations/entity/amethyst_colossus.animation.json", "w"), indent=1)
     json.dump({"format_version": "1.8.0", "animations": {"misc.idle": {"loop": True, "animation_length": 1.0, "bones": {

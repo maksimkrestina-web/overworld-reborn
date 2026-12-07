@@ -84,6 +84,14 @@ public abstract class RebornBoss extends RebornMonster {
 	protected void onStagger(ServerLevel level) {
 	}
 
+	protected void setInvulnerableFor(int ticks) {
+		this.invulnerableTicks = Math.max(this.invulnerableTicks, ticks);
+	}
+
+	protected void setBarColor(BossEvent.BossBarColor color) {
+		this.bossEvent.setColor(color);
+	}
+
 	protected boolean isStaggered() {
 		return this.staggerTicks > 0;
 	}
