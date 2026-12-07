@@ -193,6 +193,29 @@ for biome in G["BOSS_OF"]:
           "oasis": "Queen's Nest", "marsh": "Mother's Lair", "crimson": "Pumpkin Court", "jade": "Ronin Dojo"}[biome]
     EXTRA_LANG[f"structure.overworld_reborn.boss_arena_{biome}"] = (ru, en)
 
+# ================================================================ NO LAKE FEATURES (crash with C2ME/VMP: lakes read biomes outside the gen region)
+LAKES = {f"{NS}:{k}" for k in ("crystal_pool", "volcanic_lava_lake", "oasis_ponds", "marsh_pools", "cave_pools")}
+def wdisk(name, targets, r):
+    put(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": "minecraft:disk", "config": {
+        "half_height": 1, "radius": {"type": "minecraft:uniform", "min_inclusive": r[0], "max_inclusive": r[1]},
+        "state_provider": {"fallback": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:water", "Properties": {"level": "0"}}}, "rules": []},
+        "target": {"type": "minecraft:matching_blocks", "blocks": targets}}})
+    put(f"data/{NS}/worldgen/placed_feature/{name}.json", {"feature": f"{NS}:{name}", "placement": [
+        {"type": "minecraft:rarity_filter", "chance": 2}, {"type": "minecraft:in_square"},
+        {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"}, {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": -1},
+        {"type": "minecraft:biome"}]})
+wdisk("oasis_water", ["minecraft:sand", "minecraft:grass_block", "minecraft:coarse_dirt"], (2, 4))
+wdisk("marsh_water", ["minecraft:mud", "minecraft:grass_block", "minecraft:dirt"], (2, 5))
+for path_, obj in list(FILES.items()):
+    if "/worldgen/biome/" in path_ and isinstance(obj, dict) and "features" in obj:
+        obj["features"] = [[f for f in step if f not in LAKES] for step in obj["features"]]
+FILES[f"data/{NS}/worldgen/biome/desert_oasis.json"]["features"][1].append(f"{NS}:oasis_water")
+FILES[f"data/{NS}/worldgen/biome/glowing_marsh.json"]["features"][1].append(f"{NS}:marsh_water")
+for k in ("crystal_pool", "volcanic_lava_lake", "oasis_pond", "marsh_pool", "cave_pool"):
+    FILES.pop(f"data/{NS}/worldgen/configured_feature/{k}.json", None)
+for k in LAKES:
+    FILES.pop(f"data/{NS}/worldgen/placed_feature/{k.split(':')[1]}.json", None)
+
 # ================================================================ MOD MOB SPAWNS
 M = lambda eid, w, a, b: {"type": f"{NS}:{eid}", "weight": w, "minCount": a, "maxCount": b}
 CUSTOM_SPAWNS = {

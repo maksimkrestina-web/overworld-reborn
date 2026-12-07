@@ -29,7 +29,7 @@
   [
    "minecraft:lake_lava_underground",
    "minecraft:lake_lava_surface",
-   "overworld_reborn:oasis_ponds"
+   "overworld_reborn:oasis_water"
   ],
   [
    "minecraft:amethyst_geode"
@@ -79,8 +79,7 @@
    "overworld_reborn:cave_dripstone",
    "overworld_reborn:cave_crystals",
    "overworld_reborn:cave_mushrooms",
-   "overworld_reborn:cave_moss",
-   "overworld_reborn:cave_pools"
+   "overworld_reborn:cave_moss"
   ],
   [
    "minecraft:spring_water",
