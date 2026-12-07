@@ -66,7 +66,11 @@ public class CrystalShard extends AbstractHurtingProjectile implements GeoEntity
 
 	@Override
 	protected boolean canHitEntity(Entity target) {
-		return super.canHitEntity(target) && !(target instanceof Monster);
+		if (!super.canHitEntity(target) || target == this.getOwner()) return false;
+		if (this.getOwner() instanceof net.minecraft.world.entity.player.Player) {
+			return !(target instanceof net.minecraft.world.entity.player.Player) && target instanceof net.minecraft.world.entity.LivingEntity;
+		}
+		return !(target instanceof Monster);
 	}
 
 	@Override

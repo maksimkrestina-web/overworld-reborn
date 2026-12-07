@@ -1,6 +1,7 @@
 package com.overworldreborn;
 
 import com.overworldreborn.registry.ModEntities;
+import com.overworldreborn.registry.ModFeatures;
 import com.overworldreborn.registry.ModItems;
 import com.overworldreborn.registry.ModSounds;
 import net.fabricmc.api.ModInitializer;
@@ -21,6 +22,7 @@ public class OverworldReborn implements ModInitializer {
 		ModSounds.init();
 		ModEntities.init();
 		ModItems.init();
+		ModFeatures.init();
 		LOGGER.info("Overworld Reborn loaded");
 	}
 }

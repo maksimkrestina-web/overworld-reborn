@@ -5,6 +5,7 @@ import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
 import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
+import com.overworldreborn.entity.MiniBosses;
 import com.overworldreborn.registry.ModEntities;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -30,6 +31,10 @@ public final class ClientRegistry {
 		EntityRenderers.register(ModEntities.BOG_CAPYBARA, ctx -> new GeoMobRenderer<>(ctx, "bog_capybara", 0.5f));
 		EntityRenderers.register(ModEntities.JADE_RED_PANDA, ctx -> new GeoMobRenderer<>(ctx, "jade_red_panda", 0.33f));
 		EntityRenderers.register(ModEntities.AMETHYST_COLOSSUS, ColossusRenderer::new);
+		EntityRenderers.register(ModEntities.FORGOTTEN_KING, ctx -> new GeoMobRenderer<>(ctx, "forgotten_king", 0.55f));
+		EntityRenderers.register(ModEntities.GOBLIN_CHIEFTAIN, ctx -> new GeoMobRenderer<>(ctx, "goblin_chieftain", 0.66f));
+		EntityRenderers.register(ModEntities.FORGE_KEEPER, ctx -> new GeoMobRenderer<>(ctx, "forge_keeper", 0.88f));
+		EntityRenderers.register(ModEntities.STAR_WARDEN, ctx -> new GeoMobRenderer<>(ctx, "star_warden", 0.5f));
 		EntityRenderers.register(ModEntities.CRYSTAL_SHARD, ShardRenderer::new);
 	}
 }

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SKS",
+  "SHS",
+  "S S"
+ ],
+ "key": {
+  "S": "overworld_reborn:crystal_shard",
+  "K": "overworld_reborn:colossus_core",
+  "H": "minecraft:diamond_leggings"
+ },
+ "result": {
+  "id": "overworld_reborn:colossus_leggings",
+  "count": 1
+ }
+}

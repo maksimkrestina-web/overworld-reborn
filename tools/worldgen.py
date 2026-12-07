@@ -91,6 +91,14 @@ put(f"data/{NS}/structure/forest_shrine/great_tree_village.nbt"''')
 sub("part_structures3", 'spawner_cfg("forest_hunters", [mob("skeleton", "Лесной браконьер", "#6fbf3a", 24, equipment=eq_hunter)], 6, 2)',
     'spawner_cfg("forest_hunters", [{"data": {"entity": {"id": f"{NS}:forest_goblin"}}, "weight": 1}], 8, 3)')
 
+# ---------------------------------------------------------------- beastfolk village is peaceful now (the sanctum holds the forest vault)
+sub("part_structures3", 'sh.set(cx - 8, P + 1, cz + 1, *vault("east", f"{NS}:vault/forest_shrine"))',
+    'sh.set(cx - 8, P + 1, cz + 1, *barrel(LOOT_SHRINE))')
+sub("part_structures3", 'sh.set(cx, P + 1, cz + 9, *trial_spawner("forest_hunters"))',
+    'sh.set(cx, P + 1, cz + 9, st("composter", level="0"))')
+sub("part_structures3", 'sh.set(cx, P + 1, cz - 9, *trial_spawner("forest_beasts"))',
+    'sh.set(cx, P + 1, cz - 9, st("smoker", facing="north", lit="false"))')
+
 # ---------------------------------------------------------------- dungeons v5: replace the old observatory / crypt / forge builders
 sub("part_structures3", r"# -{64} Abandoned Observatory.*?(?=\n# ={64} PROCESSORS)",
     lambda m: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dungeons.py"), encoding="utf-8").read(), regex=True)
@@ -234,7 +242,10 @@ spawner_cfg("forge_heart", [vmob("blaze", "Хранитель горна", "#ffb
                             vmob("magma_cube", "Сердце горна", "#ffaa00", None, extra={"Size": 3}, weight=2),
                             modmob("magma_salamander", "Саламандра горна", "#ff8a3a", 34, weight=2)], 8, 3)
 spawner_cfg("root_goblins", [modmob("forest_goblin", "Гоблин-налётчик", "#8fbf4a", 26)], 8, 3)
-spawner_cfg("goblin_chief", [modmob("forest_goblin", "Вождь гоблинов", "#ffcc33", 110, dmg=9)], 1, 1, 20, per_player=False)
+# dungeon guardians: one boss per dungeon, its own spawner (key + loot on death)
+for cfg, eid in (("forgotten_king", "forgotten_king"), ("goblin_chief", "goblin_chieftain"), ("forge_heart", "forge_keeper"),
+                 ("star_warden", "star_warden")):
+    spawner_cfg(cfg, [modmob(eid)], 1, 1, 20, per_player=False)
 
 # ================================================================ NO LAKE FEATURES (crash with C2ME/VMP: lakes read biomes outside the gen region)
 LAKES = {f"{NS}:{k}" for k in ("crystal_pool", "volcanic_lava_lake", "oasis_ponds", "marsh_pools", "cave_pools")}
@@ -490,7 +501,15 @@ for e in BOSSES:
         {"rolls": 1, "entries": [it("diamond", 1, cnt(2, 4), looting(0, 1))]},
         {"rolls": 1, "entries": [it("experience_bottle", 1, cnt(4, 8))]},
         {"rolls": 1, "entries": [it("trial_key", 1, cnt(1, 1))]},
-        {"rolls": 1, "entries": [it(f"{NS}:crystal_shard", 1, cnt(4, 8))]}]})
+        {"rolls": 1, "entries": [it(f"{NS}:crystal_shard", 1, cnt(4, 8))]},
+        {"rolls": 1, "entries": [it(f"{NS}:colossus_core", 1, cnt(2, 3))]}]})
+for e in [e for e in ENTITIES if e["cat"] == "miniboss"]:
+    put(f"data/{NS}/loot_table/entities/{e['id']}.json", {"type": "minecraft:entity", "random_sequence": f"{NS}:entities/{e['id']}", "pools": [
+        {"rolls": 1, "entries": [LEG(e["set"])]},
+        {"rolls": 1, "conditions": [chance(0.5, 0.1)], "entries": [it(f"{NS}:{e['seal']}")]},
+        {"rolls": 1, "entries": [it("diamond", 1, cnt(1, 3), looting(0, 1))]},
+        {"rolls": 1, "entries": [it("experience_bottle", 1, cnt(3, 6))]},
+        {"rolls": 1, "conditions": [chance(0.3, 0.05)], "entries": [it("golden_apple", 3), it("enchanted_golden_apple", 1)]}]})
 # only the crystal crawler drops something useful (crystal shards for crafting); the rest drop nothing
 put(f"data/{NS}/loot_table/entities/crystal_crawler.json", {"type": "minecraft:entity", "pools": [
     {"rolls": 1, "conditions": [PLAYER, chance(0.6, 0.1)], "entries": [it(f"{NS}:crystal_shard", 1, cnt(1, 2), looting())]}]})
@@ -502,6 +521,15 @@ def shaped(name, pattern, key, result, count=1):
 shaped("resonant_prism", ["1C2", "CAC", "3C4"], {"1": f"{NS}:star_seal", "2": f"{NS}:crypt_seal", "3": f"{NS}:forge_seal",
                                                 "4": f"{NS}:forest_seal", "C": f"{NS}:crystal_shard", "A": "minecraft:amethyst_block"},
        f"{NS}:resonant_prism")
+for piece, pat in (("helmet", ["SKS", "SHS"]), ("chestplate", ["SKS", "SHS", "SSS"]), ("leggings", ["SKS", "SHS", "S S"]),
+                   ("boots", ["SKS", "SHS"])):
+    shaped(f"colossus_{piece}", pat, {"S": f"{NS}:crystal_shard", "K": f"{NS}:colossus_core", "H": f"minecraft:diamond_{piece}"},
+           f"{NS}:colossus_{piece}")
+put(f"data/{NS}/recipe/guide_book.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
+    "ingredients": ["minecraft:book", "minecraft:amethyst_shard"],
+    "result": {"id": "minecraft:written_book", "count": 1, "components": {"minecraft:written_book_content": {
+        "title": "Overworld Reborn", "author": "Overworld Reborn", "generation": 0, "resolved": True,
+        "pages": [{"translate": f"guide.overworld_reborn.p{i}"} for i in range(1, 11)]}}}})
 shaped("meteor_pickaxe", ["CDC", " S ", " S "], {"C": f"{NS}:crystal_shard", "D": "minecraft:diamond", "S": "minecraft:stick"}, f"{NS}:meteor_pickaxe")
 shaped("star_blade", ["C", "D", "S"], {"C": f"{NS}:crystal_shard", "D": "minecraft:diamond_sword", "S": "minecraft:echo_shard"}, f"{NS}:star_blade")
 shaped("constellation_helm", ["CCC", "CHC"], {"C": f"{NS}:crystal_shard", "H": "minecraft:diamond_helmet"}, f"{NS}:constellation_helm")

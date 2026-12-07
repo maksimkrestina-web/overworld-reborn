@@ -1,0 +1,52 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:book",
+  "minecraft:amethyst_shard"
+ ],
+ "result": {
+  "id": "minecraft:written_book",
+  "count": 1,
+  "components": {
+   "minecraft:written_book_content": {
+    "title": "Overworld Reborn",
+    "author": "Overworld Reborn",
+    "generation": 0,
+    "resolved": true,
+    "pages": [
+     {
+      "translate": "guide.overworld_reborn.p1"
+     },
+     {
+      "translate": "guide.overworld_reborn.p2"
+     },
+     {
+      "translate": "guide.overworld_reborn.p3"
+     },
+     {
+      "translate": "guide.overworld_reborn.p4"
+     },
+     {
+      "translate": "guide.overworld_reborn.p5"
+     },
+     {
+      "translate": "guide.overworld_reborn.p6"
+     },
+     {
+      "translate": "guide.overworld_reborn.p7"
+     },
+     {
+      "translate": "guide.overworld_reborn.p8"
+     },
+     {
+      "translate": "guide.overworld_reborn.p9"
+     },
+     {
+      "translate": "guide.overworld_reborn.p10"
+     }
+    ]
+   }
+  }
+ }
+}

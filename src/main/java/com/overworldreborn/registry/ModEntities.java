@@ -8,6 +8,7 @@ import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
 import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
+import com.overworldreborn.entity.MiniBosses;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -66,6 +67,10 @@ public final class ModEntities {
 	public static final EntityType<ModCreatures.Critter> BOG_CAPYBARA = creature("bog_capybara", ModCreatures.Critter::new, () -> ModCreatures.attrs(14, 0.22), 0.9f, 0.9f, false);
 	public static final EntityType<ModCreatures.Critter> JADE_RED_PANDA = creature("jade_red_panda", ModCreatures.Critter::new, () -> ModCreatures.attrs(10, 0.25), 0.6f, 0.7f, false);
 	public static final EntityType<Colossus> AMETHYST_COLOSSUS = monster("amethyst_colossus", Colossus::new, Colossus::createAttributes, 2.4f, 4.8f, false, false);
+	public static final EntityType<MiniBosses.ForgottenKing> FORGOTTEN_KING = monster("forgotten_king", MiniBosses.ForgottenKing::new, MiniBosses.ForgottenKing::createAttributes, 1.0f, 2.9f, false, false);
+	public static final EntityType<MiniBosses.GoblinChieftain> GOBLIN_CHIEFTAIN = monster("goblin_chieftain", MiniBosses.GoblinChieftain::new, MiniBosses.GoblinChieftain::createAttributes, 1.2f, 2.3f, false, false);
+	public static final EntityType<MiniBosses.ForgeKeeper> FORGE_KEEPER = monster("forge_keeper", MiniBosses.ForgeKeeper::new, MiniBosses.ForgeKeeper::createAttributes, 1.6f, 2.9f, true, false);
+	public static final EntityType<MiniBosses.StarWarden> STAR_WARDEN = monster("star_warden", MiniBosses.StarWarden::new, MiniBosses.StarWarden::createAttributes, 0.9f, 3.0f, false, false);
 
 	private static final ResourceKey<EntityType<?>> SHARD_KEY = ResourceKey.create(Registries.ENTITY_TYPE, OverworldReborn.id("crystal_shard"));
 	public static final EntityType<CrystalShard> CRYSTAL_SHARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, SHARD_KEY,

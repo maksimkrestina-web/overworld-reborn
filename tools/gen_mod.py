@@ -83,6 +83,10 @@ L("boss.overworld_reborn.pylons", "Колосс поднимает резона�
 L("boss.overworld_reborn.enraged", "%s впадает в ярость!", "%s becomes enraged!")
 BOSS_TITLES = {
     "amethyst_colossus": ("Страж кристальных пустошей", "Warden of the Crystal Wastes"),
+    "forgotten_king": ("Владыка некрополя", "Lord of the Necropolis"),
+    "goblin_chieftain": ("Хозяин Святилища корней", "Master of the Root Sanctum"),
+    "forge_keeper": ("Последний мастер Пламенной кузни", "Last Master of the Flame Forge"),
+    "star_warden": ("Хранитель звёздного неба", "Keeper of the Starry Sky"),
     "elder_treant": ("Древнейший из Великого леса", "Eldest of the Great Forest"),
     "magma_tyrant": ("Владыка вулканических разломов", "Lord of the Volcanic Crags"),
     "yeti_king": ("Повелитель Морозных клыков", "Ruler of the Frost Fangs"),
@@ -91,6 +95,35 @@ BOSS_TITLES = {
     "pumpkin_king": ("Хозяин Багряной рощи", "Master of the Crimson Grove"),
     "jade_ronin": ("Клинок без господина", "The Masterless Blade"),
 }
+GUIDE = [
+    ("§5§lOverworld Reborn§r\n\nПутеводитель по обновлённому миру.\n\nБиомы, подземелья, их стражи и Аметистовый Колосс.\n\n§8Потеряли книгу? Книга + осколок аметиста.",
+     "§5§lOverworld Reborn§r\n\nA guide to the reborn world.\n\nBiomes, dungeons, their guardians and the Amethyst Colossus.\n\n§8Lost it? Book + amethyst shard."),
+    ("§lБиомы§r\n\nКристальные пустоши\nВеликий лес\nВулканические скалы\nМорозные клыки\nОазис пустыни\nСветящиеся топи\nБагровая роща\nНефритовые скалы\n\nУ каждого свои мобы и звери.",
+     "§lBiomes§r\n\nCrystal Wastes\nGreat Forest\nVolcanic Crags\nFrost Fangs\nDesert Oasis\nGlowing Marsh\nCrimson Grove\nJade Cliffs\n\nEach has its own mobs and wildlife."),
+    ("§lПодземелья§r\n\n§9Звёздная обсерватория§0 — горы, кристаллы, снега\n\n§8Забытый некрополь§0 — тёмные леса, тайга, топи\n\n§cПламенная кузня§0 — вулканы\n\n§2Святилище корней§0 — леса",
+     "§lDungeons§r\n\n§9Star Observatory§0 — mountains, crystals, snow\n\n§8Forgotten Necropolis§0 — dark forests, taiga, marsh\n\n§cFlame Forge§0 — volcanoes\n\n§2Root Sanctum§0 — forests"),
+    ("§lКлючи и хранилища§r\n\nСпавнеры испытаний в подземельях выпускают волны врагов. Победите их — получите ключ.\n\nКлюч открывает хранилище подземелья с лучшей добычей.",
+     "§lKeys and vaults§r\n\nThe dungeons' trial spawners release waves of foes. Beat them to earn a key.\n\nThe key opens the dungeon's vault with its best loot."),
+    ("§lСтражи§r\n\nЗвёздный страж\nЗабытый Король\nХранитель горна\nВождь гоблинов\n\nУ каждого полоса здоровья и ярость на половине. Сильный натиск сбивает стража с ног.",
+     "§lGuardians§r\n\nStar Warden\nThe Forgotten King\nForge Keeper\nGoblin Chieftain\n\nEach has a boss bar and rages at half health. A fierce burst of hits staggers them."),
+    ("§lПечати§r\n\nВ хранилище каждого подземелья лежит печать: Звёзд, Склепа, Горна и Леса.\n\nСтраж тоже может её обронить.",
+     "§lSeals§r\n\nEach dungeon vault holds a seal: Star, Crypt, Forge and Forest.\n\nThe guardian may drop one too."),
+    ("§lРезонансная призма§r\n\n4 печати, 4 кристальных осколка и аметистовый блок.\n\nОсколки падают с кристальных ползунов и продаются у зверолюдей.",
+     "§lResonant Prism§r\n\n4 seals, 4 crystal shards and an amethyst block.\n\nShards drop from crystal crawlers and are sold by the beastfolk."),
+    ("§5§lАметистовый Колосс§r\n\nНайдите арену в Кристальных пустошах. ПКМ призмой по магнетиту в центре.\n\nКогда он поднимет кристаллы — разбейте аметистовые столпы киркой.",
+     "§5§lAmethyst Colossus§r\n\nFind the arena in the Crystal Wastes. Use the prism on the lodestone in its centre.\n\nWhen it raises crystals, mine the amethyst pillars."),
+    ("§lБроня Колосса§r\n\nС Колосса падают Ядра. Ядро, осколки и алмазный предмет брони дают часть брони Колосса.\n\nПолный комплект: сопротивление и залп осколков в ответ на удар.",
+     "§lColossus armour§r\n\nThe Colossus drops Cores. A core, shards and a diamond armour piece make a Colossus piece.\n\nFull set: resistance and a shard volley when hit."),
+    ("§lЗелья§r\n\nНеловкое зелье + кристальный осколок = Зелье кристальной кожи.\n\nНеловкое зелье + чешуя саламандры = Зелье саламандры.\n\nРедстоун продлевает оба.",
+     "§lPotions§r\n\nAwkward potion + crystal shard = Potion of Crystal Skin.\n\nAwkward potion + salamander scale = Salamander Potion.\n\nRedstone extends both."),
+]
+for i, (ru, en) in enumerate(GUIDE, 1):
+    L(f"guide.overworld_reborn.p{i}", ru, en)
+for pid, ru, en in (("crystal_skin", "кристальной кожи", "Crystal Skin"), ("salamander", "саламандры", "the Salamander")):
+    for k in ("", "long_"):
+        for kind, ru_k, en_k in (("potion", "Зелье", "Potion"), ("splash_potion", "Взрывное зелье", "Splash Potion"),
+                                 ("lingering_potion", "Туманное зелье", "Lingering Potion"), ("tipped_arrow", "Стрела", "Arrow")):
+            L(f"item.minecraft.{kind}.effect.{k}{pid}", f"{ru_k} {ru}", f"{en_k} of {en}")
 for k, (ru, en) in BOSS_TITLES.items():
     L(f"boss.overworld_reborn.{k}.title", ru, en)
 for k, (ru, en) in BIOME_NAMES.items():
@@ -244,6 +277,7 @@ import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
 import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
+import com.overworldreborn.entity.MiniBosses;
 import com.overworldreborn.item.RelicItem;
 import com.overworldreborn.item.ResonantPrism;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -349,6 +383,7 @@ import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
 import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
+import com.overworldreborn.entity.MiniBosses;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -409,6 +444,7 @@ import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
 import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
+import com.overworldreborn.entity.MiniBosses;
 import com.overworldreborn.registry.ModEntities;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;

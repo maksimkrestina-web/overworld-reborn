@@ -11,6 +11,7 @@ import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
 import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
+import com.overworldreborn.entity.MiniBosses;
 import com.overworldreborn.item.RelicItem;
 import com.overworldreborn.item.ResonantPrism;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -132,6 +133,11 @@ public final class ModItems {
 	public static final Item FORGE_SEAL = register("forge_seal", p -> new Item(p.stacksTo(16).rarity(Rarity.RARE).component(DataComponents.LORE, lore("forge_seal", 1, 1, 0)).fireResistant()));
 	public static final Item FOREST_SEAL = register("forest_seal", p -> new Item(p.stacksTo(16).rarity(Rarity.RARE).component(DataComponents.LORE, lore("forest_seal", 1, 1, 0))));
 	public static final Item RESONANT_PRISM = register("resonant_prism", p -> new ResonantPrism(p.stacksTo(1).rarity(Rarity.EPIC).component(DataComponents.LORE, lore("resonant_prism", 1, 2, 0))));
+	public static final Item COLOSSUS_HELMET = register("colossus_helmet", p -> new Item(p.humanoidArmor(armor("colossus_helmet", 33), ArmorType.HELMET).attributes(attrs(mod("colossus_helmet_armor", Attributes.ARMOR, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.HEAD), mod("colossus_helmet_toughness", Attributes.ARMOR_TOUGHNESS, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.HEAD), mod("colossus_helmet_0", Attributes.ARMOR, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.HEAD), mod("colossus_helmet_1", Attributes.MAX_HEALTH, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.HEAD))).rarity(Rarity.EPIC).component(DataComponents.LORE, lore("colossus_helmet", 1, 2, 0))));
+	public static final Item COLOSSUS_CHESTPLATE = register("colossus_chestplate", p -> new Item(p.humanoidArmor(armor("colossus_chestplate", 33), ArmorType.CHESTPLATE).attributes(attrs(mod("colossus_chestplate_armor", Attributes.ARMOR, 8, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.CHEST), mod("colossus_chestplate_toughness", Attributes.ARMOR_TOUGHNESS, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.CHEST), mod("colossus_chestplate_0", Attributes.ARMOR, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.CHEST), mod("colossus_chestplate_1", Attributes.MAX_HEALTH, 4.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.CHEST), mod("colossus_chestplate_2", Attributes.KNOCKBACK_RESISTANCE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.CHEST))).rarity(Rarity.EPIC).component(DataComponents.LORE, lore("colossus_chestplate", 1, 2, 0))));
+	public static final Item COLOSSUS_LEGGINGS = register("colossus_leggings", p -> new Item(p.humanoidArmor(armor("colossus_leggings", 33), ArmorType.LEGGINGS).attributes(attrs(mod("colossus_leggings_armor", Attributes.ARMOR, 6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.LEGS), mod("colossus_leggings_toughness", Attributes.ARMOR_TOUGHNESS, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.LEGS), mod("colossus_leggings_0", Attributes.ARMOR, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.LEGS), mod("colossus_leggings_1", Attributes.MAX_HEALTH, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.LEGS))).rarity(Rarity.EPIC).component(DataComponents.LORE, lore("colossus_leggings", 1, 2, 0))));
+	public static final Item COLOSSUS_BOOTS = register("colossus_boots", p -> new Item(p.humanoidArmor(armor("colossus_boots", 33), ArmorType.BOOTS).attributes(attrs(mod("colossus_boots_armor", Attributes.ARMOR, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.FEET), mod("colossus_boots_toughness", Attributes.ARMOR_TOUGHNESS, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.FEET), mod("colossus_boots_0", Attributes.ARMOR, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.FEET), mod("colossus_boots_1", Attributes.SAFE_FALL_DISTANCE, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.FEET))).rarity(Rarity.EPIC).component(DataComponents.LORE, lore("colossus_boots", 1, 2, 0))));
+	public static final Item COLOSSUS_CORE = register("colossus_core", p -> new Item(p));
 	public static final Item CRYSTAL_SHARD = register("crystal_shard", p -> new Item(p));
 	public static final Item SALAMANDER_SCALE = register("salamander_scale", p -> new Item(p.fireResistant()));
 
@@ -153,6 +159,10 @@ public final class ModItems {
 	public static final Item BOG_CAPYBARA_SPAWN_EGG = register("bog_capybara_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.BOG_CAPYBARA)));
 	public static final Item JADE_RED_PANDA_SPAWN_EGG = register("jade_red_panda_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.JADE_RED_PANDA)));
 	public static final Item AMETHYST_COLOSSUS_SPAWN_EGG = register("amethyst_colossus_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.AMETHYST_COLOSSUS)));
+	public static final Item FORGOTTEN_KING_SPAWN_EGG = register("forgotten_king_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.FORGOTTEN_KING)));
+	public static final Item GOBLIN_CHIEFTAIN_SPAWN_EGG = register("goblin_chieftain_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.GOBLIN_CHIEFTAIN)));
+	public static final Item FORGE_KEEPER_SPAWN_EGG = register("forge_keeper_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.FORGE_KEEPER)));
+	public static final Item STAR_WARDEN_SPAWN_EGG = register("star_warden_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.STAR_WARDEN)));
 
 	public static void init() {
 		CreativeModeTab tab = FabricItemGroup.builder()

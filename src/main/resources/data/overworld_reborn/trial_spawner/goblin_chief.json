@@ -3,25 +3,8 @@
   {
    "data": {
     "entity": {
-     "id": "overworld_reborn:forest_goblin",
-     "PersistenceRequired": true,
-     "CustomName": {
-      "translate": "entity.overworld_reborn.named.14",
-      "fallback": "Вождь гоблинов",
-      "color": "#ffcc33",
-      "italic": false
-     },
-     "Health": 110.0,
-     "attributes": [
-      {
-       "id": "minecraft:max_health",
-       "base": 110.0
-      },
-      {
-       "id": "minecraft:attack_damage",
-       "base": 9.0
-      }
-     ]
+     "id": "overworld_reborn:goblin_chieftain",
+     "PersistenceRequired": true
     }
    },
    "weight": 1

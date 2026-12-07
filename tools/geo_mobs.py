@@ -379,6 +379,132 @@ BUILDERS = {"forest_goblin": goblin, "beastfolk": lambda: beastfolk(False), "bea
             "jade_red_panda": panda}
 
 
+# ================================================================ dungeon mini-bosses
+def cape(g, parent, y_top, z, w, h, col, col2=None):
+    g.bone("cape", parent, (0, y_top, z), (8, 0, 0))
+    C(g, "cape", -w / 2, y_top - h, z, w, h, 1, "cloth", col, col2)
+
+
+def king():
+    g = mk("forgotten_king")
+    BONE_, ROBE, GOLD = "#d8d0b8", ("#2a1a3a", "#4a2a5a"), "#d8b040"
+    top = biped(g, (4, 18), (12, 16, 7), (10, 10, 10), (4, 18), BONE_, ROBE, "#1e1428", "x_hollow", "#40e0ff")
+    for s, n in ((1, "l"), (-1, "r")):
+        C(g, f"leg_{n}", s * 3.2 - 2.5, 0, -2.5, 5, 5, 5, "metal", "#4a4250", GOLD)
+        C(g, f"arm_{n}", s * 8 - 3.5, top - 5, -3.5, 7, 5, 7, "metal", GOLD, "#8a6a20")
+        g.spike(f"pspike_{n}", f"arm_{n}", (s * 8, top, 0), (0, 0, -25 * s), 2, 4, GOLD, "metal")
+    for i in range(4):
+        C(g, "body", -4.5, top - 4 - i * 3, -3.8, 9, 1, 1, "bone", "#e8e0c8")
+    C(g, "body", -0.5, top - 14, -3.9, 1, 13, 1, "bone", "#e8e0c8")
+    C(g, "body", -6.5, 18, -4, 13, 2, 8, "metal", "#3a2a1a", GOLD)
+    C(g, "body", -6.5, 6, -4, 13, 12, 8, "cloth", "#24162e", GOLD)
+    g.bone("crown", "head", (0, top + 10, 0))
+    C(g, "crown", -5.5, top + 9, -5.5, 11, 2, 11, "metal", GOLD, "#ff3040")
+    for i, (x, z) in enumerate(((-4.5, -5), (0, -5.5), (4.5, -5), (-5, 0), (5, 0), (-4.5, 4.5), (4.5, 4.5))):
+        g.spike(f"cr{i}", "crown", (x, top + 11, z), (0, 0, 0), 2, 4 if i != 1 else 6, GOLD, "metal")
+    C(g, "crown", -1, top + 11, -6, 2, 2, 1, "glow", "#ff3040", glow=True)
+    C(g, "head", -2, top, -5.6, 4, 2, 1, "bone", "#c8c0a8")
+    cape(g, "body", top - 1, 3.6, 13, 26, "#3a1048", "#6a2070")
+    g.bone("weapon", "arm_r", (-8, top - 16, 0), (-25, 0, 0))
+    C(g, "weapon", -8.5, top - 19, -1, 1, 6, 2, "wood", "#3a2010")
+    C(g, "weapon", -10.5, top - 13, -2, 5, 1, 4, "metal", GOLD)
+    C(g, "weapon", -9, top - 12, -1.5, 2, 22, 3, "metal", "#9ab8c8", "#40e0ff")
+    C(g, "weapon", -8.5, top + 10, -1, 1, 2, 2, "glow", "#40e0ff", glow=True)
+    return g
+
+
+def chieftain():
+    g = mk("goblin_chieftain")
+    SK = "#4f8a3a"
+    top = biped(g, (6, 10), (14, 12, 9), (12, 10, 10), (6, 14), SK, ("#5a3a20", "#a87a40"), "#3a2a18", "x_goblin", "#ff4020", arm_gap=0.5, hunch=10)
+    C(g, "body", -7.5, 9, -5, 15, 3, 10, "metal", "#3a2a1a", "#c8a060")
+    C(g, "body", -4, 3, -5.2, 8, 7, 1, "fur", "#6a4a2a")
+    C(g, "body", -6, 15, -4.8, 12, 5, 1, "skin", "#3a6a2a")
+    for i, x in enumerate((-5, -2.5, 0, 2.5, 5)):
+        C(g, "body", x - 0.5, 20 - abs(x) * 0.3, -5, 1, 2, 1, "bone", "#f0e6d0")
+    C(g, "head", -1.5, top + 3, -6, 3, 3, 2, "skin", "#3f7a2e")
+    for s, n in ((1, "l"), (-1, "r")):
+        g.bone(f"ear_{n}", "head", (6 * s, top + 6, 0), (0, 0, -20 * s))
+        C(g, f"ear_{n}", 6 * s if s > 0 else -13, top + 5, -1, 7, 3, 2, "skin", SK)
+        C(g, "head", 2.5 * s - 0.5, top + 1, -5.6, 1, 2, 1, "bone", "#f0e6d0")
+        C(g, f"arm_{n}", s * 10.5 - 3.5, top - 4, -3.5, 7, 4, 7, "bone", "#e8dcc0")
+        g.spike(f"horn_{n}", "head", (5 * s, top + 10, -2), (-20, 0, -35 * s), 2, 7, "#e8dcc0", "bone")
+    g.bone("skullcap", "head", (0, top + 10, 0))
+    C(g, "skullcap", -5, top + 9, -6, 10, 4, 9, "bone", "#e8dcc0")
+    C(g, "skullcap", -3.5, top + 10, -7, 2, 2, 1, "glow", "#ff4020", glow=True)
+    C(g, "skullcap", 1.5, top + 10, -7, 2, 2, 1, "glow", "#ff4020", glow=True)
+    for i, x in enumerate((-3, 0, 3)):
+        g.spike(f"feather{i}", "skullcap", (x, top + 13, 2), (-25, 0, x * 6), 2, 8, ("#d83020", "#2a6ad8", "#e8c020")[i], "leaf")
+    g.bone("weapon", "arm_r", (-10.5, top - 13, 0), (-30, 0, 0))
+    C(g, "weapon", -11, top - 16, -1, 2, 18, 2, "wood", "#5a3a20")
+    C(g, "weapon", -12.5, top, -2.5, 5, 7, 5, "bone", "#e8dcc0")
+    g.spike("wspike", "weapon", (-10, top + 4, -2.5), (-90, 0, 0), 1, 3, "#c8c8d0", "metal")
+    return g
+
+
+def keeper():
+    g = mk("forge_keeper")
+    IRON, DARK, MAG = "#5a5a64", "#2e2a30", "#ff7a1a"
+    for s, n in ((1, "l"), (-1, "r")):
+        g.bone(f"leg_{n}", "hurt_root", (5 * s, 16, 0))
+        C(g, f"leg_{n}", 5 * s - 3.5, 0, -3.5, 7, 16, 7, "metal", IRON, DARK)
+        C(g, f"leg_{n}", 5 * s - 4, 0, -5, 8, 4, 9, "metal", DARK)
+        C(g, f"leg_{n}", 5 * s - 2.5, 7, -4, 5, 3, 1, "magma", "#3a1a10", MAG)
+    g.bone("body", "hurt_root", (0, 16, 0), (8, 0, 0))
+    C(g, "body", -9, 16, -6, 18, 18, 12, "metal", IRON, DARK)
+    C(g, "body", -5, 21, -6.5, 10, 8, 1, "magma", "#4a1a0a", MAG)
+    C(g, "body", -3, 23, -7, 6, 4, 1, "glow", "#ffb040", glow=True)
+    C(g, "body", -8, 12, -6.6, 16, 12, 1, "cloth", "#6a4028", "#3a2416")
+    for s in (-1, 1):
+        g.spike(f"pipe_{'l' if s > 0 else 'r'}", "body", (s * 5, 34, 4), (-10, 0, s * 8), 3, 8, "#3a3036", "metal")
+    g.bone("head", "body", (0, 34, -2))
+    C(g, "head", -5, 34, -7, 10, 9, 10, "metal", "#4a4a54", DARK)
+    C(g, "head", -4, 37, -7.5, 8, 2, 1, "glow", MAG, glow=True)
+    C(g, "head", -6, 34, -4, 12, 3, 4, "metal", DARK)
+    for s, n in ((1, "l"), (-1, "r")):
+        g.bone(f"arm_{n}", "body", (12 * s, 32, -1))
+        C(g, f"arm_{n}", 12 * s - 3.5, 12, -4.5, 7, 20, 7, "metal", IRON, DARK)
+        C(g, f"arm_{n}", 12 * s - 5, 26, -5.5, 10, 7, 9, "metal", DARK, MAG)
+        C(g, f"arm_{n}", 12 * s - 4, 10, -5, 8, 5, 8, "metal", "#3a3a42")
+    g.bone("weapon", "arm_r", (-12, 13, -1), (-20, 0, 0))
+    C(g, "weapon", -13, 0, -1, 2, 28, 2, "wood", "#3a2414")
+    C(g, "weapon", -16, 22, -5, 8, 8, 10, "metal", "#3a3a42", "#8a8a94")
+    C(g, "weapon", -16.5, 24, -5.5, 9, 4, 11, "magma", "#4a1a0a", MAG)
+    return g
+
+
+def warden():
+    g = mk("star_warden")
+    ROBE, GOLD, STAR = ("#1a2a5a", "#2e4a8a"), "#d8b040", "#a8d8ff"
+    top = biped(g, (4, 20), (10, 16, 6), (9, 10, 9), (4, 18), "#2a3a6a", ROBE, "#14204a", "x_hollow", STAR)
+    C(g, "body", -6, 4, -4, 12, 16, 8, "cloth", "#142048", "#3a5aa8")
+    C(g, "body", -5.5, 30, -3.5, 11, 2, 7, "metal", GOLD)
+    C(g, "body", -0.5, 8, -4.1, 1, 22, 1, "metal", GOLD)
+    C(g, "body", -2, 24, -3.7, 4, 4, 1, "glow", STAR, glow=True)
+    g.bone("hood", "head", (0, top + 10, 0))
+    C(g, "hood", -5.5, top - 0.5, -3.5, 11, 11, 9, "cloth", "#101a40")
+    C(g, "hood", -5.5, top + 10, -5, 11, 1, 10, "cloth", "#101a40")
+    for s, n in ((1, "l"), (-1, "r")):
+        C(g, f"arm_{n}", s * 7 - 3, top - 7, -3, 6, 7, 6, "cloth", "#142048", GOLD)
+    cape(g, "body", top - 1, 3.2, 12, 30, "#0e1638", "#2e4a8a")
+    for i in range(5):
+        C(g, "cape", -5 + i * 2.5, top - 25 + (i * 7) % 11, 3.5, 1, 1, 1, "glow", "#fff4c0", glow=True)
+    g.bone("orbit", "hurt_root", (0, top + 6, 0))
+    for i in range(5):
+        a = i * 72
+        x, z = 11 * math.cos(math.radians(a)), 11 * math.sin(math.radians(a))
+        g.spike(f"star{i}", "orbit", (x, top + 6 + (i % 2) * 3, z), (0, a, 0), 2, 3, "#fff4c0", "glow")
+    g.bone("weapon", "arm_r", (-7, top - 16, 0), (-10, 0, 0))
+    C(g, "weapon", -7.5, top - 24, -0.5, 1, 34, 1, "wood", "#3a2a5a")
+    C(g, "weapon", -9, top + 8, -2, 4, 1, 4, "metal", GOLD)
+    g.spike("staff_star", "weapon", (-7, top + 9, 0), (0, 45, 0), 3, 6, STAR, "crystal")
+    C(g, "weapon", -8, top + 10, -1, 2, 2, 2, "glow", "#ffffff", glow=True)
+    return g
+
+
+BUILDERS.update({"forgotten_king": king, "goblin_chieftain": chieftain, "forge_keeper": keeper, "star_warden": warden})
+
+
 # ================================================================ animations generated from the bones present
 def S(speed, amp, phase=0):
     return f"math.sin(query.anim_time*{speed}+{phase})*{amp}"
@@ -411,6 +537,13 @@ def animations(g):
                 walk[f"leg_{n}{i}"] = {"rotation": [0, S(W * 1.5, 18, (i % 2) * 180 + (0 if n == 'l' else 180)),
                                                     S(W * 1.5, 10, (i % 2) * 180 + (90 if n == 'l' else 270))]}
     if has("body"): walk["body"] = {"rotation": [S(2 * W, 1.5), S(W, 3), S(W, 2)], "position": [0, f"math.abs({S(W, 0.8)})", 0]}
+    if has("cape"):
+        idle["cape"] = {"rotation": [S(80, 4, 30), 0, S(60, 2)]}
+        walk["cape"] = {"rotation": [f"20+{S(400, 8)}", 0, S(200, 3)]}
+    if has("orbit"):
+        idle["orbit"] = {"rotation": [0, "query.anim_time*60", 0], "position": [0, S(90, 1.2), 0]}
+        walk["orbit"] = idle["orbit"]
+    if has("crown"): idle["crown"] = {"rotation": [0, 0, S(45, 1.5)]}
     A["misc.idle"] = {"loop": True, "animation_length": 4.0, "bones": idle}
     A["move.walk"] = {"loop": True, "animation_length": 0.9, "bones": walk}
     melee = {}

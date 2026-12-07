@@ -3,41 +3,8 @@
   {
    "data": {
     "entity": {
-     "id": "minecraft:wither_skeleton",
-     "CustomName": {
-      "translate": "entity.overworld_reborn.named.4",
-      "fallback": "Забытый Король",
-      "color": "#ffcc33",
-      "italic": false
-     },
-     "PersistenceRequired": true,
-     "Health": 150.0,
-     "attributes": [
-      {
-       "id": "minecraft:max_health",
-       "base": 150.0
-      },
-      {
-       "id": "minecraft:scale",
-       "base": 1.35
-      },
-      {
-       "id": "minecraft:armor",
-       "base": 8.0
-      },
-      {
-       "id": "minecraft:attack_damage",
-       "base": 6.0
-      },
-      {
-       "id": "minecraft:knockback_resistance",
-       "base": 0.6
-      }
-     ]
-    },
-    "equipment": {
-     "loot_table": "overworld_reborn:equipment/forgotten_king",
-     "slot_drop_chances": 0.0
+     "id": "overworld_reborn:forgotten_king",
+     "PersistenceRequired": true
     }
    },
    "weight": 1

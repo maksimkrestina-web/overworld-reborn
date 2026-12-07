@@ -320,7 +320,7 @@ def build_observatory():
     for a in (45, 225):
         rad = math.radians(a)
         t.p(C + int(round(6 * math.cos(rad))), 1, C + int(round(6 * math.sin(rad))),
-            *trial_spawner("star_guardians" if a == 45 else "star_crawlers"))
+            *trial_spawner("star_warden" if a == 45 else "star_crawlers"))
     for a in range(0, 360, 60):                                                          # end-rod "stars" on the wall
         rad = math.radians(a + 15)
         t.p(C + int(round(9.6 * math.cos(rad))), 4, C + int(round(9.6 * math.sin(rad))), st("end_rod", facing="up"))
