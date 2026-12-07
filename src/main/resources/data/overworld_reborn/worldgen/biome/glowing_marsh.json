@@ -115,7 +115,9 @@
    "overworld_reborn:marsh_mushroom_patches",
    "overworld_reborn:marsh_grass",
    "overworld_reborn:deco_bush",
-   "overworld_reborn:deco_firefly_bush"
+   "overworld_reborn:deco_firefly_bush",
+   "overworld_reborn:rock_mossy",
+   "overworld_reborn:patch_mushrooms_red"
   ],
   [
    "minecraft:freeze_top_layer"

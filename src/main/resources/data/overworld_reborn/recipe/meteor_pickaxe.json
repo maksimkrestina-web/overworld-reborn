@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CDC",
+  " S ",
+  " S "
+ ],
+ "key": {
+  "C": "overworld_reborn:crystal_shard",
+  "D": "minecraft:diamond",
+  "S": "minecraft:stick"
+ },
+ "result": {
+  "id": "overworld_reborn:meteor_pickaxe",
+  "count": 1
+ }
+}

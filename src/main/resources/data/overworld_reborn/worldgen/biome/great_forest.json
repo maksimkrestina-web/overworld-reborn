@@ -121,7 +121,9 @@
    "overworld_reborn:deco_bush",
    "overworld_reborn:deco_wildflowers",
    "overworld_reborn:deco_berry_bush",
-   "overworld_reborn:deco_firefly_bush"
+   "overworld_reborn:deco_firefly_bush",
+   "overworld_reborn:rock_mossy",
+   "overworld_reborn:patch_mushrooms_red"
   ],
   [
    "minecraft:freeze_top_layer"

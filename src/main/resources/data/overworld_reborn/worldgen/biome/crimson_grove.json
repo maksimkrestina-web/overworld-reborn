@@ -101,7 +101,10 @@
    "overworld_reborn:crimson_berries",
    "overworld_reborn:deco_fallen_oak",
    "overworld_reborn:deco_leaf_litter",
-   "overworld_reborn:deco_bush"
+   "overworld_reborn:deco_bush",
+   "overworld_reborn:rock_mossy",
+   "overworld_reborn:patch_mushrooms_red",
+   "overworld_reborn:patch_pumpkins"
   ],
   [
    "minecraft:freeze_top_layer"

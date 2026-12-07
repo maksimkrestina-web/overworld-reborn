@@ -104,7 +104,9 @@
    "overworld_reborn:jade_ferns",
    "overworld_reborn:jade_azaleas",
    "overworld_reborn:deco_bush",
-   "overworld_reborn:deco_wildflowers"
+   "overworld_reborn:deco_wildflowers",
+   "overworld_reborn:rock_mossy",
+   "overworld_reborn:rock_tuff"
   ],
   [
    "minecraft:freeze_top_layer"

@@ -162,7 +162,12 @@ for gx in range(C_A - 4, C_A + 5):
         a.set(gx, F_A + 10, gz + dz, st("polished_tuff"))
     if abs(gx - C_A) <= 3: a.set(gx, F_A + 9, gz, st("amethyst_cluster", facing="down", waterlogged="false"))
 a.set(C_A, F_A + 11, gz, st("amethyst_block")); a.set(C_A, F_A + 12, gz, CL)
-a.set(C_A, F_A + 1, C_A, *trial_spawner("boss_amethyst_colossus"))
+for dx in (-1, 0, 1):                               # summoning altar: lodestone on a chiseled dais
+    for dz in (-1, 0, 1):
+        a.set(C_A + dx, F_A, C_A + dz, st("chiseled_tuff_bricks"))
+a.set(C_A, F_A + 1, C_A, st("lodestone"))
+for dx, dz, f in ((2, 0, "east"), (-2, 0, "west"), (0, 2, "south"), (0, -2, "north")):
+    a.set(C_A + dx, F_A + 1, C_A + dz, st("amethyst_cluster", facing="up", waterlogged="false"))
 vz = C_A - R_A + 2
 a.set(C_A, F_A + 1, vz, *vault("south", f"{NS}:vault/boss_crystal"))
 a.set(C_A - 2, F_A + 1, vz, *chest("south", f"{NS}:chests/boss_arena"))
@@ -277,13 +282,36 @@ deco("deco_wildflowers", "minecraft:wildflowers_meadow", count=2)
 deco("deco_berry_bush", "minecraft:patch_berry_bush", rarity=4)
 deco("deco_dry_grass", "minecraft:patch_dry_grass", count=3)
 deco("deco_firefly_bush", "minecraft:patch_firefly_bush", count=3)
+def rock(name, block, rarity):
+    put(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": "minecraft:forest_rock", "config": {"state": {"Name": block}}})
+    deco(name, f"{NS}:{name}", rarity=rarity, hm="MOTION_BLOCKING")
+def scatter(name, state, tries, rarity):
+    put(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": "minecraft:random_patch", "config": {
+        "tries": tries, "xz_spread": 6, "y_spread": 2, "feature": {"feature": {"type": "minecraft:simple_block", "config": {
+            "to_place": {"type": "minecraft:simple_state_provider", "state": state}}}, "placement": [{"type": "minecraft:block_predicate_filter",
+            "predicate": {"type": "minecraft:all_of", "predicates": [{"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+                                                                     {"type": "minecraft:would_survive", "state": state}]}}]}}})
+    deco(name, f"{NS}:{name}", rarity=rarity, hm="MOTION_BLOCKING")
+rock("rock_calcite", "minecraft:calcite", 3); rock("rock_amethyst", "minecraft:amethyst_block", 6)
+rock("rock_mossy", "minecraft:mossy_cobblestone", 3); rock("rock_blackstone", "minecraft:blackstone", 2)
+rock("rock_basalt", "minecraft:smooth_basalt", 4); rock("rock_ice", "minecraft:packed_ice", 3)
+rock("rock_sandstone", "minecraft:smooth_sandstone", 3); rock("rock_tuff", "minecraft:tuff", 3)
+scatter("patch_amethyst_buds", {"Name": "minecraft:amethyst_cluster", "Properties": {"facing": "up", "waterlogged": "false"}}, 20, 2)
+scatter("patch_mushrooms_red", {"Name": "minecraft:red_mushroom"}, 16, 4)
+scatter("patch_pumpkins", {"Name": "minecraft:pumpkin"}, 10, 5)
+scatter("patch_snow_layers", {"Name": "minecraft:snow", "Properties": {"layers": "2"}}, 30, 1)
+scatter("patch_dead_bush", {"Name": "minecraft:dead_bush"}, 12, 2)
+BIOME_EXTRA = {"crystal": ["rock_calcite", "rock_amethyst", "patch_amethyst_buds"], "forest": ["rock_mossy", "patch_mushrooms_red"],
+               "volcano": ["rock_blackstone", "rock_basalt"], "frost": ["rock_ice", "patch_snow_layers"],
+               "oasis": ["rock_sandstone", "patch_dead_bush"], "marsh": ["rock_mossy", "patch_mushrooms_red"],
+               "crimson": ["rock_mossy", "patch_pumpkins", "patch_mushrooms_red"], "jade": ["rock_tuff", "rock_mossy"]}
 BIOME_DECO = {"forest": ["deco_fallen_oak", "deco_leaf_litter", "deco_bush", "deco_wildflowers", "deco_berry_bush", "deco_firefly_bush"],
               "marsh": ["deco_bush", "deco_firefly_bush"], "crimson": ["deco_fallen_oak", "deco_leaf_litter", "deco_bush"],
               "jade": ["deco_bush", "deco_wildflowers"], "oasis": ["deco_bush", "deco_dry_grass"], "volcano": ["deco_dry_grass"],
               "frost": [], "crystal": []}
 for key, names in BIOME_DECO.items():
     b = FILES[f"data/{NS}/worldgen/biome/{B[key].split(':')[1]}.json"]
-    want = {f"{NS}:{n}" for n in names}
+    want = {f"{NS}:{n}" for n in names + BIOME_EXTRA.get(key, [])}
     b["features"][9] += [d for d in DECO_ORDER if d in want]
 
 # ================================================================ BIGGER, PRETTIER VANILLA TREES
@@ -360,11 +388,18 @@ R = lambda a, b: {"type": "minecraft:uniform", "min": a, "max": b}
 def chest_table(key, common, rare, leg, ch):
     put(f"data/{NS}/loot_table/chests/{key}.json", {"type": "minecraft:chest", "random_sequence": f"{NS}:chests/{key}", "pools": [
         {"rolls": R(4, 7), "entries": common}, {"rolls": R(1, 2), "entries": rare},
-        {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": ch}], "entries": [LEG(leg)]}]})
+        {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": ch}], "entries": [LEG(leg)]}]
+        + ([{"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": 0.35}], "entries": [it(f"{NS}:{SEAL[key]}")]}]
+           if key in SEAL else [])})
+
+
+SEAL = {"abandoned_observatory": "star_seal", "observatory": "star_seal", "forgotten_crypt": "crypt_seal", "crypt": "crypt_seal",
+        "flame_forge": "forge_seal", "forest_shrine": "forest_seal"}
 
 
 def vault_table(key, entries):
-    put(f"data/{NS}/loot_table/vault/{key}.json", {"type": "minecraft:chest", "pools": [
+    extra = [{"rolls": 1, "entries": [it(f"{NS}:{SEAL[key]}")]}] if key in SEAL else []
+    put(f"data/{NS}/loot_table/vault/{key}.json", {"type": "minecraft:chest", "pools": extra + [
         {"rolls": 1, "entries": entries},
         {"rolls": R(1, 2), "entries": [it("diamond", 3, cnt(1, 2)), it("emerald", 4, cnt(2, 5)), BOOK(3),
                                          it("golden_apple", 2), it("experience_bottle", 4, cnt(3, 6))]}]})
@@ -394,7 +429,7 @@ chest_table("flame_forge",
 chest_table("forest_shrine",
     [it("apple", 15, cnt(2, 6)), it("sweet_berries", 12, cnt(3, 8)), it("arrow", 12, cnt(6, 16)), it("leather", 10, cnt(2, 6)),
      it("bone", 8, cnt(2, 6)), it("oak_sapling", 6, cnt(1, 3)), it("honey_bottle", 6, cnt(1, 2)), it("lead", 4),
-     it("iron_ingot", 8, cnt(1, 4)), it(f"{NS}:goblin_ear", 6, cnt(1, 4))],
+     it("iron_ingot", 8, cnt(1, 4)), it(f"{NS}:crystal_shard", 3, cnt(1, 2))],
     [BOOK(15), it("diamond", 6, cnt(1, 2)), it("wild_armor_trim_smithing_template", 4), it("bolt_armor_trim_smithing_template", 2),
      it("emerald", 8, cnt(2, 6)), it(f"{NS}:wolf_fang_charm", 3),
      potion("hunter", 5635925, [("speed", 0, 2400), ("jump_boost", 0, 2400), ("night_vision", 0, 2400)])], "shrine", 0.12)
@@ -409,12 +444,12 @@ put(f"data/{NS}/loot_table/spawners/boss_reward.json", {"type": "minecraft:chest
 chest_table("boss_arena",
     [it("iron_ingot", 12, cnt(2, 6)), it("gold_ingot", 10, cnt(2, 5)), it("emerald", 8, cnt(2, 5)), it("arrow", 8, cnt(8, 16)),
      it("experience_bottle", 8, cnt(2, 5)), it("golden_carrot", 8, cnt(2, 5)), it("ender_pearl", 4, cnt(1, 2))]
-    + [it(f"{NS}:{m}", 3, cnt(1, 3)) for m in SETS["material"]],
+    + [it(f"{NS}:crystal_shard", 6, cnt(2, 4))],
     [BOOK(15), it("diamond", 10, cnt(1, 3)), it("golden_apple", 6), it("totem_of_undying", 1), it("netherite_scrap", 2)], "showcase", 0.0)
 BOSSES = [e for e in ENTITIES if e["cat"] == "boss"]
 for e in BOSSES:
     vault_table(f"boss_{e['biome']}", [mod_item(e["relic"], 3), mod_item(e["weapon"], 3), it("enchanted_golden_apple", 1)])
-    put(f"data/{NS}/trial_spawner/boss_{e['id']}.json", {
+    if False: put(f"data/{NS}/trial_spawner/boss_{e['id']}.json", {
         "spawn_potentials": [{"data": {"entity": {"id": f"{NS}:{e['id']}"}}, "weight": 1}],
         "spawn_range": 4, "total_mobs": 1.0, "simultaneous_mobs": 1.0, "total_mobs_added_per_player": 0.0,
         "simultaneous_mobs_added_per_player": 0.0, "ticks_between_spawn": 20,
@@ -424,8 +459,28 @@ for e in BOSSES:
         {"rolls": 1, "conditions": [PLAYER, chance(0.25, 0.1)], "entries": [mod_item(e["weapon"])]},
         {"rolls": 1, "entries": [it("diamond", 1, cnt(2, 4), looting(0, 1))]},
         {"rolls": 1, "entries": [it("experience_bottle", 1, cnt(4, 8))]},
-        {"rolls": R(2, 3), "entries": [it(f"{NS}:{m}", 1, cnt(1, 3)) for m in SETS["material"]]}]})
-# regular mobs and wildlife drop nothing (by request); only bosses have loot
+        {"rolls": 1, "entries": [it("trial_key", 1, cnt(1, 1))]},
+        {"rolls": 1, "entries": [it(f"{NS}:crystal_shard", 1, cnt(4, 8))]}]})
+# only the crystal crawler drops something useful (crystal shards for crafting); the rest drop nothing
+put(f"data/{NS}/loot_table/entities/crystal_crawler.json", {"type": "minecraft:entity", "pools": [
+    {"rolls": 1, "conditions": [PLAYER, chance(0.6, 0.1)], "entries": [it(f"{NS}:crystal_shard", 1, cnt(1, 2), looting())]}]})
+
+# ================================================================ RECIPES
+def shaped(name, pattern, key, result, count=1):
+    put(f"data/{NS}/recipe/{name}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern,
+                                          "key": key, "result": {"id": result, "count": count}})
+shaped("resonant_prism", ["1C2", "CAC", "3C4"], {"1": f"{NS}:star_seal", "2": f"{NS}:crypt_seal", "3": f"{NS}:forge_seal",
+                                                "4": f"{NS}:forest_seal", "C": f"{NS}:crystal_shard", "A": "minecraft:amethyst_block"},
+       f"{NS}:resonant_prism")
+shaped("meteor_pickaxe", ["CDC", " S ", " S "], {"C": f"{NS}:crystal_shard", "D": "minecraft:diamond", "S": "minecraft:stick"}, f"{NS}:meteor_pickaxe")
+shaped("star_blade", ["C", "D", "S"], {"C": f"{NS}:crystal_shard", "D": "minecraft:diamond_sword", "S": "minecraft:echo_shard"}, f"{NS}:star_blade")
+shaped("constellation_helm", ["CCC", "CHC"], {"C": f"{NS}:crystal_shard", "H": "minecraft:diamond_helmet"}, f"{NS}:constellation_helm")
+shaped("falling_star_boots", ["C C", "CBC"], {"C": f"{NS}:crystal_shard", "B": "minecraft:diamond_boots"}, f"{NS}:falling_star_boots")
+shaped("volcano_helm", ["SSS", "SHS"], {"S": f"{NS}:salamander_scale", "H": "minecraft:iron_helmet"}, f"{NS}:volcano_helm")
+shaped("smith_apron", ["S S", "SLS", "SSS"], {"S": f"{NS}:salamander_scale", "L": "minecraft:leather_chestplate"}, f"{NS}:smith_apron")
+shaped("amethyst_lantern", ["C", "L"], {"C": f"{NS}:crystal_shard", "L": "minecraft:lantern"}, "minecraft:soul_lantern", 2)
+put(f"data/{NS}/loot_table/entities/magma_salamander.json", {"type": "minecraft:entity", "pools": [
+    {"rolls": 1, "conditions": [PLAYER, chance(0.5, 0.1)], "entries": [it(f"{NS}:salamander_scale", 1, cnt(1, 2), looting())]}]})
 
 # ================================================================ WRITE
 DATA = os.path.join(RES, "data")

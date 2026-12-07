@@ -647,7 +647,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private BlockPos findArenaCenter(ServerLevel level) {
 		BlockPos home = this.blockPosition();
 		for (BlockPos p : BlockPos.betweenClosed(home.offset(-6, -3, -6), home.offset(6, 3, 6))) {
-			if (level.getBlockState(p).is(Blocks.TRIAL_SPAWNER)) return p.immutable();
+			if (level.getBlockState(p).is(Blocks.LODESTONE) || level.getBlockState(p).is(Blocks.TRIAL_SPAWNER)) return p.immutable();
 		}
 		return home;
 	}

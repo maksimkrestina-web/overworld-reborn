@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C",
+  "D",
+  "S"
+ ],
+ "key": {
+  "C": "overworld_reborn:crystal_shard",
+  "D": "minecraft:diamond_sword",
+  "S": "minecraft:echo_shard"
+ },
+ "result": {
+  "id": "overworld_reborn:star_blade",
+  "count": 1
+ }
+}

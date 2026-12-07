@@ -95,7 +95,9 @@
    "overworld_reborn:oasis_reeds",
    "overworld_reborn:oasis_flowers",
    "overworld_reborn:deco_bush",
-   "overworld_reborn:deco_dry_grass"
+   "overworld_reborn:deco_dry_grass",
+   "overworld_reborn:rock_sandstone",
+   "overworld_reborn:patch_dead_bush"
   ],
   [
    "minecraft:freeze_top_layer"

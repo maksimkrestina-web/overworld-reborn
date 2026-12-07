@@ -136,15 +136,15 @@
     },
     {
      "type": "minecraft:item",
-     "name": "overworld_reborn:goblin_ear",
-     "weight": 6,
+     "name": "overworld_reborn:crystal_shard",
+     "weight": 3,
      "functions": [
       {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 1,
-        "max": 4
+        "max": 2
        }
       }
      ]
@@ -266,6 +266,22 @@
     {
      "type": "minecraft:loot_table",
      "value": "overworld_reborn:legendary/shrine",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.35
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:forest_seal",
      "weight": 1
     }
    ]

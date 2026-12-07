@@ -109,7 +109,10 @@
    "overworld_reborn:crystal_pale_moss",
    "overworld_reborn:crystal_pale_oaks",
    "overworld_reborn:crystal_grass",
-   "overworld_reborn:crystal_cave_crystals"
+   "overworld_reborn:crystal_cave_crystals",
+   "overworld_reborn:rock_calcite",
+   "overworld_reborn:rock_amethyst",
+   "overworld_reborn:patch_amethyst_buds"
   ],
   [
    "minecraft:freeze_top_layer"

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "S S",
+  "SLS",
+  "SSS"
+ ],
+ "key": {
+  "S": "overworld_reborn:salamander_scale",
+  "L": "minecraft:leather_chestplate"
+ },
+ "result": {
+  "id": "overworld_reborn:smith_apron",
+  "count": 1
+ }
+}

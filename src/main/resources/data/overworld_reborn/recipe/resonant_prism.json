@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "1C2",
+  "CAC",
+  "3C4"
+ ],
+ "key": {
+  "1": "overworld_reborn:star_seal",
+  "2": "overworld_reborn:crypt_seal",
+  "3": "overworld_reborn:forge_seal",
+  "4": "overworld_reborn:forest_seal",
+  "C": "overworld_reborn:crystal_shard",
+  "A": "minecraft:amethyst_block"
+ },
+ "result": {
+  "id": "overworld_reborn:resonant_prism",
+  "count": 1
+ }
+}

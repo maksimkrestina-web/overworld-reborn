@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "CHC"
+ ],
+ "key": {
+  "C": "overworld_reborn:crystal_shard",
+  "H": "minecraft:diamond_helmet"
+ },
+ "result": {
+  "id": "overworld_reborn:constellation_helm",
+  "count": 1
+ }
+}

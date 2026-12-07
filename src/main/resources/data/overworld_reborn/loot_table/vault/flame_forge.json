@@ -5,6 +5,16 @@
    "rolls": 1,
    "entries": [
     {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:forge_seal",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
      "type": "minecraft:loot_table",
      "value": "overworld_reborn:legendary/forge",
      "weight": 3

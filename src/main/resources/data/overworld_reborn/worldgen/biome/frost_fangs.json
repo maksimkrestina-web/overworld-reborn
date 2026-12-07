@@ -96,7 +96,9 @@
   [
    "minecraft:glow_lichen",
    "minecraft:trees_snowy",
-   "overworld_reborn:frost_snowy_spruces"
+   "overworld_reborn:frost_snowy_spruces",
+   "overworld_reborn:rock_ice",
+   "overworld_reborn:patch_snow_layers"
   ],
   [
    "minecraft:freeze_top_layer"

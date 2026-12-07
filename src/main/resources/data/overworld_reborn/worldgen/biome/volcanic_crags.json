@@ -128,7 +128,9 @@
    "minecraft:glow_lichen",
    "overworld_reborn:volcanic_charred_trees",
    "overworld_reborn:fumaroles",
-   "overworld_reborn:deco_dry_grass"
+   "overworld_reborn:deco_dry_grass",
+   "overworld_reborn:rock_blackstone",
+   "overworld_reborn:rock_basalt"
   ],
   [
    "minecraft:freeze_top_layer"

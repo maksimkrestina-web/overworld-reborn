@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C C",
+  "CBC"
+ ],
+ "key": {
+  "C": "overworld_reborn:crystal_shard",
+  "B": "minecraft:diamond_boots"
+ },
+ "result": {
+  "id": "overworld_reborn:falling_star_boots",
+  "count": 1
+ }
+}

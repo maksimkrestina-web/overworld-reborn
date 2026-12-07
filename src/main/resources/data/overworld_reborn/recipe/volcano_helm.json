@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "SHS"
+ ],
+ "key": {
+  "S": "overworld_reborn:salamander_scale",
+  "H": "minecraft:iron_helmet"
+ },
+ "result": {
+  "id": "overworld_reborn:volcano_helm",
+  "count": 1
+ }
+}

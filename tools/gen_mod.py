@@ -5,6 +5,7 @@ from content import ITEMS, ENTITIES, BIOME_NAMES, P
 import sprites
 import icons
 import vrecolor
+import sprites16
 import armor as armor_painter
 import models
 from PIL import Image
@@ -74,6 +75,8 @@ for k, (ru, en) in {"beam_charge": ("Колосс заряжает луч", "Col
                     "hurt": ("Колосс ранен", "Colossus hurts"), "roar": ("Колосс ревёт", "Colossus roars"), "death": ("Колосс рассыпается", "Colossus shatters"),
                     "shoot": ("Летят кристаллы", "Crystals fly"), "step": ("Тяжёлые шаги", "Heavy footsteps"), "slam": ("Удар о землю", "Ground slam")}.items():
     L(f"subtitles.overworld_reborn.colossus.{k}", ru, en)
+L("item.overworld_reborn.resonant_prism.need_altar", "Используйте призму на магнетите в центре кристальной арены", "Use the prism on the lodestone in the crystal arena's centre")
+L("item.overworld_reborn.resonant_prism.already", "Колосс уже пробуждён", "The Colossus is already awake")
 L("boss.overworld_reborn.frenzy", "Колосс впадает в кристальное безумие!", "The Colossus enters a crystal frenzy!")
 L("boss.overworld_reborn.pylons", "Колосс поднимает резонансные кристаллы! Разбейте аметистовые столпы киркой, чтобы снять щит.", "The Colossus raises resonance crystals! Mine the amethyst pillars to break its shield.")
 L("boss.overworld_reborn.enraged", "%s впадает в ярость!", "%s becomes enraged!")
@@ -138,8 +141,10 @@ for it in ITEMS:
         props.append(f'.humanoidArmor(armor("{iid}", {dur}), ArmorType.{it["piece"]})')
     elif kind == "bow":
         props.append(".durability(500).enchantable(1)")
-    elif kind in ("relic", "charm", "totem"):
+    elif kind in ("relic", "charm", "totem", "summon"):
         props.append(".stacksTo(1)")
+    elif kind == "seal":
+        props.append(".stacksTo(16)")
     if mods:
         props.append(".attributes(attrs(" + ", ".join(mods) + "))")
     if kind != "material":
@@ -154,6 +159,8 @@ for it in ITEMS:
     pexpr = "".join(props)
     if kind == "bow":
         ctor = f"p -> new BowItem({pexpr})"
+    elif kind == "summon":
+        ctor = f"p -> new ResonantPrism({pexpr})"
     elif kind in ("relic", "relic_sword"):
         ctor = f"p -> new RelicItem({pexpr}, RelicItem.Power.{it['power']}, {it['cd']})"
     else:
@@ -162,7 +169,8 @@ for it in ITEMS:
 
     # sprite + models
     pal = it["pal"] if isinstance(it["pal"], dict) else P[it["pal"]]
-    if not vrecolor.item(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png", leather=it.get("mat") == "LEATHER"):
+    if not sprites16.render(iid, it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png") and \
+            not vrecolor.item(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png", leather=it.get("mat") == "LEATHER"):
         icons.render(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png", seed=len(iid))
     if kind == "armor":
         style = {"crown": "crown", "mask": "mask"}.get(it["shape"], "plate")
@@ -233,6 +241,7 @@ import com.overworldreborn.entity.Colossus;
 import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.item.RelicItem;
+import com.overworldreborn.item.ResonantPrism;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;

@@ -12,6 +12,7 @@ import com.overworldreborn.entity.Colossus;
 import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.item.RelicItem;
+import com.overworldreborn.item.ResonantPrism;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -126,14 +127,13 @@ public final class ModItems {
 	public static final Item YETI_FUR_BOOTS = register("yeti_fur_boots", p -> new Item(p.humanoidArmor(armor("yeti_fur_boots", 12), ArmorType.BOOTS).attributes(attrs(mod("yeti_fur_boots_armor", Attributes.ARMOR, 1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.FEET), mod("yeti_fur_boots_0", Attributes.ARMOR, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.FEET), mod("yeti_fur_boots_1", Attributes.MOVEMENT_SPEED, 0.06, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.FEET))).rarity(Rarity.EPIC).component(DataComponents.LORE, lore("yeti_fur_boots", 1, 1, 0))));
 	public static final Item SANDSTRIDER_LEGGINGS = register("sandstrider_leggings", p -> new Item(p.humanoidArmor(armor("sandstrider_leggings", 18), ArmorType.LEGGINGS).attributes(attrs(mod("sandstrider_leggings_armor", Attributes.ARMOR, 5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.LEGS), mod("sandstrider_leggings_0", Attributes.MOVEMENT_SPEED, 0.08, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.LEGS), mod("sandstrider_leggings_1", Attributes.SNEAKING_SPEED, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.LEGS))).rarity(Rarity.EPIC).component(DataComponents.LORE, lore("sandstrider_leggings", 1, 1, 0))));
 	public static final Item RONIN_MASK = register("ronin_mask", p -> new Item(p.humanoidArmor(armor("ronin_mask", 18), ArmorType.HELMET).attributes(attrs(mod("ronin_mask_armor", Attributes.ARMOR, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.HEAD), mod("ronin_mask_0", Attributes.ATTACK_DAMAGE, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.HEAD), mod("ronin_mask_1", Attributes.MOVEMENT_SPEED, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlotGroup.HEAD))).rarity(Rarity.EPIC).component(DataComponents.LORE, lore("ronin_mask", 1, 1, 0))));
-	public static final Item GOBLIN_EAR = register("goblin_ear", p -> new Item(p));
+	public static final Item STAR_SEAL = register("star_seal", p -> new Item(p.stacksTo(16).rarity(Rarity.RARE).component(DataComponents.LORE, lore("star_seal", 1, 1, 0))));
+	public static final Item CRYPT_SEAL = register("crypt_seal", p -> new Item(p.stacksTo(16).rarity(Rarity.RARE).component(DataComponents.LORE, lore("crypt_seal", 1, 1, 0))));
+	public static final Item FORGE_SEAL = register("forge_seal", p -> new Item(p.stacksTo(16).rarity(Rarity.RARE).component(DataComponents.LORE, lore("forge_seal", 1, 1, 0)).fireResistant()));
+	public static final Item FOREST_SEAL = register("forest_seal", p -> new Item(p.stacksTo(16).rarity(Rarity.RARE).component(DataComponents.LORE, lore("forest_seal", 1, 1, 0))));
+	public static final Item RESONANT_PRISM = register("resonant_prism", p -> new ResonantPrism(p.stacksTo(1).rarity(Rarity.EPIC).component(DataComponents.LORE, lore("resonant_prism", 1, 2, 0))));
 	public static final Item CRYSTAL_SHARD = register("crystal_shard", p -> new Item(p));
 	public static final Item SALAMANDER_SCALE = register("salamander_scale", p -> new Item(p.fireResistant()));
-	public static final Item TROLL_TUSK = register("troll_tusk", p -> new Item(p));
-	public static final Item SCORPION_STINGER = register("scorpion_stinger", p -> new Item(p));
-	public static final Item BOG_MOSS = register("bog_moss", p -> new Item(p));
-	public static final Item MANTIS_BLADE = register("mantis_blade", p -> new Item(p));
-	public static final Item PUMPKIN_EMBER = register("pumpkin_ember", p -> new Item(p));
 
 	public static final Item CRYSTAL_CRAWLER_SPAWN_EGG = register("crystal_crawler_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.CRYSTAL_CRAWLER)));
 	public static final Item FOREST_GOBLIN_SPAWN_EGG = register("forest_goblin_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.FOREST_GOBLIN)));

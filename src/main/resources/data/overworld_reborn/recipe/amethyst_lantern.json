@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C",
+  "L"
+ ],
+ "key": {
+  "C": "overworld_reborn:crystal_shard",
+  "L": "minecraft:lantern"
+ },
+ "result": {
+  "id": "minecraft:soul_lantern",
+  "count": 2
+ }
+}

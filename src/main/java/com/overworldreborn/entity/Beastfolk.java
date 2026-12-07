@@ -58,7 +58,7 @@ public final class Beastfolk {
 				offers.add(sell(Items.BONE, 10, new ItemStack(Items.EMERALD), 16));
 				offers.add(sell(Items.LEATHER, 6, new ItemStack(Items.EMERALD), 16));
 				offers.add(sell(Items.SPIDER_EYE, 4, new ItemStack(Items.EMERALD), 16));
-				offers.add(sell(ModItems.GOBLIN_EAR, 3, new ItemStack(Items.EMERALD), 16));
+				offers.add(sell(ModItems.CRYSTAL_SHARD, 2, new ItemStack(Items.EMERALD), 16));
 				offers.add(sell(Items.EMERALD, 1, new ItemStack(Items.ARROW, 16), 12));
 				offers.add(sell(Items.EMERALD, 2, new ItemStack(Items.COOKED_PORKCHOP, 6), 12));
 				offers.add(sell(Items.EMERALD, 2, new ItemStack(Items.HONEY_BOTTLE, 2), 8));
