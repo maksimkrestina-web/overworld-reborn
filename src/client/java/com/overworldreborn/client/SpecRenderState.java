@@ -6,4 +6,5 @@ public class SpecRenderState extends LivingEntityRenderState {
 	public float attackAnim;
 	public int action;
 	public int variant;
+	public float hurt;
 }

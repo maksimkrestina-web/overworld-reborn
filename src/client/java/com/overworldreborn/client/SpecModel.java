@@ -96,6 +96,14 @@ public class SpecModel extends EntityModel<SpecRenderState> {
 							default -> ry += age * a.speed();
 						}
 					}
+					case "flinch" -> {          // recoil when damaged
+						rx += s.hurt * a.rx();
+						rz += s.hurt * a.rz() * Mth.sin(age * 2.0f);
+					}
+					case "stride" -> {          // heavy body roll while walking
+						rz += Mth.cos(walk * 0.6662f) * 0.06f * speed * a.amp();
+						ry += Mth.sin(walk * 0.6662f) * 0.05f * speed * a.amp();
+					}
 					case "breathe" -> rx += Mth.sin(age * 0.07f + a.phase()) * 0.03f * a.amp();
 					case "flap" -> rz += Mth.sin(age * a.speed() + a.phase()) * a.amp() * a.side();
 					default -> {

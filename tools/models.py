@@ -867,52 +867,74 @@ def build(name):
 
 # ================================================================ Amethyst Colossus v3 — crystal sovereign
 def build_colossus():
+    """Sinister crystal tyrant: obsidian-dark body split by glowing amethyst veins, jagged crystal growths everywhere."""
     m = Model("amethyst_colossus")
-    ST, ST2, PL, CR, CRL = "#8a86a0", "#5c5874", "#b8b4cc", "#a868f0", "#e0b8ff"
+    ST, ST2, VEIN, CR, CRL, EYE = "#2c2440", "#1c1830", "#c060ff", "#9a4ae8", "#e0a8ff", "#ff60e0"
     for side, ph in ((-1, 1), (1, 0)):
         n = f"leg_{side}"
-        _leg(m, n, (side * 7, 0, 0), ph, 0.5)
-        m.cube(n, (-5, 0, -5), (10, 12, 10), "stone", ST2, CR)
-        m.cube(n, (-6, 11, -6), (12, 11, 12), "metal", PL, CR)
-        m.cube(n, (-6.5, 21, -9), (13, 3, 15), "metal", ST2)
-        _spike(m, n, f"knee{side}", (0, 12, -6), (-1.1, 0, 0), (3, 7, 3), "crystal", CRL)
-    m.part("body", "", (0, 0, 0), (0, 0, 0), [{"t": "breathe", "amp": 1.0}, {"t": "pose", "action": 2, "rx": -0.22},
-                                              {"t": "pose", "action": 1, "rx": -0.08}])
-    m.cube("body", (-12, -6, -8), (24, 10, 16), "metal", PL, CR)
-    m.cube("body", (-9, -15, -6), (18, 10, 12), "stone", ST2)
-    m.cube("body", (-16, -35, -10), (32, 21, 20), "stone", ST, CR)
-    m.cube("body", (-5, -31, -12), (10, 13, 3), "glow", "#d99cff")
-    m.cube("body", (-11, -37, -8), (22, 3, 16), "metal", PL)
-    for i, (x, z, rx, rz, h) in enumerate(((-10, 7, -0.7, -0.35, 16), (10, 7, -0.7, 0.35, 16), (-4, 9, -0.85, -0.12, 20),
-                                           (4, 9, -0.85, 0.12, 20), (0, 8, -0.55, 0, 14))):
-        _spike(m, "body", f"fin{i}", (x, -33, z), (rx, 0, rz), (4, h, 4), "crystal", CR if i % 2 else CRL)
-    m.part("orbit", "body", (0, -20, 0), (0, 0, 0), [{"t": "spin", "axis": "y", "speed": 0.045}])
-    for i in range(6):
-        a = i * math.pi / 3
-        m.cube("orbit", (math.cos(a) * 23 - 1.5, -3 + (i % 3) * 4, math.sin(a) * 23 - 1.5), (3, 7, 3), "crystal", CRL)
-    m.part("head", "body", (0, -37, -2), (0, 0, 0), [{"t": "head"}, {"t": "pose", "action": 4, "rx": -0.45}])
-    m.cube("head", (-6, -12, -7), (12, 12, 12), "metal", PL, None, "glow_eyes", eye="#ff8cff")
-    m.cube("head", (-7, -6, -6), (14, 6, 11), "stone", ST2)
-    for i, (x, h, rz) in enumerate(((-5, 6, -0.35), (-2.5, 9, -0.15), (0, 13, 0), (2.5, 9, 0.15), (5, 6, 0.35))):
-        _spike(m, "head", f"crown{i}", (x, -12, -2), (0, 0, rz), (2 if i != 2 else 3, h, 2 if i != 2 else 3), "crystal", CRL if i == 2 else CR)
-    m.part("halo", "head", (0, -8, 7), (0, 0, 0), [{"t": "spin", "axis": "z", "speed": 0.06}])
-    for i in range(10):
-        a = i * math.pi / 5
-        m.cube("halo", (math.cos(a) * 11 - 1, math.sin(a) * 11 - 1, -1), (2, 2, 2), "glow", "#f0d0ff")
+        _leg(m, n, (side * 7, 0, 1), ph, 0.5)
+        m.cube(n, (-5, 0, -5), (10, 12, 10), "magma", ST2, VEIN)
+        m.cube(n, (-6, 11, -6), (12, 11, 12), "magma", ST, VEIN)
+        m.cube(n, (-6.5, 21, -9), (13, 3, 15), "stone", ST2)
+        for j, (dx, dz, rx, rz, h) in enumerate(((0, -6, -1.2, 0, 8), (side * 6, 0, 0, side * 1.0, 6), (side * 3, 5, 0.9, side * 0.3, 5))):
+            _spike(m, n, f"lc{side}{j}", (dx, 12 + j * 3, dz), (rx, 0, rz), (3, h, 3), "crystal", CR if j else CRL)
+    m.part("body", "", (0, 0, 1), (0.14, 0, 0), [{"t": "breathe", "amp": 1.2}, {"t": "stride", "amp": 1.0},
+                                                  {"t": "flinch", "rx": 0.35, "rz": 0.06},
+                                                  {"t": "pose", "action": 2, "rx": -0.35}, {"t": "pose", "action": 4, "rx": -0.3},
+                                                  {"t": "swing", "ry": -0.45}])
+    m.cube("body", (-12, -6, -8), (24, 10, 16), "magma", ST2, VEIN)
+    m.cube("body", (-9, -15, -6), (18, 10, 12), "magma", ST, VEIN)
+    m.cube("body", (-16, -35, -10), (32, 21, 20), "magma", ST, VEIN)
+    m.cube("body", (-6, -32, -12), (12, 14, 3), "glow", "#e070ff")
+    m.cube("body", (-3, -29, -13), (6, 8, 1), "glow", "#ffd0ff")
+    for i in range(7):                                       # jagged crystal spine
+        x = (-1) ** i * (2 + i % 3 * 3)
+        _spike(m, "body", f"spine{i}", (x, -35 + i * 3, 9), (-0.5 - i * 0.08, 0, x * 0.04), (3 + (i < 3), 9 + (6 - i) * 2, 3 + (i < 3)), "crystal",
+               CRL if i % 3 == 0 else CR)
+    for i, (x, y, rz) in enumerate(((-16, -30, -0.9), (16, -26, 1.0), (-14, -18, -1.2), (15, -12, 1.1))):
+        _spike(m, "body", f"side{i}", (x, y, 0), (0, 0, rz), (3, 6 + i % 2 * 3, 3), "crystal", CR)
+    m.part("orbit", "body", (0, -20, 0), (0, 0, 0), [{"t": "spin", "axis": "y", "speed": 0.05}])
+    for i in range(8):
+        ang = i * math.pi / 4
+        m.cube("orbit", (math.cos(ang) * 24 - 1.5, -6 + (i % 4) * 4, math.sin(ang) * 24 - 1.5), (3, 8 if i % 2 else 5, 3), "crystal", CRL)
+    m.part("head", "body", (0, -36, -4), (0, 0, 0), [{"t": "head"}, {"t": "pose", "action": 4, "rx": -0.55},
+                                                    {"t": "flinch", "rx": -0.4}])
+    m.cube("head", (-6, -11, -8), (12, 11, 12), "magma", ST, VEIN, "glow_eyes", eye=EYE)
+    m.cube("head", (-7, -7, -9), (14, 3, 1), "stone", ST2)
+    m.part("jaw", "head", (0, 0, -2), (0, 0, 0), [{"t": "swing", "rx": 0.5}, {"t": "pose", "action": 4, "rx": 0.6},
+                                                  {"t": "pose", "action": 1, "rx": 0.35}])
+    m.cube("jaw", (-5, -1, -6), (10, 4, 8), "magma", ST2, VEIN)
+    for side in (-1, 1):                                     # great curved crystal horns
+        h = f"horn{side}"
+        m.part(h, "head", (side * 6, -8, -2), (-0.3, 0, side * 1.0))
+        m.cube(h, (-2, -9, -2), (4, 9, 4), "crystal", CR)
+        m.part(h + "b", h, (0, -9, 0), (-0.6, 0, side * -0.8))
+        m.cube(h + "b", (-1.5, -8, -1.5), (3, 8, 3), "crystal", CRL)
+        m.part(h + "c", h + "b", (0, -8, 0), (-0.5, 0, side * -0.5))
+        m.cube(h + "c", (-1, -6, -1), (2, 6, 2), "glow", "#ffd0ff")
+    for i, (x, hh, rz) in enumerate(((-3, 10, -0.2), (0, 15, 0), (3, 10, 0.2))):
+        _spike(m, "head", f"crown{i}", (x, -11, 0), (0.15, 0, rz), (2 + (i == 1), hh, 2 + (i == 1)), "crystal", CRL if i == 1 else CR)
+    m.part("halo", "head", (0, -9, 8), (0, 0, 0), [{"t": "spin", "axis": "z", "speed": -0.07}])
+    for i in range(12):
+        ang = i * math.pi / 6
+        ln = 4 if i % 2 else 2
+        m.cube("halo", (math.cos(ang) * 12 - 1, math.sin(ang) * 12 - ln / 2, -1), (2, ln, 2), "glow", "#f0c0ff")
     for side in (-1, 1):
         n = "right_arm" if side < 0 else "left_arm"
-        _arm(m, n, (side * 21, -32, 0), 0 if side < 0 else 1, (0, 0, side * -0.06), 0.6)
-        m.cube(n, (-8, -6, -8), (16, 9, 16), "metal", PL, CR)
-        for j, (dx, h) in enumerate(((-4, 7), (0, 11), (4, 7))):
-            _spike(m, n, f"pd{side}{j}", (dx, -6, 0), (0, 0, side * 0.35), (3, h, 3), "crystal", CR)
-        m.cube(n, (-5, 3, -5), (10, 13, 10), "stone", ST2, CR)
-        m.cube(n, (-6, 15, -6), (12, 12, 12), "metal", ST, CR)
-        if side < 0:
-            m.cube(n, (-5.5, 26, -5.5), (11, 8, 11), "stone", ST2)
-        else:
-            m.cube(n, (-4, 26, -4), (8, 11, 8), "glow", "#d99cff")
-            for j, (dx, dz) in enumerate(((-3, -3), (3, -3), (-3, 3), (3, 3))):
-                _spike(m, n, f"prism{j}", (dx, 28, dz), (3.14 + dz * 0.12, 0, dx * 0.12), (2, 6, 2), "crystal", CRL)
+        _arm(m, n, (side * 21, -32, -1), 0 if side < 0 else 1, (0, 0, side * -0.08), 0.6)
+        m.part(n + "_fx", n, (0, 0, 0), (0, 0, 0), [{"t": "pose", "action": 1, "rx": -1.3 if side > 0 else 0.0}])
+        m.cube(n, (-8, -6, -8), (16, 9, 16), "magma", ST, VEIN)
+        for j, (dx, hh, rx) in enumerate(((-5, 8, -0.3), (-1, 14, 0.0), (3, 10, 0.3), (6, 6, 0.1))):
+            _spike(m, n, f"pd{side}{j}", (dx * side, -6, 0), (rx, 0, side * 0.45), (3, hh, 3), "crystal", CRL if j == 1 else CR)
+        m.cube(n, (-5, 3, -5), (10, 13, 10), "magma", ST2, VEIN)
+        m.cube(n, (-6, 15, -6), (12, 12, 12), "magma", ST, VEIN)
+        if side < 0:                                          # crystal talons
+            for j, dx in enumerate((-4, 0, 4)):
+                _spike(m, n, f"claw{j}", (dx, 26, -3), (3.0 - 0.35, 0, dx * 0.05), (2, 9, 3), "crystal", CRL)
+        else:                                                 # prism cannon
+            m.cube(n, (-4.5, 26, -4.5), (9, 12, 9), "glow", "#e070ff")
+            for j, (dx, dz) in enumerate(((-4, -4), (4, -4), (-4, 4), (4, 4))):
+                _spike(m, n, f"prism{j}", (dx, 30, dz), (3.14 + dz * 0.12, 0, dx * 0.12), (2, 8, 2), "crystal", CRL)
     m.pack()
     return m
 

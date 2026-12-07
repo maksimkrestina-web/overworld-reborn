@@ -29,6 +29,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 
 /**
  * The Amethyst Colossus — the one great boss of the mod.
@@ -38,6 +39,8 @@ import net.minecraft.world.BossEvent;
 public class Colossus extends RebornBoss {
 	private static final int AMETHYST = 0xC88BFF;
 	private static final int LASER = 0xF0B8FF;
+
+	private EndCrystal prism;
 
 	private static final class Bullet {
 		Vec3 pos;
@@ -97,9 +100,12 @@ public class Colossus extends RebornBoss {
 	}
 
 	private void fireBullet(ServerLevel level, Vec3 dir, double speed) {
-		Vec3 from = this.position().add(0, this.getBbHeight() * 0.72, 0).add(dir.scale(1.6));
-		this.bullets.add(new Bullet(from, dir.normalize().scale(speed)));
-		level.sendParticles(ParticleTypes.END_ROD, from.x, from.y, from.z, 3, 0.1, 0.1, 0.1, 0.02);
+		Vec3 from = this.position().add(0, this.getBbHeight() * 0.72, 0).add(dir.normalize().scale(1.8));
+		CrystalShot shot = new CrystalShot(level, this, this.isEnragedState() ? 5.0f : 4.0f);
+		shot.setPos(from.x, from.y, from.z);
+		shot.shoot(dir.x, dir.y, dir.z, (float) (speed * 1.25), 1.5f);
+		level.addFreshEntity(shot);
+		Abilities.fx(level, ParticleTypes.END_ROD, from.x, from.y, from.z, 3, 0.1, 0.1, 0.1, 0.02);
 	}
 
 	private boolean nova(ServerLevel level, int n) {
@@ -109,39 +115,6 @@ public class Colossus extends RebornBoss {
 		}
 		Abilities.sound(level, this, SoundEvents.AMETHYST_BLOCK_RESONATE, 3.0f, 0.6f);
 		return true;
-	}
-
-	private void tickBullets(ServerLevel level) {
-		Iterator<Bullet> it = this.bullets.iterator();
-		while (it.hasNext()) {
-			Bullet b = it.next();
-			boolean dead = --b.life <= 0;
-			for (int s = 0; s < 2 && !dead; s++) {
-				b.pos = b.pos.add(b.vel.scale(0.5));
-				BlockPos bp = BlockPos.containing(b.pos);
-				if (!level.getBlockState(bp).getCollisionShape(level, bp).isEmpty()) {
-					level.sendParticles(Abilities.dust(AMETHYST, 1.2f), b.pos.x, b.pos.y, b.pos.z, 6, 0.15, 0.15, 0.15, 0.05);
-					dead = true;
-					break;
-				}
-				for (Player p : level.getEntitiesOfClass(Player.class, new AABB(b.pos, b.pos).inflate(0.45))) {
-					if (p.isAlive() && !p.isSpectator()) {
-						p.hurtServer(level, this.damageSources().mobAttack(this), this.isEnragedState() ? 5.0f : 4.0f);
-						p.push(b.vel.x * 0.4, 0.15, b.vel.z * 0.4);
-						level.sendParticles(Abilities.dust(AMETHYST, 1.6f), b.pos.x, b.pos.y, b.pos.z, 10, 0.2, 0.2, 0.2, 0.1);
-						Abilities.sound(level, this, SoundEvents.AMETHYST_CLUSTER_BREAK, 1.0f, 1.4f);
-						dead = true;
-						break;
-					}
-				}
-			}
-			if (dead) {
-				it.remove();
-			} else {
-				level.sendParticles(Abilities.dust(AMETHYST, 1.7f), b.pos.x, b.pos.y, b.pos.z, 2, 0.04, 0.04, 0.04, 0);
-				if (b.life % 2 == 0) level.sendParticles(ParticleTypes.END_ROD, b.pos.x, b.pos.y, b.pos.z, 1, 0, 0, 0, 0);
-			}
-		}
 	}
 
 	// ------------------------------------------------------------ prism laser
@@ -157,7 +130,22 @@ public class Colossus extends RebornBoss {
 	}
 
 	private void tickLaser(ServerLevel level, LivingEntity target) {
-		if (this.laserCharge <= 0 && this.laserTicks <= 0) return;
+		if (this.laserCharge <= 0 && this.laserTicks <= 0) {
+			if (this.prism != null) {
+				this.prism.discard();
+				this.prism = null;
+			}
+			return;
+		}
+		Vec3 hand = this.position().add(0, this.getBbHeight() * 0.55, 0)
+				.add(new Vec3(-Math.sin(Math.toRadians(this.yBodyRot)) , 0, Math.cos(Math.toRadians(this.yBodyRot))).scale(1.6));
+		if (this.prism == null || !this.prism.isAlive()) {
+			this.prism = new EndCrystal(level, hand.x, hand.y, hand.z);
+			this.prism.setShowBottom(false);
+			this.prism.setInvulnerable(true);
+			level.addFreshEntity(this.prism);
+		}
+		this.prism.setPos(hand.x, hand.y - 1.0, hand.z);
 		this.getNavigation().stop();
 		if (target != null) {
 			Vec3 want = target.getEyePosition().subtract(0, 0.4, 0).subtract(this.eye()).normalize();
@@ -165,7 +153,7 @@ public class Colossus extends RebornBoss {
 			this.laserDir = this.laserDir.add(want.subtract(this.laserDir).scale(turn)).normalize();
 			this.getLookControl().setLookAt(target);
 		}
-		Vec3 from = this.eye().add(this.laserDir.scale(1.5));
+		Vec3 from = this.prism.position().add(0, 1.0, 0);
 		Vec3 to = from.add(this.laserDir.scale(30));
 		var hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
 		if (hit.getType() != HitResult.Type.MISS) to = hit.getLocation();
@@ -175,18 +163,20 @@ public class Colossus extends RebornBoss {
 			if (this.laserCharge % 3 == 0) {
 				for (double d = 0; d < len; d += 1.2) {
 					Vec3 p = from.add(this.laserDir.scale(d));
-					level.sendParticles(Abilities.dust(0xFF4060, 0.7f), p.x, p.y, p.z, 1, 0, 0, 0, 0);
+					Abilities.fx(level, Abilities.dust(0xFF4060, 0.7f), p.x, p.y, p.z, 1, 0, 0, 0, 0);
 				}
 			}
+			this.prism.setBeamTarget(null);
 			if (this.laserCharge == 0) Abilities.sound(level, this, SoundEvents.BEACON_ACTIVATE, 3.0f, 1.8f);
 			return;
 		}
 		this.laserTicks--;
+		this.prism.setBeamTarget(BlockPos.containing(to));
 		for (double d = 0; d < len; d += 0.45) {
 			Vec3 p = from.add(this.laserDir.scale(d));
-			level.sendParticles(Abilities.dust(LASER, 1.9f), p.x, p.y, p.z, 1, 0.02, 0.02, 0.02, 0);
+			Abilities.fx(level, Abilities.dust(LASER, 1.9f), p.x, p.y, p.z, 1, 0.02, 0.02, 0.02, 0);
 		}
-		level.sendParticles(ParticleTypes.END_ROD, to.x, to.y, to.z, 4, 0.2, 0.2, 0.2, 0.05);
+		Abilities.fx(level, ParticleTypes.END_ROD, to.x, to.y, to.z, 4, 0.2, 0.2, 0.2, 0.05);
 		if (this.laserTicks % 10 == 0) Abilities.sound(level, this, SoundEvents.BEACON_AMBIENT, 2.0f, 2.0f);
 		if (this.laserTicks % 5 == 0) {
 			AABB area = new AABB(from, to).inflate(1.0);
@@ -217,10 +207,10 @@ public class Colossus extends RebornBoss {
 			if (this.spikeTimer % 3 == 0) Abilities.ring(level, c.add(0, 0.1, 0), 1.8, Abilities.dust(0xFF3030, 1.2f), 14);
 			if (this.spikeTimer == 0) {
 				for (int k = 0; k < 14; k++) {
-					level.sendParticles(Abilities.dust(AMETHYST, 2.2f), c.x + this.random.nextGaussian() * 0.6, c.y + this.random.nextDouble() * 3,
+					Abilities.fx(level, Abilities.dust(AMETHYST, 2.2f), c.x + this.random.nextGaussian() * 0.6, c.y + this.random.nextDouble() * 3,
 							c.z + this.random.nextGaussian() * 0.6, 1, 0, 0.1, 0, 0);
 				}
-				level.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 1, c.z, 10, 0.3, 1.0, 0.3, 0.05);
+				Abilities.fx(level, ParticleTypes.END_ROD, c.x, c.y + 1, c.z, 10, 0.3, 1.0, 0.3, 0.05);
 				for (Player p : level.getEntitiesOfClass(Player.class, new AABB(c, c).inflate(1.8, 2.5, 1.8))) {
 					p.hurtServer(level, this.damageSources().mobAttack(this), 7.0f);
 					p.push(0, 0.9, 0);
@@ -244,7 +234,7 @@ public class Colossus extends RebornBoss {
 			p.setPos(x + 0.5, y, z + 0.5);
 			level.addFreshEntity(p);
 			this.pylons.add(p);
-			level.sendParticles(ParticleTypes.END_ROD, x + 0.5, y + 1, z + 0.5, 30, 0.3, 1.2, 0.3, 0.08);
+			Abilities.fx(level, ParticleTypes.END_ROD, x + 0.5, y + 1, z + 0.5, 30, 0.3, 1.2, 0.3, 0.08);
 		}
 		Abilities.announce(level, this, Component.translatable("boss.overworld_reborn.pylons").withStyle(ChatFormatting.LIGHT_PURPLE));
 		Abilities.sound(level, this, SoundEvents.BEACON_POWER_SELECT, 4.0f, 0.5f);
@@ -259,7 +249,7 @@ public class Colossus extends RebornBoss {
 	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
 		if (this.shielded()) {
 			amount *= 0.2f;
-			level.sendParticles(Abilities.dust(AMETHYST, 1.5f), this.getX(), this.getY() + this.getBbHeight() * 0.6, this.getZ(), 12, 1.0, 1.2, 1.0, 0.05);
+			Abilities.fx(level, Abilities.dust(AMETHYST, 1.5f), this.getX(), this.getY() + this.getBbHeight() * 0.6, this.getZ(), 12, 1.0, 1.2, 1.0, 0.05);
 		}
 		return super.hurtServer(level, source, amount);
 	}
@@ -278,7 +268,6 @@ public class Colossus extends RebornBoss {
 			this.fireBullet(level, d, 0.95);
 			Abilities.sound(level, this, SoundEvents.AMETHYST_BLOCK_CHIME, 2.0f, 1.6f + this.random.nextFloat() * 0.3f);
 		}
-		this.tickBullets(level);
 		this.tickLaser(level, target);
 		this.tickSpikes(level);
 		if (this.shielded() && this.tickCount % 4 == 0) {
@@ -296,6 +285,7 @@ public class Colossus extends RebornBoss {
 
 	@Override
 	public void remove(RemovalReason reason) {
+		if (this.prism != null) this.prism.discard();
 		for (CrystalPylon p : this.pylons) p.discard();
 		super.remove(reason);
 	}

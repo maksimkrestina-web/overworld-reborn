@@ -37,6 +37,7 @@ public class SpecRenderer<E extends Mob> extends MobRenderer<E, SpecRenderState,
 		super.extractRenderState(entity, state, partialTick);
 		state.attackAnim = entity.getAttackAnim(partialTick);
 		state.action = entity instanceof RebornMonster monster ? monster.getAction() : 0;
+		state.hurt = entity.hurtTime > 0 ? (entity.hurtTime - partialTick) / 10.0f : 0.0f;
 		state.variant = Math.floorMod(entity.getUUID().hashCode(), this.textures.length);
 	}
 

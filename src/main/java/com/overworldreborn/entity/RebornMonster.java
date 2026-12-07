@@ -139,7 +139,7 @@ public abstract class RebornMonster extends Monster {
 		if (this.pendingAbility >= 0 && this.pendingTicks % 4 == 0) {
 			for (int k = 0; k < 16; k++) {        // red warning ring where the blow will land
 				double a = k * Math.PI / 8;
-				level.sendParticles(Abilities.dust(0xFF3030, 1.4f), this.pendingX + Math.cos(a) * 2.5, this.pendingY + 0.15,
+				Abilities.fx(level, Abilities.dust(0xFF3030, 1.6f), this.pendingX + Math.cos(a) * 2.5, this.pendingY + 0.15,
 						this.pendingZ + Math.sin(a) * 2.5, 1, 0, 0, 0, 0);
 			}
 		}

@@ -33,6 +33,11 @@ public final class Abilities {
 	private Abilities() {
 	}
 
+	/** Particles that are always shown (also with reduced particle settings) and from far away. */
+	public static void fx(ServerLevel level, ParticleOptions p, double x, double y, double z, int count, double dx, double dy, double dz, double speed) {
+		level.sendParticles(p, true, true, x, y, z, count, dx, dy, dz, speed);
+	}
+
 	public static ParticleOptions dust(int rgb, float size) {
 		return new DustParticleOptions(rgb, size);
 	}
