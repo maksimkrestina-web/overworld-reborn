@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "overworld_reborn:item/magma_tyrant_spawn_egg"
+    "layer0": "overworld_reborn:item/crystal_pylon_spawn_egg"
   }
 }

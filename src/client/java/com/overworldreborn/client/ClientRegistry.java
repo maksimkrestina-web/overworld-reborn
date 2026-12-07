@@ -44,21 +44,9 @@ public final class ClientRegistry {
 		EntityRenderers.register(ModEntities.BOG_CAPYBARA, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "bog_capybara", 0.5f, 1.0f, 1));
 		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("jade_red_panda"), () -> ModelSpec.get("jade_red_panda").createLayer());
 		EntityRenderers.register(ModEntities.JADE_RED_PANDA, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "jade_red_panda", 0.33f, 1.0f, 1));
+		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("crystal_pylon"), () -> ModelSpec.get("crystal_pylon").createLayer());
+		EntityRenderers.register(ModEntities.CRYSTAL_PYLON, ctx -> new SpecRenderer<CrystalPylon>(ctx, "crystal_pylon", 0.55f, 1.0f, 1));
 		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("amethyst_colossus"), () -> ModelSpec.get("amethyst_colossus").createLayer());
-		EntityRenderers.register(ModEntities.AMETHYST_COLOSSUS, ctx -> new SpecRenderer<ModMobs.AmethystColossus>(ctx, "amethyst_colossus", 1.43f, 1.0f, 1));
-		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("elder_treant"), () -> ModelSpec.get("elder_treant").createLayer());
-		EntityRenderers.register(ModEntities.ELDER_TREANT, ctx -> new SpecRenderer<ModMobs.ElderTreant>(ctx, "elder_treant", 1.1f, 1.0f, 1));
-		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("magma_tyrant"), () -> ModelSpec.get("magma_tyrant").createLayer());
-		EntityRenderers.register(ModEntities.MAGMA_TYRANT, ctx -> new SpecRenderer<ModMobs.MagmaTyrant>(ctx, "magma_tyrant", 1.32f, 1.0f, 1));
-		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("yeti_king"), () -> ModelSpec.get("yeti_king").createLayer());
-		EntityRenderers.register(ModEntities.YETI_KING, ctx -> new SpecRenderer<ModMobs.YetiKing>(ctx, "yeti_king", 1.43f, 1.0f, 1));
-		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("scorpion_queen"), () -> ModelSpec.get("scorpion_queen").createLayer());
-		EntityRenderers.register(ModEntities.SCORPION_QUEEN, ctx -> new SpecRenderer<ModMobs.ScorpionQueen>(ctx, "scorpion_queen", 1.43f, 1.0f, 1));
-		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("bog_mother"), () -> ModelSpec.get("bog_mother").createLayer());
-		EntityRenderers.register(ModEntities.BOG_MOTHER, ctx -> new SpecRenderer<ModMobs.BogMother>(ctx, "bog_mother", 1.43f, 1.0f, 1));
-		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("pumpkin_king"), () -> ModelSpec.get("pumpkin_king").createLayer());
-		EntityRenderers.register(ModEntities.PUMPKIN_KING, ctx -> new SpecRenderer<ModMobs.PumpkinKing>(ctx, "pumpkin_king", 0.66f, 1.0f, 1));
-		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("jade_ronin"), () -> ModelSpec.get("jade_ronin").createLayer());
-		EntityRenderers.register(ModEntities.JADE_RONIN, ctx -> new SpecRenderer<ModMobs.JadeRonin>(ctx, "jade_ronin", 0.44f, 1.0f, 1));
+		EntityRenderers.register(ModEntities.AMETHYST_COLOSSUS, ctx -> new SpecRenderer<Colossus>(ctx, "amethyst_colossus", 1.32f, 1.0f, 1));
 	}
 }

@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import ITEMS, ENTITIES, BIOME_NAMES, P
 import sprites
 import icons
+import vrecolor
 import armor as armor_painter
 import models
 from PIL import Image
@@ -66,6 +67,7 @@ def L(key, ru, en):
 
 
 L("itemGroup.overworld_reborn", "Overworld Reborn", "Overworld Reborn")
+L("boss.overworld_reborn.pylons", "Колосс поднимает резонансные кристаллы! Разбейте их, чтобы снять щит.", "The Colossus raises resonance crystals! Break them to drop its shield.")
 L("boss.overworld_reborn.enraged", "%s впадает в ярость!", "%s becomes enraged!")
 BOSS_TITLES = {
     "amethyst_colossus": ("Страж кристальных пустошей", "Warden of the Crystal Wastes"),
@@ -152,7 +154,8 @@ for it in ITEMS:
 
     # sprite + models
     pal = it["pal"] if isinstance(it["pal"], dict) else P[it["pal"]]
-    icons.render(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png", seed=len(iid))
+    if not vrecolor.item(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png", leather=it.get("mat") == "LEATHER"):
+        icons.render(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png", seed=len(iid))
     if kind == "armor":
         style = {"crown": "crown", "mask": "mask"}.get(it["shape"], "plate")
         style = {"smith_apron": "apron", "beastfolk_cloak": "cloak", "yeti_fur_boots": "fur"}.get(iid, style)
@@ -160,10 +163,9 @@ for it in ITEMS:
                "elder_bark_chestplate": "bark"}.get(iid, "metal")
         main = pal.get("blade", "#888888")
         trim = pal.get("guard") or "#%02x%02x%02x" % tuple(max(0, int(c * 0.6)) for c in sprites_hex(main))
-        img = armor_painter.paint_armor(it["piece"], main, trim, pal.get("gem", main), mat, style, hash(iid) % 999)
         layer = "humanoid_leggings" if it["piece"] == "LEGGINGS" else "humanoid"
         os.makedirs(f"{ASSETS}/textures/entity/equipment/{layer}", exist_ok=True)
-        img.save(f"{ASSETS}/textures/entity/equipment/{layer}/{iid}.png")
+        vrecolor.armor_layer(it["piece"], main, trim, f"{ASSETS}/textures/entity/equipment/{layer}/{iid}.png", leather=it.get("mat") == "LEATHER")
         wjson(f"{ASSETS}/equipment/{iid}.json", {"layers": {layer: [{"texture": f"overworld_reborn:{iid}"}]}})
     parent = "minecraft:item/handheld" if kind in ("sword", "axe", "pickaxe", "hoe", "relic_sword") or it["shape"] in ("staff",) else "minecraft:item/generated"
     wjson(f"{ASSETS}/models/item/{iid}.json", {"parent": parent, "textures": {"layer0": f"overworld_reborn:item/{iid}"}})
@@ -192,7 +194,7 @@ for e in ENTITIES:
     shadow = round(min(2.0, w * 0.55), 2)
     java_client.append(f'\t\tEntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("{eid}"), () -> ModelSpec.get("{eid}").createLayer());')
     java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new SpecRenderer<{cls}>(ctx, "{eid}", {shadow}f, {e["scale"]}f, {len(variants)}));')
-    icons.egg(e["egg"][0], e["egg"][1], f"{ASSETS}/textures/item/{eid}_spawn_egg.png", seed=len(eid))
+    vrecolor.egg(e["egg"][0], e["egg"][1], f"{ASSETS}/textures/item/{eid}_spawn_egg.png")
     wjson(f"{ASSETS}/models/item/{eid}_spawn_egg.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"overworld_reborn:item/{eid}_spawn_egg"}})
     wjson(f"{ASSETS}/items/{eid}_spawn_egg.json", {"model": {"type": "minecraft:model", "model": f"overworld_reborn:item/{eid}_spawn_egg"}})
 

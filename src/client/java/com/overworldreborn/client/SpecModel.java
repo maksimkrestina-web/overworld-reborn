@@ -89,6 +89,13 @@ public class SpecModel extends EntityModel<SpecRenderState> {
 						ry += t * a.ry();
 						rz += t * a.rz();
 					}
+					case "spin" -> {
+						switch (a.axis()) {
+							case "z" -> rz += age * a.speed();
+							case "x" -> rx += age * a.speed();
+							default -> ry += age * a.speed();
+						}
+					}
 					case "breathe" -> rx += Mth.sin(age * 0.07f + a.phase()) * 0.03f * a.amp();
 					case "flap" -> rz += Mth.sin(age * a.speed() + a.phase()) * a.amp() * a.side();
 					default -> {

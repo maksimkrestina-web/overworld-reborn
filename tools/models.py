@@ -863,3 +863,77 @@ _build_prev = build
 
 def build(name):
     return build_boss(name) if name in BOSS_IDS else _build_prev(name)
+
+
+# ================================================================ Amethyst Colossus v3 — crystal sovereign
+def build_colossus():
+    m = Model("amethyst_colossus")
+    ST, ST2, PL, CR, CRL = "#8a86a0", "#5c5874", "#b8b4cc", "#a868f0", "#e0b8ff"
+    for side, ph in ((-1, 1), (1, 0)):
+        n = f"leg_{side}"
+        _leg(m, n, (side * 7, 0, 0), ph, 0.5)
+        m.cube(n, (-5, 0, -5), (10, 12, 10), "stone", ST2, CR)
+        m.cube(n, (-6, 11, -6), (12, 11, 12), "metal", PL, CR)
+        m.cube(n, (-6.5, 21, -9), (13, 3, 15), "metal", ST2)
+        _spike(m, n, f"knee{side}", (0, 12, -6), (-1.1, 0, 0), (3, 7, 3), "crystal", CRL)
+    m.part("body", "", (0, 0, 0), (0, 0, 0), [{"t": "breathe", "amp": 1.0}, {"t": "pose", "action": 2, "rx": -0.22},
+                                              {"t": "pose", "action": 1, "rx": -0.08}])
+    m.cube("body", (-12, -6, -8), (24, 10, 16), "metal", PL, CR)
+    m.cube("body", (-9, -15, -6), (18, 10, 12), "stone", ST2)
+    m.cube("body", (-16, -35, -10), (32, 21, 20), "stone", ST, CR)
+    m.cube("body", (-5, -31, -12), (10, 13, 3), "glow", "#d99cff")
+    m.cube("body", (-11, -37, -8), (22, 3, 16), "metal", PL)
+    for i, (x, z, rx, rz, h) in enumerate(((-10, 7, -0.7, -0.35, 16), (10, 7, -0.7, 0.35, 16), (-4, 9, -0.85, -0.12, 20),
+                                           (4, 9, -0.85, 0.12, 20), (0, 8, -0.55, 0, 14))):
+        _spike(m, "body", f"fin{i}", (x, -33, z), (rx, 0, rz), (4, h, 4), "crystal", CR if i % 2 else CRL)
+    m.part("orbit", "body", (0, -20, 0), (0, 0, 0), [{"t": "spin", "axis": "y", "speed": 0.045}])
+    for i in range(6):
+        a = i * math.pi / 3
+        m.cube("orbit", (math.cos(a) * 23 - 1.5, -3 + (i % 3) * 4, math.sin(a) * 23 - 1.5), (3, 7, 3), "crystal", CRL)
+    m.part("head", "body", (0, -37, -2), (0, 0, 0), [{"t": "head"}, {"t": "pose", "action": 4, "rx": -0.45}])
+    m.cube("head", (-6, -12, -7), (12, 12, 12), "metal", PL, None, "glow_eyes", eye="#ff8cff")
+    m.cube("head", (-7, -6, -6), (14, 6, 11), "stone", ST2)
+    for i, (x, h, rz) in enumerate(((-5, 6, -0.35), (-2.5, 9, -0.15), (0, 13, 0), (2.5, 9, 0.15), (5, 6, 0.35))):
+        _spike(m, "head", f"crown{i}", (x, -12, -2), (0, 0, rz), (2 if i != 2 else 3, h, 2 if i != 2 else 3), "crystal", CRL if i == 2 else CR)
+    m.part("halo", "head", (0, -8, 7), (0, 0, 0), [{"t": "spin", "axis": "z", "speed": 0.06}])
+    for i in range(10):
+        a = i * math.pi / 5
+        m.cube("halo", (math.cos(a) * 11 - 1, math.sin(a) * 11 - 1, -1), (2, 2, 2), "glow", "#f0d0ff")
+    for side in (-1, 1):
+        n = "right_arm" if side < 0 else "left_arm"
+        _arm(m, n, (side * 21, -32, 0), 0 if side < 0 else 1, (0, 0, side * -0.06), 0.6)
+        m.cube(n, (-8, -6, -8), (16, 9, 16), "metal", PL, CR)
+        for j, (dx, h) in enumerate(((-4, 7), (0, 11), (4, 7))):
+            _spike(m, n, f"pd{side}{j}", (dx, -6, 0), (0, 0, side * 0.35), (3, h, 3), "crystal", CR)
+        m.cube(n, (-5, 3, -5), (10, 13, 10), "stone", ST2, CR)
+        m.cube(n, (-6, 15, -6), (12, 12, 12), "metal", ST, CR)
+        if side < 0:
+            m.cube(n, (-5.5, 26, -5.5), (11, 8, 11), "stone", ST2)
+        else:
+            m.cube(n, (-4, 26, -4), (8, 11, 8), "glow", "#d99cff")
+            for j, (dx, dz) in enumerate(((-3, -3), (3, -3), (-3, 3), (3, 3))):
+                _spike(m, n, f"prism{j}", (dx, 28, dz), (3.14 + dz * 0.12, 0, dx * 0.12), (2, 6, 2), "crystal", CRL)
+    m.pack()
+    return m
+
+
+def build_pylon():
+    m = Model("crystal_pylon")
+    m.part("base", "", (0, 24, 0), (0, 0, 0))
+    m.cube("base", (-7, -4, -7), (14, 4, 14), "stone", "#d8d4e0")
+    m.cube("base", (-5, -6, -5), (10, 2, 10), "metal", "#8a86a0")
+    m.part("crystal", "base", (0, -6, 0), (0, 0, 0), [{"t": "spin", "axis": "y", "speed": 0.03}])
+    m.cube("crystal", (-3, -34, -3), (6, 34, 6), "crystal", "#c88bff")
+    for i, (x, z, rx, rz, h) in enumerate(((-4, 0, 0, -0.4, 16), (4, 1, 0, 0.45, 13), (0, -4, 0.4, 0, 12), (1, 4, -0.4, 0, 18))):
+        _spike(m, "crystal", f"c{i}", (x, 0, z), (rx, 0, rz), (4, h, 4), "crystal", "#e0b8ff")
+    m.pack()
+    return m
+
+
+_build_prev2 = build
+
+
+def build(name):
+    if name == "amethyst_colossus": return build_colossus()
+    if name == "crystal_pylon": return build_pylon()
+    return _build_prev2(name)

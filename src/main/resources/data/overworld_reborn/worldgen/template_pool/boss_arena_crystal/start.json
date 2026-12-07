@@ -6,7 +6,7 @@
    "element": {
     "element_type": "minecraft:single_pool_element",
     "location": "overworld_reborn:boss_arena/crystal",
-    "processors": "overworld_reborn:arena_decay",
+    "processors": "minecraft:empty",
     "projection": "rigid"
    }
   }

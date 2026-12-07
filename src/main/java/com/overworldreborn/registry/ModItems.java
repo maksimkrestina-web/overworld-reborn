@@ -150,14 +150,8 @@ public final class ModItems {
 	public static final Item SAND_FENNEC_SPAWN_EGG = register("sand_fennec_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.SAND_FENNEC)));
 	public static final Item BOG_CAPYBARA_SPAWN_EGG = register("bog_capybara_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.BOG_CAPYBARA)));
 	public static final Item JADE_RED_PANDA_SPAWN_EGG = register("jade_red_panda_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.JADE_RED_PANDA)));
+	public static final Item CRYSTAL_PYLON_SPAWN_EGG = register("crystal_pylon_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.CRYSTAL_PYLON)));
 	public static final Item AMETHYST_COLOSSUS_SPAWN_EGG = register("amethyst_colossus_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.AMETHYST_COLOSSUS)));
-	public static final Item ELDER_TREANT_SPAWN_EGG = register("elder_treant_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.ELDER_TREANT)));
-	public static final Item MAGMA_TYRANT_SPAWN_EGG = register("magma_tyrant_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.MAGMA_TYRANT)));
-	public static final Item YETI_KING_SPAWN_EGG = register("yeti_king_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.YETI_KING)));
-	public static final Item SCORPION_QUEEN_SPAWN_EGG = register("scorpion_queen_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.SCORPION_QUEEN)));
-	public static final Item BOG_MOTHER_SPAWN_EGG = register("bog_mother_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.BOG_MOTHER)));
-	public static final Item PUMPKIN_KING_SPAWN_EGG = register("pumpkin_king_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.PUMPKIN_KING)));
-	public static final Item JADE_RONIN_SPAWN_EGG = register("jade_ronin_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.JADE_RONIN)));
 
 	public static void init() {
 		CreativeModeTab tab = FabricItemGroup.builder()

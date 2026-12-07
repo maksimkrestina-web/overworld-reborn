@@ -91,77 +91,85 @@ sub("part_structures3", 'spawner_cfg("forest_hunters", [mob("skeleton", "Лес�
 
 # ---------------------------------------------------------------- boss arenas (inserted before the structure writer)
 ARENA = r'''
-# ================================================================ BOSS ARENAS
-BOSS_OF = {"crystal": "amethyst_colossus", "forest": "elder_treant", "volcano": "magma_tyrant", "frost": "yeti_king",
-           "oasis": "scorpion_queen", "marsh": "bog_mother", "crimson": "pumpkin_king", "jade": "jade_ronin"}
-Y = lambda n: st(n, axis="y")
-ARENA_STYLE = {
-    "crystal": dict(floor=[st("calcite"), st("polished_diorite"), st("smooth_quartz")], accent=st("amethyst_block"),
-                    pillar=st("tuff_bricks"), cap=st("chiseled_tuff_bricks"), wall="tuff_brick_wall",
-                    deco=[st("amethyst_cluster", facing="up", waterlogged="false"), st("large_amethyst_bud", facing="up", waterlogged="false")],
-                    light=st("end_rod", facing="up")),
-    "forest": dict(floor=[st("mossy_stone_bricks"), st("stone_bricks"), st("moss_block")], accent=st("moss_block"),
-                   pillar=Y("oak_log"), cap=st("mossy_cobblestone"), wall="mossy_stone_brick_wall",
-                   deco=[st("moss_carpet"), st("oak_leaves", distance="1", persistent="true", waterlogged="false")], light=lantern(False)),
-    "volcano": dict(floor=[st("polished_blackstone_bricks"), st("blackstone"), Y("basalt")], accent=st("crying_obsidian"),
-                    pillar=Y("polished_basalt"), cap=st("gilded_blackstone"), wall="polished_blackstone_brick_wall",
-                    deco=[st("magma_block")], light=lantern(False, True)),
-    "frost": dict(floor=[st("snow_block"), st("polished_andesite"), st("stone_bricks")], accent=st("blue_ice"),
-                  pillar=st("packed_ice"), cap=st("blue_ice"), wall="stone_brick_wall",
-                  deco=[st("snow", layers="2")], light=lantern(False)),
-    "oasis": dict(floor=[st("smooth_sandstone"), st("cut_sandstone"), st("sandstone")], accent=st("chiseled_sandstone"),
-                  pillar=st("cut_sandstone"), cap=st("chiseled_sandstone"), wall="sandstone_wall",
-                  deco=[st("decorated_pot", facing="north", cracked="false", waterlogged="false")], light=lantern(False)),
-    "marsh": dict(floor=[st("mud_bricks"), st("packed_mud"), st("mossy_cobblestone")], accent=st("moss_block"),
-                  pillar=Y("mangrove_log"), cap=st("mud_bricks"), wall="mud_brick_wall",
-                  deco=[st("moss_carpet")], light=Y("ochre_froglight")),
-    "crimson": dict(floor=[st("spruce_planks"), st("dark_oak_planks"), st("coarse_dirt")], accent=st("red_terracotta"),
-                    pillar=Y("dark_oak_log"), cap=st("jack_o_lantern", facing="south"), wall="cobblestone_wall",
-                    deco=[st("pumpkin"), st("carved_pumpkin", facing="south")], light=st("jack_o_lantern", facing="north")),
-    "jade": dict(floor=[st("polished_andesite"), st("stone_bricks"), st("bamboo_mosaic")], accent=st("waxed_oxidized_cut_copper"),
-                 pillar=st("waxed_oxidized_copper"), cap=st("prismarine_bricks"), wall="stone_brick_wall",
-                 deco=[st("lantern", hanging="false", waterlogged="false")], light=lantern(False)),
-}
-R_A = 13; W_A = 2 * R_A + 5; C_A = W_A // 2; F_A = 3
-for bi, (biome, boss) in enumerate(BOSS_OF.items()):
-    S_ = ARENA_STYLE[biome]; rng_a = random.Random(4242 + bi)
-    a = Tpl(W_A, F_A + 15, W_A)
-    for x in range(W_A):
-        for z in range(W_A):
-            d = math.hypot(x - C_A, z - C_A)
-            if d > R_A + 0.5: continue
-            for y in range(F_A): a.set(x, y, z, S_["floor"][1])
-            if d < 2.5 or 6.5 < d < 7.5: f = S_["accent"]
-            elif int(d) % 4 == 0: f = S_["floor"][1]
-            else: f = S_["floor"][0] if rng_a.random() < 0.8 else S_["floor"][2]
+# ================================================================ THE COLOSSUS ARENA (single grand amphitheatre)
+BOSS_OF = {"crystal": "amethyst_colossus"}
+R_A = 18; W_A = 2 * R_A + 9; C_A = W_A // 2; F_A = 4; H_A = F_A + 17
+rng_a = random.Random(777)
+a = Tpl(W_A, H_A, W_A)
+CL = st("amethyst_cluster", facing="up", waterlogged="false")
+for x in range(W_A):
+    for z in range(W_A):
+        d = math.hypot(x - C_A, z - C_A); th = math.atan2(z - C_A, x - C_A)
+        if d > R_A + 4.2: continue
+        gate = z > C_A and abs(x - C_A) <= 3
+        for y in range(F_A): a.set(x, y, z, st("tuff_bricks") if y == F_A - 1 else st("tuff"))
+        if d <= R_A + 0.5:
+            if d < 2.5: f = st("amethyst_block")
+            elif abs(d - 7.5) < 0.6 or abs(d - 13.5) < 0.6: f = st("polished_tuff")
+            elif abs(math.sin(4 * th)) < 0.11 and d < R_A - 1: f = st("smooth_quartz")
+            else: f = st("calcite") if rng_a.random() < 0.85 else st("polished_diorite")
             a.set(x, F_A, z, f)
-            for y in range(F_A + 1, F_A + 15): a.set(x, y, z, AIR)
-            if d > R_A - 0.6 and not (z > C_A and abs(x - C_A) <= 2):          # ruined ring wall, entrance to the south
-                h = rng_a.choice((0, 1, 1, 2, 2, 3))
-                for y in range(F_A + 1, F_A + 1 + h): a.set(x, y, z, S_["pillar"] if h == 3 and y == F_A + 1 else wallb(S_["wall"]))
-    for k in range(8):                                                       # broken pillars
-        ang = math.radians(k * 45 + 22.5)
-        px, pz = C_A + int(round((R_A - 2.5) * math.cos(ang))), C_A + int(round((R_A - 2.5) * math.sin(ang)))
-        h = rng_a.randint(4, 10)
-        for y in range(F_A + 1, F_A + 1 + h): a.set(px, y, pz, S_["pillar"])
-        a.set(px, F_A + 1 + h, pz, S_["cap"])
-        if h >= 7: a.set(px, F_A + 2 + h, pz, S_["deco"][rng_a.randrange(len(S_["deco"]))])
-        else:
-            a.set(px + (1 if px < C_A else -1), F_A + 1, pz, S_["pillar"])     # fallen chunk
-            a.set(px, F_A + 2 + h, pz, S_["deco"][0])
-        a.set(px + (1 if px < C_A else -1), F_A + 3, pz, lantern(False)) if False else None
-    for k in range(6):                                                       # light posts
-        ang = math.radians(k * 60)
-        lx, lz = C_A + int(round(9 * math.cos(ang))), C_A + int(round(9 * math.sin(ang)))
-        a.set(lx, F_A + 1, lz, wallb(S_["wall"])); a.set(lx, F_A + 2, lz, S_["light"])
-    a.set(C_A, F_A + 1, C_A, *trial_spawner(f"boss_{boss}"))
-    a.set(C_A, F_A + 1, C_A - R_A + 3, *vault("south", f"{NS}:vault/boss_{biome}"))
-    a.set(C_A - 2, F_A + 1, C_A - R_A + 3, *chest("south", f"{NS}:chests/boss_arena"))
-    a.set(C_A + 2, F_A + 1, C_A - R_A + 3, *barrel(f"{NS}:chests/boss_arena"))
-    a.finalize()
-    put(f"data/{NS}/structure/boss_arena/{biome}.nbt", a.to_nbt())
-    STRUCT[f"boss_arena_{biome}"] = ([f"boss_arena/{biome}"], f"{NS}:arena_decay", [B[biome]], "surface_structures", "beard_thin",
-                                     -F_A, 14, 5, 91000417 + bi * 7919)
+            for y in range(F_A + 1, H_A): a.set(x, y, z, AIR)
+        elif d <= R_A + 3.2:                       # tiered amphitheatre seats
+            tier = int(d - R_A)
+            top = F_A + (0 if gate else tier + 1)
+            for y in range(F_A, top + 1): a.set(x, y, z, st("tuff_bricks") if y < top else (st("polished_tuff") if tier % 2 else st("calcite")))
+            for y in range(top + 1, H_A): a.set(x, y, z, AIR)
+        else:                                      # outer crown wall
+            if gate:
+                a.set(x, F_A, z, st("polished_tuff"))
+                for y in range(F_A + 1, H_A): a.set(x, y, z, AIR)
+                continue
+            for y in range(F_A, F_A + 5): a.set(x, y, z, st("tuff_bricks"))
+            a.set(x, F_A + 5, z, wallb("tuff_brick_wall"))
+            if int((th + math.pi) * 10) % 9 == 0: a.set(x, F_A + 3, z, st("tinted_glass"))
+            for y in range(F_A + 6, H_A): a.set(x, y, z, AIR)
+for k in range(8):                                  # giant crystal spires on the seats
+    ang = math.radians(k * 45 + 22.5)
+    px, pz = C_A + int(round((R_A + 1.6) * math.cos(ang))), C_A + int(round((R_A + 1.6) * math.sin(ang)))
+    if pz > C_A and abs(px - C_A) <= 4: continue
+    base = F_A + 3
+    h = 8 + rng_a.randint(0, 6)
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            a.set(px + dx, base, pz + dz, st("chiseled_tuff_bricks"))
+    for y in range(base + 1, min(H_A - 1, base + h)):
+        a.set(px, y, pz, st("amethyst_block"))
+        if y < base + h - 3:
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if rng_a.random() < 0.35: a.set(px + dx, y, pz + dz, st("budding_amethyst") if rng_a.random() < 0.3 else st("amethyst_block"))
+    a.set(px, min(H_A - 1, base + h), pz, CL)
+    for dx, dz, f in ((1, 0, "east"), (-1, 0, "west"), (0, 1, "south"), (0, -1, "north")):
+        a.set(px + dx, base + h - 2, pz + dz, st("large_amethyst_bud", facing=f, waterlogged="false"))
+for k in range(4):                                  # pylon pedestals (phase two crystals rise here)
+    ang = math.radians(45 + 90 * k)
+    px, pz = C_A + int(round(8 * math.cos(ang))), C_A + int(round(8 * math.sin(ang)))
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            a.set(px + dx, F_A, pz + dz, st("polished_tuff"))
+    a.set(px, F_A, pz, st("chiseled_tuff_bricks"))
+for k in range(8):                                  # light posts
+    ang = math.radians(k * 45)
+    lx, lz = C_A + int(round(12 * math.cos(ang))), C_A + int(round(12 * math.sin(ang)))
+    a.set(lx, F_A + 1, lz, wallb("tuff_brick_wall")); a.set(lx, F_A + 2, lz, wallb("tuff_brick_wall"))
+    a.set(lx, F_A + 3, lz, st("end_rod", facing="up"))
+gz = C_A + R_A + 3                                  # entrance gate with a crystal arch
+for gx in (C_A - 4, C_A + 4):
+    for dz in (-1, 0, 1):
+        for y in range(F_A + 1, F_A + 10): a.set(gx, y, gz + dz, st("tuff_bricks") if y % 4 else st("chiseled_tuff_bricks"))
+for gx in range(C_A - 4, C_A + 5):
+    for dz in (-1, 0, 1):
+        a.set(gx, F_A + 10, gz + dz, st("polished_tuff"))
+    if abs(gx - C_A) <= 3: a.set(gx, F_A + 9, gz, st("amethyst_cluster", facing="down", waterlogged="false"))
+a.set(C_A, F_A + 11, gz, st("amethyst_block")); a.set(C_A, F_A + 12, gz, CL)
+a.set(C_A, F_A + 1, C_A, *trial_spawner("boss_amethyst_colossus"))
+vz = C_A - R_A + 2
+a.set(C_A, F_A + 1, vz, *vault("south", f"{NS}:vault/boss_crystal"))
+a.set(C_A - 2, F_A + 1, vz, *chest("south", f"{NS}:chests/boss_arena"))
+a.set(C_A + 2, F_A + 1, vz, *barrel(f"{NS}:chests/boss_arena"))
+a.finalize()
+put(f"data/{NS}/structure/boss_arena/crystal.nbt", a.to_nbt())
+STRUCT["boss_arena_crystal"] = (["boss_arena/crystal"], "minecraft:empty", [B["crystal"]], "surface_structures", "beard_thin", -F_A, 12, 4, 91000417)
 '''
 sub("part_structures3", "# ================================================================ PROCESSORS, POOLS, STRUCTURES, SETS",
     ARENA + "\n# ================================================================ PROCESSORS, POOLS, STRUCTURES, SETS")

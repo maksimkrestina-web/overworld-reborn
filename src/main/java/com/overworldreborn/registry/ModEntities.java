@@ -63,14 +63,8 @@ public final class ModEntities {
 	public static final EntityType<ModCreatures.Critter> SAND_FENNEC = creature("sand_fennec", ModCreatures.Critter::new, () -> ModCreatures.attrs(8, 0.32), 0.5f, 0.6f, false);
 	public static final EntityType<ModCreatures.Critter> BOG_CAPYBARA = creature("bog_capybara", ModCreatures.Critter::new, () -> ModCreatures.attrs(14, 0.22), 0.9f, 0.9f, false);
 	public static final EntityType<ModCreatures.Critter> JADE_RED_PANDA = creature("jade_red_panda", ModCreatures.Critter::new, () -> ModCreatures.attrs(10, 0.25), 0.6f, 0.7f, false);
-	public static final EntityType<ModMobs.AmethystColossus> AMETHYST_COLOSSUS = monster("amethyst_colossus", ModMobs.AmethystColossus::new, ModMobs.AmethystColossus::createAttributes, 2.6f, 4.6f, false, false);
-	public static final EntityType<ModMobs.ElderTreant> ELDER_TREANT = monster("elder_treant", ModMobs.ElderTreant::new, ModMobs.ElderTreant::createAttributes, 2.0f, 5.2f, false, false);
-	public static final EntityType<ModMobs.MagmaTyrant> MAGMA_TYRANT = monster("magma_tyrant", ModMobs.MagmaTyrant::new, ModMobs.MagmaTyrant::createAttributes, 2.4f, 4.8f, true, false);
-	public static final EntityType<ModMobs.YetiKing> YETI_KING = monster("yeti_king", ModMobs.YetiKing::new, ModMobs.YetiKing::createAttributes, 2.6f, 4.1f, false, false);
-	public static final EntityType<ModMobs.ScorpionQueen> SCORPION_QUEEN = monster("scorpion_queen", ModMobs.ScorpionQueen::new, ModMobs.ScorpionQueen::createAttributes, 2.6f, 1.7f, false, false);
-	public static final EntityType<ModMobs.BogMother> BOG_MOTHER = monster("bog_mother", ModMobs.BogMother::new, ModMobs.BogMother::createAttributes, 2.6f, 3.4f, false, false);
-	public static final EntityType<ModMobs.PumpkinKing> PUMPKIN_KING = monster("pumpkin_king", ModMobs.PumpkinKing::new, ModMobs.PumpkinKing::createAttributes, 1.2f, 4.0f, false, false);
-	public static final EntityType<ModMobs.JadeRonin> JADE_RONIN = monster("jade_ronin", ModMobs.JadeRonin::new, ModMobs.JadeRonin::createAttributes, 0.8f, 2.7f, false, false);
+	public static final EntityType<CrystalPylon> CRYSTAL_PYLON = monster("crystal_pylon", CrystalPylon::new, CrystalPylon::createAttributes, 1.0f, 2.6f, false, false);
+	public static final EntityType<Colossus> AMETHYST_COLOSSUS = monster("amethyst_colossus", Colossus::new, Colossus::createAttributes, 2.4f, 4.8f, false, false);
 
 	public static void init() {
 	}
