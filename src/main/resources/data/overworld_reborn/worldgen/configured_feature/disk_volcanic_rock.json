@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:disk",
+ "config": {
+  "half_height": 1,
+  "radius": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 2,
+   "max_inclusive": 3
+  },
+  "state_provider": {
+   "fallback": {
+    "type": "minecraft:simple_state_provider",
+    "state": {
+     "Name": "overworld_reborn:volcanic_rock"
+    }
+   },
+   "rules": []
+  },
+  "target": {
+   "type": "minecraft:matching_blocks",
+   "blocks": [
+    "minecraft:grass_block",
+    "minecraft:dirt",
+    "minecraft:coarse_dirt",
+    "minecraft:stone",
+    "minecraft:calcite",
+    "minecraft:tuff",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:blackstone",
+    "minecraft:moss_block",
+    "minecraft:mud",
+    "minecraft:podzol",
+    "minecraft:gravel",
+    "minecraft:andesite",
+    "minecraft:deepslate",
+    "minecraft:magma_block",
+    "minecraft:mycelium",
+    "minecraft:rooted_dirt"
+   ]
+  }
+ }
+}

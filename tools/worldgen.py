@@ -220,6 +220,13 @@ for biome in G["BOSS_OF"]:
           "oasis": "Queen's Nest", "marsh": "Mother's Lair", "crimson": "Pumpkin Court", "jade": "Ronin Dojo"}[biome]
     EXTRA_LANG[f"structure.overworld_reborn.boss_arena_{biome}"] = (ru, en)
 
+for sid in ("abandoned_observatory", "forgotten_crypt", "flame_forge", "root_sanctum"):
+    put(f"data/{NS}/tags/worldgen/structure/on_beastfolk_maps/{sid}.json", {"values": [f"{NS}:{sid}"]})
+for sid, ru, en in (("abandoned_observatory", "Карта Звёздной обсерватории", "Star Observatory Map"),
+                    ("forgotten_crypt", "Карта Забытого некрополя", "Forgotten Necropolis Map"),
+                    ("flame_forge", "Карта Пламенной кузни", "Flame Forge Map"), ("root_sanctum", "Карта Святилища корней", "Root Sanctum Map")):
+    EXTRA_LANG[f"filled_map.overworld_reborn.{sid}"] = (ru, en)
+
 # ================================================================ dungeon spawners with the mod's own mobs
 spawner_cfg, vmob, txt_ = G["spawner_cfg"], G["mob"], G["txt"]
 
@@ -342,10 +349,35 @@ scatter("patch_mushrooms_red", {"Name": "minecraft:red_mushroom"}, 16, 4)
 scatter("patch_pumpkins", {"Name": "minecraft:pumpkin"}, 10, 5)
 scatter("patch_snow_layers", {"Name": "minecraft:snow", "Properties": {"layers": "2"}}, 30, 1)
 scatter("patch_dead_bush", {"Name": "minecraft:dead_bush"}, 12, 2)
-BIOME_EXTRA = {"crystal": ["rock_calcite", "rock_amethyst", "patch_amethyst_buds"], "forest": ["rock_mossy", "patch_mushrooms_red"],
-               "volcano": ["rock_blackstone", "rock_basalt"], "frost": ["rock_ice", "patch_snow_layers"],
-               "oasis": ["rock_sandstone", "patch_dead_bush"], "marsh": ["rock_mossy", "patch_mushrooms_red"],
-               "crimson": ["rock_mossy", "patch_pumpkins", "patch_mushrooms_red"], "jade": ["rock_tuff", "rock_mossy"]}
+# ---- the mod's own blocks in their biomes
+import blocks as _blocks
+_blocks.data(put, FILES)
+GROUND = ["minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:stone", "minecraft:calcite", "minecraft:tuff",
+          "minecraft:basalt", "minecraft:smooth_basalt", "minecraft:blackstone", "minecraft:moss_block", "minecraft:mud", "minecraft:podzol",
+          "minecraft:gravel", "minecraft:andesite", "minecraft:deepslate", "minecraft:magma_block", "minecraft:mycelium", "minecraft:rooted_dirt"]
+def gdisk(name, block, r, count):
+    put(f"data/{NS}/worldgen/configured_feature/{name}.json", {"type": "minecraft:disk", "config": {
+        "half_height": 1, "radius": {"type": "minecraft:uniform", "min_inclusive": r[0], "max_inclusive": r[1]},
+        "state_provider": {"fallback": {"type": "minecraft:simple_state_provider", "state": {"Name": block}}, "rules": []},
+        "target": {"type": "minecraft:matching_blocks", "blocks": GROUND}}})
+    deco(name, f"{NS}:{name}", count=count, hm="WORLD_SURFACE_WG")
+gdisk("disk_ash", f"{NS}:ash_block", (2, 4), 3)
+gdisk("disk_volcanic_rock", f"{NS}:volcanic_rock", (2, 3), 2)
+gdisk("disk_glowing_moss", f"{NS}:glowing_moss", (2, 3), 2)
+gdisk("disk_jade_stone", f"{NS}:jade_stone", (2, 4), 2)
+rock("rock_volcanic", f"{NS}:volcanic_rock", 3); rock("rock_jade", f"{NS}:jade_stone", 3)
+scatter("patch_crystal_sprout", {"Name": f"{NS}:crystal_sprout"}, 24, 1)
+scatter("patch_glow_cap", {"Name": f"{NS}:glow_cap"}, 20, 1)
+scatter("patch_ember_bloom", {"Name": f"{NS}:ember_bloom"}, 18, 1)
+scatter("patch_frost_lily", {"Name": f"{NS}:frost_lily"}, 16, 2)
+BIOME_EXTRA = {"crystal": ["rock_calcite", "rock_amethyst", "patch_amethyst_buds", "patch_crystal_sprout"],
+               "forest": ["rock_mossy", "patch_mushrooms_red"],
+               "volcano": ["rock_blackstone", "rock_basalt", "disk_ash", "disk_volcanic_rock", "rock_volcanic", "patch_ember_bloom"],
+               "frost": ["rock_ice", "patch_snow_layers", "patch_frost_lily"],
+               "oasis": ["rock_sandstone", "patch_dead_bush"],
+               "marsh": ["rock_mossy", "patch_mushrooms_red", "disk_glowing_moss", "patch_glow_cap"],
+               "crimson": ["rock_mossy", "patch_pumpkins", "patch_mushrooms_red"],
+               "jade": ["rock_tuff", "rock_mossy", "disk_jade_stone", "rock_jade"]}
 BIOME_DECO = {"forest": ["deco_fallen_oak", "deco_leaf_litter", "deco_bush", "deco_wildflowers", "deco_berry_bush", "deco_firefly_bush"],
               "marsh": ["deco_bush", "deco_firefly_bush"], "crimson": ["deco_fallen_oak", "deco_leaf_litter", "deco_bush"],
               "jade": ["deco_bush", "deco_wildflowers"], "oasis": ["deco_bush", "deco_dry_grass"], "volcano": ["deco_dry_grass"],

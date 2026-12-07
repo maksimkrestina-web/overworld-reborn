@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "overworld_reborn:volcanic_rock",
+  "overworld_reborn:volcanic_bricks",
+  "overworld_reborn:jade_stone",
+  "overworld_reborn:jade_bricks"
+ ]
+}

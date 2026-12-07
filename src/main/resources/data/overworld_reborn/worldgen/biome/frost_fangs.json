@@ -98,7 +98,8 @@
    "minecraft:trees_snowy",
    "overworld_reborn:frost_snowy_spruces",
    "overworld_reborn:rock_ice",
-   "overworld_reborn:patch_snow_layers"
+   "overworld_reborn:patch_snow_layers",
+   "overworld_reborn:patch_frost_lily"
   ],
   [
    "minecraft:freeze_top_layer"

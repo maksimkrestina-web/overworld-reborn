@@ -106,7 +106,9 @@
    "overworld_reborn:deco_bush",
    "overworld_reborn:deco_wildflowers",
    "overworld_reborn:rock_mossy",
-   "overworld_reborn:rock_tuff"
+   "overworld_reborn:rock_tuff",
+   "overworld_reborn:disk_jade_stone",
+   "overworld_reborn:rock_jade"
   ],
   [
    "minecraft:freeze_top_layer"

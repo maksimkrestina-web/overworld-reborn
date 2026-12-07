@@ -1,5 +1,6 @@
 package com.overworldreborn;
 
+import com.overworldreborn.registry.ModBlocks;
 import com.overworldreborn.registry.ModEntities;
 import com.overworldreborn.registry.ModFeatures;
 import com.overworldreborn.registry.ModItems;
@@ -20,6 +21,7 @@ public class OverworldReborn implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModSounds.init();
+		ModBlocks.init();
 		ModEntities.init();
 		ModItems.init();
 		ModFeatures.init();

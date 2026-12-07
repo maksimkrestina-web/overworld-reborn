@@ -168,7 +168,10 @@ public final class ModItems {
 		CreativeModeTab tab = FabricItemGroup.builder()
 				.title(Component.translatable("itemGroup.overworld_reborn"))
 				.icon(() -> new ItemStack(STARFALL_STAFF))
-				.displayItems((params, output) -> ALL.forEach(output::accept))
+				.displayItems((params, output) -> {
+					ALL.forEach(output::accept);
+					ModBlocks.ITEMS.forEach(output::accept);
+				})
 				.build();
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, OverworldReborn.id("main"), tab);
 	}

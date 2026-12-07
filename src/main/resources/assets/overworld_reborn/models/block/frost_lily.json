@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "overworld_reborn:block/frost_lily"
+ }
+}

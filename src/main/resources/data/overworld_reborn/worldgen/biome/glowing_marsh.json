@@ -117,7 +117,9 @@
    "overworld_reborn:deco_bush",
    "overworld_reborn:deco_firefly_bush",
    "overworld_reborn:rock_mossy",
-   "overworld_reborn:patch_mushrooms_red"
+   "overworld_reborn:patch_mushrooms_red",
+   "overworld_reborn:disk_glowing_moss",
+   "overworld_reborn:patch_glow_cap"
   ],
   [
    "minecraft:freeze_top_layer"

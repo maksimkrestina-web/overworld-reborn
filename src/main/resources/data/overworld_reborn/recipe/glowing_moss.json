@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "minecraft:moss_block",
+  "overworld_reborn:glow_cap"
+ ],
+ "result": {
+  "id": "overworld_reborn:glowing_moss",
+  "count": 1
+ }
+}

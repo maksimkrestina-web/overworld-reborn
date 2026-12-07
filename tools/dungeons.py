@@ -571,8 +571,9 @@ def build_forge():
     U = 9; W = 43; C = 21
     t = DG(W, U + 26, W, 6603)
     rng = t.rng
-    PB = P(("polished_blackstone_bricks", 6), ("cracked_polished_blackstone_bricks", 2), ("blackstone", 1))
-    YARD = P(("blackstone", 3), ("basalt", 3), ("polished_blackstone", 2), ("magma_block", 1), ("smooth_basalt", 2))
+    PB = P(("polished_blackstone_bricks", 5), ("cracked_polished_blackstone_bricks", 2), ("blackstone", 1), (st(f"{NS}:volcanic_bricks"), 3))
+    YARD = P(("blackstone", 3), ("basalt", 2), ("polished_blackstone", 2), ("magma_block", 1), ("smooth_basalt", 2),
+             (st(f"{NS}:ash_block"), 2), (st(f"{NS}:volcanic_rock"), 2))
     G0 = U
     cells = []
     for x in range(1, 42):
@@ -788,7 +789,7 @@ def build_sanctum():
     INT = {p for p in INT if t.inb(*p) and p[1] >= 1 and p[1] < U - 2}
     WALL = P(("rooted_dirt", 3), ("dirt", 2), ("moss_block", 3), ("mossy_cobblestone", 2), ("stone", 2), ("tuff", 1))
     CEIL = P(("rooted_dirt", 5), ("dirt", 2), ("moss_block", 2))
-    FLR = P(("moss_block", 6), ("rooted_dirt", 1), ("grass_block", 1), ("mossy_cobblestone", 1))
+    FLR = P(("moss_block", 6), ("rooted_dirt", 1), ("grass_block", 1), ("mossy_cobblestone", 1), (st(f"{NS}:glowing_moss"), 1))
     for (x, y, z) in INT: t.p(x, y, z, AIR)
     N6 = ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0))
     for (x, y, z) in list(INT):
@@ -804,6 +805,7 @@ def build_sanctum():
             if r < 0.28: t.p(x, y, z, st("moss_carpet"))
             elif r < 0.31: t.p(x, y, z, st("azalea") if rng.random() < 0.5 else st("flowering_azalea"))
             elif r < 0.33: t.p(x, y, z, st("short_grass"))
+            elif r < 0.345: t.p(x, y, z, st(f"{NS}:glow_cap"))
         elif above in ("rooted_dirt",) and r < 0.25:
             t.p(x, y, z, st("hanging_roots", waterlogged="false"))
         elif above in ("dirt", "moss_block") and r < 0.05 and (x, y - 1, z) in INT and (x, y - 2, z) in INT:

@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "overworld_reborn:jade_stone",
+ "result": {
+  "id": "overworld_reborn:jade_bricks",
+  "count": 1
+ }
+}

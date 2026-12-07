@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": "overworld_reborn:volcanic_rock",
+ "result": {
+  "id": "overworld_reborn:volcanic_bricks",
+  "count": 1
+ }
+}

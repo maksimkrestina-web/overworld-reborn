@@ -6,5 +6,6 @@ public class OverworldRebornClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ClientRegistry.init();
+		ModBlocksClient.init();
 	}
 }

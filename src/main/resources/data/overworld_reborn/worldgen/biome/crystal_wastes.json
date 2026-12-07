@@ -112,7 +112,8 @@
    "overworld_reborn:crystal_cave_crystals",
    "overworld_reborn:rock_calcite",
    "overworld_reborn:rock_amethyst",
-   "overworld_reborn:patch_amethyst_buds"
+   "overworld_reborn:patch_amethyst_buds",
+   "overworld_reborn:patch_crystal_sprout"
   ],
   [
    "minecraft:freeze_top_layer"
