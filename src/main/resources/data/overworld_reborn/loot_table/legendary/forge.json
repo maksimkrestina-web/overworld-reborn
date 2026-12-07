@@ -1,0 +1,79 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:flame_blade",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "min": 12,
+        "max": 28
+       },
+       "options": "#minecraft:on_random_loot"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:smith_apron",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "min": 12,
+        "max": 28
+       },
+       "options": "#minecraft:on_random_loot"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:volcano_helm",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "min": 12,
+        "max": 28
+       },
+       "options": "#minecraft:on_random_loot"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:deep_pickaxe",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "min": 12,
+        "max": 28
+       },
+       "options": "#minecraft:on_random_loot"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:obsidian_aegis",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

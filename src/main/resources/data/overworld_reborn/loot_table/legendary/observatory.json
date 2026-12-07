@@ -1,0 +1,100 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:star_blade",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "min": 12,
+        "max": 28
+       },
+       "options": "#minecraft:on_random_loot"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:falling_star_boots",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "min": 12,
+        "max": 28
+       },
+       "options": "#minecraft:on_random_loot"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:constellation_helm",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "min": 12,
+        "max": 28
+       },
+       "options": "#minecraft:on_random_loot"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:polar_night_chestplate",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "min": 12,
+        "max": 28
+       },
+       "options": "#minecraft:on_random_loot"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:meteor_pickaxe",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:enchant_with_levels",
+       "levels": {
+        "type": "minecraft:uniform",
+        "min": 12,
+        "max": 28
+       },
+       "options": "#minecraft:on_random_loot"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:starfall_staff",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "overworld_reborn:astronomer_pendant",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

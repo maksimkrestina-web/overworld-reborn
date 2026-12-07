@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "overworld_reborn:abandoned_observatory",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 11,
+  "separation": 4,
+  "salt": 1709425613
+ }
+}

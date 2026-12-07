@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "overworld_reborn:crystal_wastes",
+  "overworld_reborn:great_forest",
+  "overworld_reborn:crimson_grove",
+  "overworld_reborn:jade_cliffs"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:ore",
+ "config": {
+  "size": 10,
+  "discard_chance_on_air_exposure": 0.0,
+  "targets": [
+   {
+    "target": {
+     "predicate_type": "minecraft:block_match",
+     "block": "minecraft:stone"
+    },
+    "state": {
+     "Name": "minecraft:iron_ore"
+    }
+   },
+   {
+    "target": {
+     "predicate_type": "minecraft:block_match",
+     "block": "minecraft:andesite"
+    },
+    "state": {
+     "Name": "minecraft:copper_ore"
+    }
+   },
+   {
+    "target": {
+     "predicate_type": "minecraft:block_match",
+     "block": "minecraft:calcite"
+    },
+    "state": {
+     "Name": "minecraft:raw_copper_block"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,323 @@
+{
+  "tex": [
+    64,
+    32
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "parent": "",
+      "pivot": [
+        0,
+        11,
+        0
+      ],
+      "rot": [
+        0.0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "sway",
+          "axis": "x",
+          "speed": 0.08,
+          "amp": 0.03
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            30,
+            0
+          ],
+          "from": [
+            -3.0,
+            0,
+            -1.5
+          ],
+          "size": [
+            6,
+            7,
+            3
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "",
+      "pivot": [
+        0,
+        11.0,
+        -0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "head"
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "from": [
+            -4.0,
+            -7,
+            -3.5
+          ],
+          "size": [
+            8,
+            7,
+            7
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "right_arm",
+      "parent": "",
+      "pivot": [
+        -4.0,
+        13.0,
+        -0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "arm",
+          "phase": 0,
+          "amp": 1
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            48,
+            0
+          ],
+          "from": [
+            -1.0,
+            -2,
+            -1.0
+          ],
+          "size": [
+            2,
+            7,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "left_arm",
+      "parent": "",
+      "pivot": [
+        4.0,
+        13.0,
+        -0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "arm",
+          "phase": 1,
+          "amp": 1
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            56,
+            0
+          ],
+          "from": [
+            -1.0,
+            -2,
+            -1.0
+          ],
+          "size": [
+            2,
+            7,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": true
+        }
+      ]
+    },
+    {
+      "name": "right_leg",
+      "parent": "",
+      "pivot": [
+        -1.1,
+        18,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 1,
+          "amp": 1
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            14
+          ],
+          "from": [
+            -1.0,
+            0,
+            -1.0
+          ],
+          "size": [
+            2,
+            6,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "left_leg",
+      "parent": "",
+      "pivot": [
+        1.1,
+        18,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 0,
+          "amp": 1
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            8,
+            14
+          ],
+          "from": [
+            -1.0,
+            0,
+            -1.0
+          ],
+          "size": [
+            2,
+            6,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": true
+        }
+      ]
+    },
+    {
+      "name": "ear_-1",
+      "parent": "head",
+      "pivot": [
+        -4,
+        -4,
+        0
+      ],
+      "rot": [
+        0,
+        0.3,
+        -0.5
+      ],
+      "anim": [],
+      "cubes": [
+        {
+          "uv": [
+            16,
+            14
+          ],
+          "from": [
+            -5,
+            -1,
+            0
+          ],
+          "size": [
+            5,
+            2,
+            1
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "ear_1",
+      "parent": "head",
+      "pivot": [
+        4,
+        -4,
+        0
+      ],
+      "rot": [
+        0,
+        -0.3,
+        0.5
+      ],
+      "anim": [],
+      "cubes": [
+        {
+          "uv": [
+            28,
+            14
+          ],
+          "from": [
+            0,
+            -1,
+            0
+          ],
+          "size": [
+            5,
+            2,
+            1
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    }
+  ]
+}

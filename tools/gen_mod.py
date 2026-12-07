@@ -1,0 +1,347 @@
+"""Generates Java registries + all client assets of the mod from content.py."""
+import json, os, re, sys, shutil
+sys.path.insert(0, os.path.dirname(__file__))
+from content import ITEMS, ENTITIES, BIOME_NAMES, P
+import sprites
+import models
+from PIL import Image
+
+ROOT = "/home/claude/mod"
+RES = f"{ROOT}/src/main/resources"
+ASSETS = f"{RES}/assets/overworld_reborn"
+JAVA = f"{ROOT}/src/main/java/com/overworldreborn"
+CJAVA = f"{ROOT}/src/client/java/com/overworldreborn/client"
+
+for d in ("textures/item", "textures/entity", "models/item", "items", "reborn_models", "lang"):
+    p = f"{ASSETS}/{d}"
+    if os.path.exists(p):
+        shutil.rmtree(p)
+    os.makedirs(p)
+
+
+def wjson(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+
+
+def const(s):
+    return s.upper()
+
+
+ATTR = {k: k.upper() for k in ["attack_damage", "attack_speed", "movement_speed", "max_health", "armor", "armor_toughness", "knockback_resistance",
+                                "luck", "safe_fall_distance", "jump_strength", "block_interaction_range", "entity_interaction_range",
+                                "step_height", "mining_efficiency", "sneaking_speed", "burning_time", "explosion_knockback_resistance",
+                                "oxygen_bonus", "attack_knockback"]}
+OPS = {"add": "ADD_VALUE", "base": "ADD_MULTIPLIED_BASE", "total": "ADD_MULTIPLIED_TOTAL"}
+SLOTS = {"mainhand": "MAINHAND", "offhand": "OFFHAND", "head": "HEAD", "chest": "CHEST", "legs": "LEGS", "feet": "FEET"}
+ARMOR = {  # material -> piece -> armor, toughness, kb
+    "DIAMOND": ({"HELMET": 3, "CHESTPLATE": 8, "LEGGINGS": 6, "BOOTS": 3}, 2, 0),
+    "IRON": ({"HELMET": 2, "CHESTPLATE": 6, "LEGGINGS": 5, "BOOTS": 2}, 0, 0),
+    "GOLD": ({"HELMET": 2, "CHESTPLATE": 5, "LEGGINGS": 3, "BOOTS": 1}, 0, 0),
+    "LEATHER": ({"HELMET": 1, "CHESTPLATE": 3, "LEGGINGS": 2, "BOOTS": 1}, 0, 0),
+    "NETHERITE": ({"HELMET": 3, "CHESTPLATE": 8, "LEGGINGS": 6, "BOOTS": 3}, 3, 0.1),
+}
+PIECE_SLOT = {"HELMET": "HEAD", "CHESTPLATE": "CHEST", "LEGGINGS": "LEGS", "BOOTS": "FEET"}
+WEAPON = {  # kind -> material -> (base damage modifier, speed)
+    "sword": {"DIAMOND": (6, -2.4), "IRON": (5, -2.4), "NETHERITE": (7, -2.4)},
+    "axe": {"DIAMOND": (8, -3.0), "IRON": (8, -3.1)},
+    "pickaxe": {"DIAMOND": (4, -2.8), "IRON": (3, -2.8)},
+    "hoe": {"IRON": (0, -1.0), "DIAMOND": (0, 0.0)},
+}
+
+lang = {"ru_ru": {}, "en_us": {}}
+
+
+def L(key, ru, en):
+    lang["ru_ru"][key] = ru
+    lang["en_us"][key] = en
+
+
+L("itemGroup.overworld_reborn", "Overworld Reborn", "Overworld Reborn")
+L("boss.overworld_reborn.enraged", "%s впадает в ярость!", "%s becomes enraged!")
+for k, (ru, en) in BIOME_NAMES.items():
+    L(f"biome.overworld_reborn.{k}", ru, en)
+
+# ================================================================ items
+java_items = []
+for it in ITEMS:
+    iid = it["id"]
+    L(f"item.overworld_reborn.{iid}", it["ru"], it["en"])
+    fl = it.get("fl")
+    nfl = 0
+    if fl:
+        L(f"item.overworld_reborn.{iid}.flavor0", fl[0], fl[1]); nfl = 1
+    ab = it.get("ab", [])
+    for i, (ru, en) in enumerate(ab):
+        L(f"item.overworld_reborn.{iid}.ability{i}", "▸ " + ru, "▸ " + en)
+    dr = it.get("dr", [])
+    for i, (ru, en) in enumerate(dr):
+        L(f"item.overworld_reborn.{iid}.drawback{i}", "▾ " + ru, "▾ " + en)
+
+    kind = it["kind"]
+    mods = []
+    speed_override = it.get("speed")
+    if kind in ("sword", "axe", "pickaxe", "hoe", "relic_sword"):
+        wk = "sword" if kind == "relic_sword" else kind
+        dmg, spd = WEAPON[wk][it["mat"]]
+        if speed_override is not None:
+            spd = speed_override
+        mods.append(f'base("attack_damage", Attributes.ATTACK_DAMAGE, {dmg}, EquipmentSlotGroup.MAINHAND)')
+        mods.append(f'base("attack_speed", Attributes.ATTACK_SPEED, {spd}, EquipmentSlotGroup.MAINHAND)')
+    if kind == "armor":
+        vals, tough, kb = ARMOR[it["mat"]]
+        slot = PIECE_SLOT[it["piece"]]
+        mods.append(f'mod("{iid}_armor", Attributes.ARMOR, {vals[it["piece"]]}, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.{slot})')
+        if tough:
+            mods.append(f'mod("{iid}_toughness", Attributes.ARMOR_TOUGHNESS, {tough}, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.{slot})')
+        if kb:
+            mods.append(f'mod("{iid}_kb", Attributes.KNOCKBACK_RESISTANCE, {kb}, AttributeModifier.Operation.ADD_VALUE, EquipmentSlotGroup.{slot})')
+    for i, (a, amt, op, slot) in enumerate(it.get("attrs", [])):
+        mods.append(f'mod("{iid}_{i}", Attributes.{ATTR[a]}, {amt}, AttributeModifier.Operation.{OPS[op]}, EquipmentSlotGroup.{SLOTS[slot]})')
+    props = ["p"]
+    if kind in ("sword", "relic_sword", "axe", "hoe"):
+        props.append(f".sword(ToolMaterial.{it['mat']}, 3.0f, -2.4f)")
+    elif kind == "pickaxe":
+        props.append(f".pickaxe(ToolMaterial.{it['mat']}, 1.0f, -2.8f)")
+    elif kind == "armor":
+        props.append(f".humanoidArmor(ArmorMaterials.{it['mat']}, ArmorType.{it['piece']})")
+    elif kind == "bow":
+        props.append(".durability(500).enchantable(1)")
+    elif kind in ("relic", "charm", "totem"):
+        props.append(".stacksTo(1)")
+    if mods:
+        props.append(".attributes(attrs(" + ", ".join(mods) + "))")
+    if kind != "material":
+        props.append(f".rarity(Rarity.{it.get('rarity', 'RARE')})")
+        props.append(f'.component(DataComponents.LORE, lore("{iid}", {nfl}, {len(ab)}, {len(dr)}))')
+    if it.get("dye"):
+        props.append(f".component(DataComponents.DYED_COLOR, new DyedItemColor({it['dye']}))")
+    if kind == "totem":
+        props.append(".component(DataComponents.DEATH_PROTECTION, DeathProtection.TOTEM_OF_UNDYING)")
+    if kind in ("relic", "charm", "totem") or it.get("rarity") == "EPIC":
+        props.append(".component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)") if kind in ("relic", "charm", "totem") else None
+    if it.get("fire"):
+        props.append(".fireResistant()")
+    pexpr = "".join(props)
+    if kind == "bow":
+        ctor = f"p -> new BowItem({pexpr})"
+    elif kind in ("relic", "relic_sword"):
+        ctor = f"p -> new RelicItem({pexpr}, RelicItem.Power.{it['power']}, {it['cd']})"
+    else:
+        ctor = f"p -> new Item({pexpr})"
+    java_items.append(f'\tpublic static final Item {const(iid)} = register("{iid}", {ctor});')
+
+    # sprite + models
+    pal = it["pal"] if isinstance(it["pal"], dict) else P[it["pal"]]
+    sprites.render(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png")
+    parent = "minecraft:item/handheld" if kind in ("sword", "axe", "pickaxe", "hoe", "relic_sword") or it["shape"] in ("staff",) else "minecraft:item/generated"
+    wjson(f"{ASSETS}/models/item/{iid}.json", {"parent": parent, "textures": {"layer0": f"overworld_reborn:item/{iid}"}})
+    wjson(f"{ASSETS}/items/{iid}.json", {"model": {"type": "minecraft:model", "model": f"overworld_reborn:item/{iid}"}})
+
+# ================================================================ creatures
+java_entities, java_eggs, java_client = [], [], []
+for e in ENTITIES:
+    eid = e["id"]
+    L(f"entity.overworld_reborn.{eid}", e["ru"], e["en"])
+    L(f"item.overworld_reborn.{eid}_spawn_egg", f"Яйцо призыва: {e['ru']}", f"{e['en']} Spawn Egg")
+    cls = e["cls"]
+    w, h = e["size"]
+    fire = "true" if e.get("fire") else "false"
+    if e["cat"] == "creature":
+        java_entities.append(f'\tpublic static final EntityType<{cls}> {const(eid)} = creature("{eid}", {cls}::new, {cls}::createAttributes, {w}f, {h}f);')
+    else:
+        natural = "true" if e["cat"] == "monster" else "false"
+        java_entities.append(f'\tpublic static final EntityType<{cls}> {const(eid)} = monster("{eid}", {cls}::new, {cls}::createAttributes, {w}f, {h}f, {fire}, {natural});')
+    java_eggs.append(f'\tpublic static final Item {const(eid)}_SPAWN_EGG = register("{eid}_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.{const(eid)})));')
+    m = models.build(eid)
+    wjson(f"{ASSETS}/reborn_models/{eid}.json", m.spec())
+    variants = models.VARIANTS.get(eid, [None])
+    for i, rec in enumerate(variants):
+        m.paint(seed=i, recolor=rec).save(f"{ASSETS}/textures/entity/{eid}{'' if i == 0 else '_' + str(i)}.png")
+    shadow = round(min(2.0, w * 0.55), 2)
+    java_client.append(f'\t\tEntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("{eid}"), () -> ModelSpec.get("{eid}").createLayer());')
+    java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new SpecRenderer<{cls}>(ctx, "{eid}", {shadow}f, {e["scale"]}f, {len(variants)}));')
+    sprites.egg(*e["egg"]).image().save(f"{ASSETS}/textures/item/{eid}_spawn_egg.png")
+    wjson(f"{ASSETS}/models/item/{eid}_spawn_egg.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"overworld_reborn:item/{eid}_spawn_egg"}})
+    wjson(f"{ASSETS}/items/{eid}_spawn_egg.json", {"model": {"type": "minecraft:model", "model": f"overworld_reborn:item/{eid}_spawn_egg"}})
+
+for code, d in lang.items():
+    wjson(f"{ASSETS}/lang/{code}.json", d)
+
+# mod icon
+icon = Image.new("RGBA", (64, 64), (24, 20, 36, 255))
+star = sprites.SHAPES["staff"](P["star"]).image().resize((48, 48), Image.NEAREST)
+icon.alpha_composite(star, (8, 8))
+icon.save(f"{ASSETS}/icon.png")
+
+# ================================================================ java
+ITEMS_JAVA = '''package com.overworldreborn.registry;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+
+import com.overworldreborn.OverworldReborn;
+import com.overworldreborn.entity.Beastfolk;
+import com.overworldreborn.entity.ModMobs;
+import com.overworldreborn.item.RelicItem;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.DeathProtection;
+import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorType;
+
+/** Generated by tools/gen_mod.py — do not edit by hand. */
+public final class ModItems {
+	public static final List<Item> ALL = new ArrayList<>();
+
+	private record Mod(Identifier id, Holder<Attribute> attribute, double amount, AttributeModifier.Operation op, EquipmentSlotGroup slot) {
+	}
+
+	private static Mod mod(String id, Holder<Attribute> attribute, double amount, AttributeModifier.Operation op, EquipmentSlotGroup slot) {
+		return new Mod(OverworldReborn.id(id), attribute, amount, op, slot);
+	}
+
+	private static Mod base(String vanillaId, Holder<Attribute> attribute, double amount, EquipmentSlotGroup slot) {
+		return new Mod(Identifier.withDefaultNamespace("base_" + vanillaId), attribute, amount, AttributeModifier.Operation.ADD_VALUE, slot);
+	}
+
+	private static ItemAttributeModifiers attrs(Mod... mods) {
+		ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
+		for (Mod m : mods) {
+			builder.add(m.attribute(), new AttributeModifier(m.id(), m.amount(), m.op()), m.slot());
+		}
+		return builder.build();
+	}
+
+	private static ItemLore lore(String id, int flavor, int abilities, int drawbacks) {
+		List<Component> lines = new ArrayList<>();
+		String base = "item.overworld_reborn." + id + ".";
+		for (int i = 0; i < flavor; i++) lines.add(Component.translatable(base + "flavor" + i).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+		for (int i = 0; i < abilities; i++) lines.add(Component.translatable(base + "ability" + i).withStyle(ChatFormatting.AQUA));
+		for (int i = 0; i < drawbacks; i++) lines.add(Component.translatable(base + "drawback" + i).withStyle(ChatFormatting.RED));
+		return new ItemLore(lines);
+	}
+
+	private static <T extends Item> T register(String name, Function<Item.Properties, T> factory) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, OverworldReborn.id(name));
+		T item = factory.apply(new Item.Properties().setId(key));
+		Registry.register(BuiltInRegistries.ITEM, key, item);
+		ALL.add(item);
+		return item;
+	}
+
+%ITEMS%
+
+%EGGS%
+
+	public static void init() {
+		CreativeModeTab tab = FabricItemGroup.builder()
+				.title(Component.translatable("itemGroup.overworld_reborn"))
+				.icon(() -> new ItemStack(STARFALL_STAFF))
+				.displayItems((params, output) -> ALL.forEach(output::accept))
+				.build();
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, OverworldReborn.id("main"), tab);
+	}
+}
+'''
+with open(f"{JAVA}/registry/ModItems.java" if os.path.isdir(f"{JAVA}/registry") else (os.makedirs(f"{JAVA}/registry") or f"{JAVA}/registry/ModItems.java"), "w") as f:
+    f.write(ITEMS_JAVA.replace("%ITEMS%", "\n".join(java_items)).replace("%EGGS%", "\n".join(java_eggs)))
+
+ENT_JAVA = '''package com.overworldreborn.registry;
+
+import java.util.function.Supplier;
+
+import com.overworldreborn.OverworldReborn;
+import com.overworldreborn.entity.Beastfolk;
+import com.overworldreborn.entity.ModMobs;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/** Generated by tools/gen_mod.py — do not edit by hand. */
+public final class ModEntities {
+	private static <T extends Monster> EntityType<T> monster(String name, EntityType.EntityFactory<T> factory, Supplier<AttributeSupplier.Builder> attributes,
+															 float width, float height, boolean fireImmune, boolean natural) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, OverworldReborn.id(name));
+		EntityType.Builder<T> builder = FabricEntityType.Builder.createMob(factory, MobCategory.MONSTER, mob -> {
+			mob.defaultAttributes(attributes);
+			if (natural) {
+				mob.spawnRestriction(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
+			}
+			return mob;
+		}).sized(width, height).clientTrackingRange(10);
+		if (fireImmune) builder = builder.fireImmune();
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+	}
+
+	private static <T extends Mob> EntityType<T> creature(String name, EntityType.EntityFactory<T> factory, Supplier<AttributeSupplier.Builder> attributes,
+														  float width, float height) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, OverworldReborn.id(name));
+		EntityType.Builder<T> builder = FabricEntityType.Builder.createMob(factory, MobCategory.CREATURE, mob -> mob
+				.defaultAttributes(attributes)
+				.spawnRestriction(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules))
+				.sized(width, height).clientTrackingRange(10);
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+	}
+
+%ENTITIES%
+
+	public static void init() {
+	}
+}
+'''
+with open(f"{JAVA}/registry/ModEntities.java", "w") as f:
+    f.write(ENT_JAVA.replace("%ENTITIES%", "\n".join(java_entities)))
+
+CLIENT_JAVA = '''package com.overworldreborn.client;
+
+import com.overworldreborn.entity.Beastfolk;
+import com.overworldreborn.entity.ModMobs;
+import com.overworldreborn.registry.ModEntities;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+
+/** Generated by tools/gen_mod.py — do not edit by hand. */
+public final class ClientRegistry {
+	public static void init() {
+%CLIENT%
+	}
+}
+'''
+with open(f"{CJAVA}/ClientRegistry.java", "w") as f:
+    f.write(CLIENT_JAVA.replace("%CLIENT%", "\n".join(java_client)))
+
+print("items:", len(ITEMS), "entities:", len(ENTITIES), "lang keys:", len(lang["en_us"]))

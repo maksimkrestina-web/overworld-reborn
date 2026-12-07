@@ -1,0 +1,218 @@
+{
+ "attributes": {
+  "minecraft:audio/background_music": {
+   "default": {
+    "sound": "minecraft:music.overworld.swamp",
+    "min_delay": 12000,
+    "max_delay": 24000
+   }
+  },
+  "minecraft:visual/sky_color": "#6f9a8a",
+  "minecraft:visual/fog_color": "#7fae8e",
+  "minecraft:visual/water_fog_color": "#1f3a20",
+  "minecraft:visual/fog_end_distance": {
+   "modifier": "multiply",
+   "argument": 0.5
+  },
+  "minecraft:gameplay/increased_fire_burnout": true,
+  "minecraft:visual/ambient_particles": [
+   {
+    "particle": {
+     "type": "minecraft:firefly"
+    },
+    "probability": 0.004
+   },
+   {
+    "particle": {
+     "type": "minecraft:glow"
+    },
+    "probability": 0.0006
+   }
+  ]
+ },
+ "carvers": [
+  "minecraft:cave",
+  "minecraft:cave_extra_underground",
+  "minecraft:canyon"
+ ],
+ "downfall": 0.95,
+ "effects": {
+  "water_color": "#3d6b4a",
+  "grass_color": "#5a7d3a",
+  "foliage_color": "#4b6e2c",
+  "grass_color_modifier": "swamp",
+  "dry_foliage_color": "#6b5a3a"
+ },
+ "features": [
+  [],
+  [
+   "minecraft:lake_lava_underground",
+   "minecraft:lake_lava_surface",
+   "overworld_reborn:marsh_pools"
+  ],
+  [
+   "minecraft:amethyst_geode"
+  ],
+  [
+   "minecraft:fossil_upper",
+   "minecraft:fossil_lower",
+   "minecraft:monster_room",
+   "minecraft:monster_room_deep"
+  ],
+  [
+   "overworld_reborn:marsh_glow_mushrooms",
+   "overworld_reborn:marsh_giant_mushrooms"
+  ],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_granite_lower",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_diorite_lower",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_andesite_lower",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:underwater_magma",
+   "minecraft:disk_clay"
+  ],
+  [
+   "overworld_reborn:cave_dripstone",
+   "overworld_reborn:cave_crystals",
+   "overworld_reborn:cave_mushrooms",
+   "overworld_reborn:cave_moss",
+   "overworld_reborn:cave_pools"
+  ],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava"
+  ],
+  [
+   "minecraft:glow_lichen",
+   "minecraft:patch_waterlily",
+   "minecraft:brown_mushroom_swamp",
+   "minecraft:red_mushroom_swamp",
+   "minecraft:patch_sugar_cane_swamp",
+   "overworld_reborn:marsh_trees",
+   "overworld_reborn:marsh_fireflies",
+   "overworld_reborn:marsh_lilies",
+   "overworld_reborn:marsh_mushroom_patches",
+   "overworld_reborn:marsh_grass"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "has_precipitation": true,
+ "spawn_costs": {},
+ "spawners": {
+  "ambient": [
+   {
+    "type": "minecraft:bat",
+    "maxCount": 8,
+    "minCount": 8,
+    "weight": 10
+   }
+  ],
+  "axolotls": [],
+  "creature": [
+   {
+    "type": "minecraft:frog",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 5
+   },
+   {
+    "type": "minecraft:chicken",
+    "weight": 4,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:pig",
+    "weight": 4,
+    "minCount": 2,
+    "maxCount": 3
+   }
+  ],
+  "misc": [],
+  "monster": [
+   {
+    "type": "minecraft:slime",
+    "weight": 120,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:bogged",
+    "weight": 60,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:zombie",
+    "weight": 80,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:drowned",
+    "weight": 20,
+    "minCount": 1,
+    "maxCount": 2
+   },
+   {
+    "type": "minecraft:spider",
+    "weight": 80,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:witch",
+    "weight": 25,
+    "minCount": 1,
+    "maxCount": 1
+   },
+   {
+    "type": "minecraft:creeper",
+    "weight": 60,
+    "minCount": 2,
+    "maxCount": 3
+   },
+   {
+    "type": "overworld_reborn:bog_lurker",
+    "weight": 70,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "underground_water_creature": [
+   {
+    "type": "minecraft:glow_squid",
+    "maxCount": 6,
+    "minCount": 4,
+    "weight": 10
+   }
+  ],
+  "water_ambient": [],
+  "water_creature": []
+ },
+ "temperature": 0.85
+}

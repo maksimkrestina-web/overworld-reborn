@@ -1,0 +1,524 @@
+{
+  "tex": [
+    64,
+    64
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "parent": "",
+      "pivot": [
+        0,
+        14,
+        0
+      ],
+      "rot": [
+        -0.25,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "sway",
+          "axis": "x",
+          "speed": 0.06,
+          "amp": 0.04
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            32,
+            0
+          ],
+          "from": [
+            -3,
+            -10,
+            -2
+          ],
+          "size": [
+            6,
+            10,
+            4
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "abdomen",
+      "parent": "",
+      "pivot": [
+        0,
+        14,
+        1
+      ],
+      "rot": [
+        0.2,
+        0,
+        0
+      ],
+      "anim": [],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            0
+          ],
+          "from": [
+            -3,
+            -2,
+            0
+          ],
+          "size": [
+            6,
+            5,
+            10
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "",
+      "pivot": [
+        0,
+        4,
+        -3
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "head"
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            27
+          ],
+          "from": [
+            -3,
+            -4,
+            -3
+          ],
+          "size": [
+            6,
+            4,
+            4
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "antenna_-1",
+      "parent": "head",
+      "pivot": [
+        -1.5,
+        -4,
+        -2
+      ],
+      "rot": [
+        -0.6,
+        0,
+        -0.3
+      ],
+      "anim": [
+        {
+          "t": "sway",
+          "axis": "x",
+          "speed": 0.15,
+          "amp": 0.15
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            20,
+            27
+          ],
+          "from": [
+            -0.5,
+            -6,
+            -0.5
+          ],
+          "size": [
+            1,
+            6,
+            1
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "right_arm",
+      "parent": "",
+      "pivot": [
+        -3.5,
+        6,
+        -3
+      ],
+      "rot": [
+        -0.8,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "arm",
+          "phase": 0,
+          "amp": 0.6
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            40,
+            15
+          ],
+          "from": [
+            -1,
+            -1,
+            -1
+          ],
+          "size": [
+            2,
+            8,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "right_arm_blade",
+      "parent": "right_arm",
+      "pivot": [
+        0,
+        7,
+        0
+      ],
+      "rot": [
+        -2.2,
+        0,
+        0
+      ],
+      "anim": [],
+      "cubes": [
+        {
+          "uv": [
+            52,
+            0
+          ],
+          "from": [
+            -0.5,
+            -1,
+            -1
+          ],
+          "size": [
+            1,
+            9,
+            3
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "antenna_1",
+      "parent": "head",
+      "pivot": [
+        1.5,
+        -4,
+        -2
+      ],
+      "rot": [
+        -0.6,
+        0,
+        0.3
+      ],
+      "anim": [
+        {
+          "t": "sway",
+          "axis": "x",
+          "speed": 0.15,
+          "amp": 0.15
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            24,
+            27
+          ],
+          "from": [
+            -0.5,
+            -6,
+            -0.5
+          ],
+          "size": [
+            1,
+            6,
+            1
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "left_arm",
+      "parent": "",
+      "pivot": [
+        3.5,
+        6,
+        -3
+      ],
+      "rot": [
+        -0.8,
+        0,
+        0
+      ],
+      "anim": [
+        {
+          "t": "arm",
+          "phase": 1,
+          "amp": 0.6
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            48,
+            15
+          ],
+          "from": [
+            -1,
+            -1,
+            -1
+          ],
+          "size": [
+            2,
+            8,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "left_arm_blade",
+      "parent": "left_arm",
+      "pivot": [
+        0,
+        7,
+        0
+      ],
+      "rot": [
+        -2.2,
+        0,
+        0
+      ],
+      "anim": [],
+      "cubes": [
+        {
+          "uv": [
+            0,
+            15
+          ],
+          "from": [
+            -0.5,
+            -1,
+            -1
+          ],
+          "size": [
+            1,
+            9,
+            3
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "parent": "",
+      "pivot": [
+        -3,
+        14,
+        1
+      ],
+      "rot": [
+        0,
+        0,
+        0.5
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 0,
+          "amp": 0.7
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            8,
+            15
+          ],
+          "from": [
+            -1,
+            0,
+            -1
+          ],
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "parent": "",
+      "pivot": [
+        3,
+        14,
+        1
+      ],
+      "rot": [
+        0,
+        0,
+        -0.5
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 1,
+          "amp": 0.7
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            16,
+            15
+          ],
+          "from": [
+            -1,
+            0,
+            -1
+          ],
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "leg_br",
+      "parent": "",
+      "pivot": [
+        -3,
+        14,
+        7
+      ],
+      "rot": [
+        0,
+        0,
+        0.5
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 1,
+          "amp": 0.7
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            24,
+            15
+          ],
+          "from": [
+            -1,
+            0,
+            -1
+          ],
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    },
+    {
+      "name": "leg_bl",
+      "parent": "",
+      "pivot": [
+        3,
+        14,
+        7
+      ],
+      "rot": [
+        0,
+        0,
+        -0.5
+      ],
+      "anim": [
+        {
+          "t": "leg",
+          "phase": 0,
+          "amp": 0.7
+        }
+      ],
+      "cubes": [
+        {
+          "uv": [
+            32,
+            15
+          ],
+          "from": [
+            -1,
+            0,
+            -1
+          ],
+          "size": [
+            2,
+            10,
+            2
+          ],
+          "inflate": 0.0,
+          "mirror": false
+        }
+      ]
+    }
+  ]
+}

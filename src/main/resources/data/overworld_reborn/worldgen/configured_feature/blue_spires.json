@@ -1,0 +1,75 @@
+{
+ "type": "minecraft:random_patch",
+ "config": {
+  "tries": 40,
+  "xz_spread": 2,
+  "y_spread": 3,
+  "feature": {
+   "feature": {
+    "type": "minecraft:block_column",
+    "config": {
+     "direction": "up",
+     "prioritize_tip": true,
+     "allowed_placement": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:air"
+     },
+     "layers": [
+      {
+       "height": {
+        "type": "minecraft:biased_to_bottom",
+        "min_inclusive": 3,
+        "max_inclusive": 14
+       },
+       "provider": {
+        "type": "minecraft:weighted_state_provider",
+        "entries": [
+         {
+          "data": {
+           "Name": "minecraft:packed_ice"
+          },
+          "weight": 3
+         },
+         {
+          "data": {
+           "Name": "minecraft:blue_ice"
+          },
+          "weight": 2
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "placement": [
+    {
+     "type": "minecraft:block_predicate_filter",
+     "predicate": {
+      "type": "minecraft:all_of",
+      "predicates": [
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:air"
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "offset": [
+         0,
+         -1,
+         0
+        ],
+        "blocks": [
+         "minecraft:snow_block",
+         "minecraft:packed_ice",
+         "minecraft:blue_ice",
+         "minecraft:stone"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

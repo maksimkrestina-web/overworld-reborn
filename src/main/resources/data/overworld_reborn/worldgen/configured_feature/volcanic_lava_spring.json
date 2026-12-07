@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:spring_feature",
+ "config": {
+  "state": {
+   "Name": "minecraft:lava",
+   "Properties": {
+    "falling": "true"
+   }
+  },
+  "requires_block_below": true,
+  "rock_count": 4,
+  "hole_count": 1,
+  "valid_blocks": [
+   "minecraft:stone",
+   "minecraft:basalt",
+   "minecraft:blackstone",
+   "minecraft:smooth_basalt",
+   "minecraft:deepslate",
+   "minecraft:tuff",
+   "minecraft:andesite"
+  ]
+ }
+}

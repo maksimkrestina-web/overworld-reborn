@@ -1,0 +1,219 @@
+{
+ "attributes": {
+  "minecraft:audio/background_music": {
+   "default": {
+    "sound": "minecraft:music.overworld.lush_caves",
+    "min_delay": 12000,
+    "max_delay": 24000
+   }
+  },
+  "minecraft:visual/sky_color": "#8fc8d8",
+  "minecraft:visual/fog_color": "#c8ecd8",
+  "minecraft:visual/fog_end_distance": {
+   "modifier": "multiply",
+   "argument": 0.75
+  },
+  "minecraft:visual/ambient_particles": [
+   {
+    "particle": {
+     "type": "minecraft:spore_blossom_air"
+    },
+    "probability": 0.003
+   }
+  ]
+ },
+ "carvers": [
+  "minecraft:cave",
+  "minecraft:cave_extra_underground",
+  "minecraft:canyon"
+ ],
+ "downfall": 0.85,
+ "effects": {
+  "water_color": "#22c8a0",
+  "grass_color": "#3fbf6a",
+  "foliage_color": "#2fa85a",
+  "dry_foliage_color": "#5a8a4a"
+ },
+ "features": [
+  [],
+  [
+   "minecraft:lake_lava_underground",
+   "minecraft:lake_lava_surface"
+  ],
+  [
+   "minecraft:amethyst_geode",
+   "overworld_reborn:jade_outcrops"
+  ],
+  [
+   "minecraft:monster_room",
+   "minecraft:monster_room_deep"
+  ],
+  [],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_granite_lower",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_diorite_lower",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_andesite_lower",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_medium",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:underwater_magma",
+   "minecraft:disk_sand",
+   "minecraft:disk_clay",
+   "minecraft:disk_gravel",
+   "minecraft:ore_emerald",
+   "overworld_reborn:ore_emerald_jade"
+  ],
+  [
+   "minecraft:ore_infested",
+   "overworld_reborn:cave_dripstone",
+   "overworld_reborn:cave_crystals",
+   "overworld_reborn:cave_mushrooms",
+   "overworld_reborn:cave_moss",
+   "overworld_reborn:cave_pools"
+  ],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava",
+   "overworld_reborn:jade_waterfalls"
+  ],
+  [
+   "minecraft:glow_lichen",
+   "minecraft:flower_default",
+   "minecraft:patch_grass_badlands",
+   "overworld_reborn:jade_trees",
+   "overworld_reborn:jade_moss",
+   "overworld_reborn:jade_ferns",
+   "overworld_reborn:jade_azaleas"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ],
+ "has_precipitation": true,
+ "spawn_costs": {},
+ "spawners": {
+  "ambient": [
+   {
+    "type": "minecraft:bat",
+    "maxCount": 8,
+    "minCount": 8,
+    "weight": 10
+   }
+  ],
+  "axolotls": [],
+  "creature": [
+   {
+    "type": "minecraft:goat",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:llama",
+    "weight": 5,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:sheep",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:rabbit",
+    "weight": 4,
+    "minCount": 2,
+    "maxCount": 3
+   }
+  ],
+  "misc": [],
+  "monster": [
+   {
+    "type": "minecraft:spider",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:zombie",
+    "weight": 95,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:zombie_villager",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 1
+   },
+   {
+    "type": "minecraft:skeleton",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:creeper",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:slime",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:enderman",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:witch",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 1
+   },
+   {
+    "type": "overworld_reborn:jade_mantis",
+    "weight": 60,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "underground_water_creature": [
+   {
+    "type": "minecraft:glow_squid",
+    "maxCount": 6,
+    "minCount": 4,
+    "weight": 10
+   }
+  ],
+  "water_ambient": [],
+  "water_creature": []
+ },
+ "temperature": 0.5
+}

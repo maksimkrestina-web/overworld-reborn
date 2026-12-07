@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "overworld_reborn:forest_shrine",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 12,
+  "separation": 4,
+  "salt": 77003311
+ }
+}

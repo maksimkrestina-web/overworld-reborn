@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:random_selector",
+ "config": {
+  "features": [
+   {
+    "chance": 0.55,
+    "feature": "overworld_reborn:great_oak_checked"
+   },
+   {
+    "chance": 0.3,
+    "feature": "overworld_reborn:elder_dark_oak_checked"
+   }
+  ],
+  "default": "minecraft:fancy_oak_checked"
+ }
+}

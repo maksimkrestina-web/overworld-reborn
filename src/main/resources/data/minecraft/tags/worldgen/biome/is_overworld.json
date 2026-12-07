@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "overworld_reborn:crystal_wastes",
+  "overworld_reborn:great_forest",
+  "overworld_reborn:volcanic_crags",
+  "overworld_reborn:frost_fangs",
+  "overworld_reborn:desert_oasis",
+  "overworld_reborn:glowing_marsh",
+  "overworld_reborn:crimson_grove",
+  "overworld_reborn:jade_cliffs"
+ ]
+}

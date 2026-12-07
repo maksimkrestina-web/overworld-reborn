@@ -1,0 +1,14 @@
+{
+ "fallback": "minecraft:empty",
+ "elements": [
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "overworld_reborn:abandoned_observatory/tower",
+    "processors": "overworld_reborn:observatory_decay",
+    "projection": "rigid"
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "feature": "overworld_reborn:diamond_deposit",
+ "placement": [
+  {
+   "type": "minecraft:height_range",
+   "height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+     "above_bottom": 10
+    },
+    "max_inclusive": {
+     "absolute": -44
+    }
+   }
+  }
+ ]
+}

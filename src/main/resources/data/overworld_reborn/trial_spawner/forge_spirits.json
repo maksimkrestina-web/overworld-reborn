@@ -1,0 +1,84 @@
+{
+ "spawn_potentials": [
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:blaze",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.7",
+      "fallback": "Пламенный дух",
+      "color": "#ff7a2a",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Health": 30.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 30.0
+      }
+     ]
+    }
+   },
+   "weight": 2
+  },
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:magma_cube",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.8",
+      "fallback": "Сердце горна",
+      "color": "#ffaa00",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Size": 2
+    }
+   },
+   "weight": 1
+  },
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:piglin_brute",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.9",
+      "fallback": "Кузнец-изгнанник",
+      "color": "#c08040",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Health": 40.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 40.0
+      }
+     ],
+     "IsImmuneToZombification": true
+    },
+    "equipment": {
+     "loot_table": "overworld_reborn:equipment/forge_smith",
+     "slot_drop_chances": 0.0
+    }
+   },
+   "weight": 1
+  }
+ ],
+ "total_mobs": 7,
+ "simultaneous_mobs": 3,
+ "total_mobs_added_per_player": 2.0,
+ "simultaneous_mobs_added_per_player": 0.5,
+ "ticks_between_spawn": 40,
+ "loot_tables_to_eject": [
+  {
+   "data": "overworld_reborn:spawners/key",
+   "weight": 1
+  },
+  {
+   "data": "minecraft:spawners/trial_chamber/consumables",
+   "weight": 1
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "spawn_potentials": [
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:zombie",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.1",
+      "fallback": "Страж склепа",
+      "color": "#9a9a9a",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Health": 30.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 30.0
+      }
+     ]
+    },
+    "equipment": {
+     "loot_table": "overworld_reborn:equipment/crypt_guard",
+     "slot_drop_chances": 0.0
+    }
+   },
+   "weight": 2
+  },
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:husk",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.2",
+      "fallback": "Иссохший латник",
+      "color": "#c2a060",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Health": 28.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 28.0
+      }
+     ]
+    },
+    "equipment": {
+     "loot_table": "overworld_reborn:equipment/crypt_guard",
+     "slot_drop_chances": 0.0
+    }
+   },
+   "weight": 1
+  }
+ ],
+ "total_mobs": 8,
+ "simultaneous_mobs": 3,
+ "total_mobs_added_per_player": 2.0,
+ "simultaneous_mobs_added_per_player": 0.5,
+ "ticks_between_spawn": 40,
+ "loot_tables_to_eject": [
+  {
+   "data": "overworld_reborn:spawners/key",
+   "weight": 1
+  },
+  {
+   "data": "minecraft:spawners/trial_chamber/consumables",
+   "weight": 1
+  }
+ ]
+}

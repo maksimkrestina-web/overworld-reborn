@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:equipment",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:chainmail_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:trim": {
+         "pattern": "minecraft:eye",
+         "material": "minecraft:amethyst"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bow",
+     "functions": [
+      {
+       "function": "minecraft:set_enchantments",
+       "enchantments": {
+        "minecraft:power": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

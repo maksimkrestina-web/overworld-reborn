@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:disk",
+ "config": {
+  "half_height": 2,
+  "radius": {
+   "type": "minecraft:uniform",
+   "min_inclusive": 3,
+   "max_inclusive": 7
+  },
+  "state_provider": {
+   "fallback": {
+    "type": "minecraft:simple_state_provider",
+    "state": {
+     "Name": "minecraft:packed_ice"
+    }
+   },
+   "rules": [
+    {
+     "if_true": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:packed_ice"
+     },
+     "then": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+       "Name": "minecraft:blue_ice"
+      }
+     }
+    }
+   ]
+  },
+  "target": {
+   "type": "minecraft:matching_blocks",
+   "blocks": [
+    "minecraft:snow_block",
+    "minecraft:packed_ice",
+    "minecraft:stone",
+    "minecraft:dirt"
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:random_selector",
+ "config": {
+  "features": [
+   {
+    "chance": 0.15,
+    "feature": "overworld_reborn:deposit/diamond"
+   },
+   {
+    "chance": 0.15,
+    "feature": "overworld_reborn:deposit/emerald"
+   }
+  ],
+  "default": {
+   "feature": "minecraft:amethyst_geode",
+   "placement": []
+  }
+ }
+}

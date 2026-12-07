@@ -1,0 +1,113 @@
+{
+ "type": "minecraft:random_patch",
+ "config": {
+  "tries": 170,
+  "xz_spread": 3,
+  "y_spread": 3,
+  "feature": {
+   "feature": {
+    "type": "minecraft:block_column",
+    "config": {
+     "direction": "up",
+     "prioritize_tip": true,
+     "allowed_placement": {
+      "type": "minecraft:matching_blocks",
+      "blocks": "minecraft:air"
+     },
+     "layers": [
+      {
+       "height": {
+        "type": "minecraft:biased_to_bottom",
+        "min_inclusive": 8,
+        "max_inclusive": 28
+       },
+       "provider": {
+        "type": "minecraft:weighted_state_provider",
+        "entries": [
+         {
+          "data": {
+           "Name": "minecraft:amethyst_block"
+          },
+          "weight": 10
+         },
+         {
+          "data": {
+           "Name": "minecraft:budding_amethyst"
+          },
+          "weight": 1
+         },
+         {
+          "data": {
+           "Name": "minecraft:calcite"
+          },
+          "weight": 1
+         }
+        ]
+       }
+      },
+      {
+       "height": 1,
+       "provider": {
+        "type": "minecraft:weighted_state_provider",
+        "entries": [
+         {
+          "data": {
+           "Name": "minecraft:amethyst_cluster",
+           "Properties": {
+            "facing": "up",
+            "waterlogged": "false"
+           }
+          },
+          "weight": 3
+         },
+         {
+          "data": {
+           "Name": "minecraft:large_amethyst_bud",
+           "Properties": {
+            "facing": "up",
+            "waterlogged": "false"
+           }
+          },
+          "weight": 1
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "placement": [
+    {
+     "type": "minecraft:block_predicate_filter",
+     "predicate": {
+      "type": "minecraft:all_of",
+      "predicates": [
+       {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:air"
+       },
+       {
+        "type": "minecraft:matching_blocks",
+        "offset": [
+         0,
+         -1,
+         0
+        ],
+        "blocks": [
+         "minecraft:calcite",
+         "minecraft:pale_moss_block",
+         "minecraft:andesite",
+         "minecraft:tuff",
+         "minecraft:amethyst_block",
+         "minecraft:smooth_basalt",
+         "minecraft:stone",
+         "minecraft:budding_amethyst"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

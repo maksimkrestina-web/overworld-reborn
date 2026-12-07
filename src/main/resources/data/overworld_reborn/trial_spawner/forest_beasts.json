@@ -1,0 +1,71 @@
+{
+ "spawn_potentials": [
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:spider",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.5",
+      "fallback": "Гигантский паук",
+      "color": "#5a3a2a",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Health": 34.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 34.0
+      },
+      {
+       "id": "minecraft:scale",
+       "base": 1.6
+      }
+     ]
+    }
+   },
+   "weight": 2
+  },
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:cave_spider",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.6",
+      "fallback": "Ядовитый прыгун",
+      "color": "#3a7a3a",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Health": 16.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 16.0
+      },
+      {
+       "id": "minecraft:scale",
+       "base": 1.2
+      }
+     ]
+    }
+   },
+   "weight": 1
+  }
+ ],
+ "total_mobs": 8,
+ "simultaneous_mobs": 3,
+ "total_mobs_added_per_player": 2.0,
+ "simultaneous_mobs_added_per_player": 0.5,
+ "ticks_between_spawn": 40,
+ "loot_tables_to_eject": [
+  {
+   "data": "overworld_reborn:spawners/key",
+   "weight": 1
+  },
+  {
+   "data": "minecraft:spawners/trial_chamber/consumables",
+   "weight": 1
+  }
+ ]
+}

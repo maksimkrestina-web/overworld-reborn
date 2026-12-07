@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "overworld_reborn",
+  "version": "${version}",
+  "name": "Overworld Reborn",
+  "description": "New biomes, the Great Forest with beastfolk, unique mobs, biome bosses, dungeons, artifacts and relics.",
+  "authors": ["Overworld Reborn team"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/overworld_reborn/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.overworldreborn.OverworldReborn"],
+    "client": ["com.overworldreborn.client.OverworldRebornClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

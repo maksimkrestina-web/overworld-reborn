@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:equipment",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_helmet",
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:trim": {
+         "pattern": "minecraft:snout",
+         "material": "minecraft:gold"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:golden_axe",
+     "functions": [
+      {
+       "function": "minecraft:set_enchantments",
+       "enchantments": {
+        "minecraft:fire_aspect": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
