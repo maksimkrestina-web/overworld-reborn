@@ -1,0 +1,142 @@
+{
+ "colossus.beam_charge": {
+  "subtitle": "subtitles.overworld_reborn.colossus.beam_charge",
+  "sounds": [
+   {
+    "name": "minecraft:block.beacon.activate",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.6
+   },
+   {
+    "name": "minecraft:block.amethyst_block.resonate",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.5
+   }
+  ]
+ },
+ "colossus.beam_loop": {
+  "subtitle": "subtitles.overworld_reborn.colossus.beam_loop",
+  "sounds": [
+   {
+    "name": "minecraft:block.beacon.ambient",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 1.7
+   }
+  ]
+ },
+ "colossus.crystal_grow": {
+  "subtitle": "subtitles.overworld_reborn.colossus.crystal_grow",
+  "sounds": [
+   {
+    "name": "minecraft:block.amethyst_cluster.place",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.8
+   },
+   {
+    "name": "minecraft:block.large_amethyst_bud.place",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.7
+   }
+  ]
+ },
+ "colossus.dash": {
+  "subtitle": "subtitles.overworld_reborn.colossus.dash",
+  "sounds": [
+   {
+    "name": "minecraft:entity.illusioner.mirror_move",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.6
+   },
+   {
+    "name": "minecraft:entity.enderman.teleport",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.5
+   }
+  ]
+ },
+ "colossus.hurt": {
+  "subtitle": "subtitles.overworld_reborn.colossus.hurt",
+  "sounds": [
+   {
+    "name": "minecraft:block.amethyst_cluster.break",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.5
+   },
+   {
+    "name": "minecraft:block.amethyst_block.break",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.6
+   }
+  ]
+ },
+ "colossus.roar": {
+  "subtitle": "subtitles.overworld_reborn.colossus.roar",
+  "sounds": [
+   {
+    "name": "minecraft:entity.ravager.roar",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.45
+   }
+  ]
+ },
+ "colossus.death": {
+  "subtitle": "subtitles.overworld_reborn.colossus.death",
+  "sounds": [
+   {
+    "name": "minecraft:entity.wither.death",
+    "type": "event",
+    "volume": 0.8,
+    "pitch": 1.6
+   }
+  ]
+ },
+ "colossus.shoot": {
+  "subtitle": "subtitles.overworld_reborn.colossus.shoot",
+  "sounds": [
+   {
+    "name": "minecraft:block.amethyst_block.chime",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 1.5
+   },
+   {
+    "name": "minecraft:block.amethyst_block.chime",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 1.8
+   }
+  ]
+ },
+ "colossus.step": {
+  "subtitle": "subtitles.overworld_reborn.colossus.step",
+  "sounds": [
+   {
+    "name": "minecraft:entity.iron_golem.step",
+    "type": "event",
+    "volume": 1.0,
+    "pitch": 0.5
+   }
+  ]
+ },
+ "colossus.slam": {
+  "subtitle": "subtitles.overworld_reborn.colossus.slam",
+  "sounds": [
+   {
+    "name": "minecraft:entity.generic.explode",
+    "type": "event",
+    "volume": 0.8,
+    "pitch": 0.7
+   }
+  ]
+ }
+}

@@ -3,7 +3,7 @@ package com.overworldreborn.client;
 import com.overworldreborn.entity.Beastfolk;
 import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
-import com.overworldreborn.entity.CrystalPylon;
+import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.registry.ModEntities;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
@@ -46,9 +46,7 @@ public final class ClientRegistry {
 		EntityRenderers.register(ModEntities.BOG_CAPYBARA, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "bog_capybara", 0.5f, 1.0f, 1));
 		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("jade_red_panda"), () -> ModelSpec.get("jade_red_panda").createLayer());
 		EntityRenderers.register(ModEntities.JADE_RED_PANDA, ctx -> new SpecRenderer<ModCreatures.Critter>(ctx, "jade_red_panda", 0.33f, 1.0f, 1));
-		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("crystal_pylon"), () -> ModelSpec.get("crystal_pylon").createLayer());
-		EntityRenderers.register(ModEntities.CRYSTAL_PYLON, ctx -> new SpecRenderer<CrystalPylon>(ctx, "crystal_pylon", 0.55f, 1.0f, 1));
-		EntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("amethyst_colossus"), () -> ModelSpec.get("amethyst_colossus").createLayer());
-		EntityRenderers.register(ModEntities.AMETHYST_COLOSSUS, ctx -> new SpecRenderer<Colossus>(ctx, "amethyst_colossus", 1.32f, 1.0f, 1));
+		EntityRenderers.register(ModEntities.AMETHYST_COLOSSUS, ColossusRenderer::new);
+		EntityRenderers.register(ModEntities.CRYSTAL_SHARD, ShardRenderer::new);
 	}
 }

@@ -9,7 +9,7 @@ import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.Beastfolk;
 import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
-import com.overworldreborn.entity.CrystalPylon;
+import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.item.RelicItem;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -152,7 +152,6 @@ public final class ModItems {
 	public static final Item SAND_FENNEC_SPAWN_EGG = register("sand_fennec_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.SAND_FENNEC)));
 	public static final Item BOG_CAPYBARA_SPAWN_EGG = register("bog_capybara_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.BOG_CAPYBARA)));
 	public static final Item JADE_RED_PANDA_SPAWN_EGG = register("jade_red_panda_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.JADE_RED_PANDA)));
-	public static final Item CRYSTAL_PYLON_SPAWN_EGG = register("crystal_pylon_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.CRYSTAL_PYLON)));
 	public static final Item AMETHYST_COLOSSUS_SPAWN_EGG = register("amethyst_colossus_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.AMETHYST_COLOSSUS)));
 
 	public static void init() {

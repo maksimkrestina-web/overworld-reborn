@@ -67,7 +67,14 @@ def L(key, ru, en):
 
 
 L("itemGroup.overworld_reborn", "Overworld Reborn", "Overworld Reborn")
-L("boss.overworld_reborn.pylons", "Колосс поднимает резонансные кристаллы! Разбейте их, чтобы снять щит.", "The Colossus raises resonance crystals! Break them to drop its shield.")
+L("boss.overworld_reborn.shield_broken", "Резонансные кристаллы разбиты — щит Колосса пал!", "The resonance crystals are shattered — the Colossus is exposed!")
+L("entity.overworld_reborn.crystal_shard", "Аметистовый осколок", "Amethyst Shard")
+for k, (ru, en) in {"beam_charge": ("Колосс заряжает луч", "Colossus charges a beam"), "beam_loop": ("Гудит луч", "Beam hums"),
+                    "crystal_grow": ("Растут кристаллы", "Crystals grow"), "dash": ("Колосс совершает рывок", "Colossus dashes"),
+                    "hurt": ("Колосс ранен", "Colossus hurts"), "roar": ("Колосс ревёт", "Colossus roars"), "death": ("Колосс рассыпается", "Colossus shatters"),
+                    "shoot": ("Летят кристаллы", "Crystals fly"), "step": ("Тяжёлые шаги", "Heavy footsteps"), "slam": ("Удар о землю", "Ground slam")}.items():
+    L(f"subtitles.overworld_reborn.colossus.{k}", ru, en)
+L("boss.overworld_reborn.pylons", "Колосс поднимает резонансные кристаллы! Разбейте аметистовые столпы киркой, чтобы снять щит.", "The Colossus raises resonance crystals! Mine the amethyst pillars to break its shield.")
 L("boss.overworld_reborn.enraged", "%s впадает в ярость!", "%s becomes enraged!")
 BOSS_TITLES = {
     "amethyst_colossus": ("Страж кристальных пустошей", "Warden of the Crystal Wastes"),
@@ -186,14 +193,17 @@ for e in ENTITIES:
         natural = "true" if e["cat"] == "monster" else "false"
         java_entities.append(f'\tpublic static final EntityType<{cls}> {const(eid)} = monster("{eid}", {cls}::new, {cls}::createAttributes, {w}f, {h}f, {fire}, {natural});')
     java_eggs.append(f'\tpublic static final Item {const(eid)}_SPAWN_EGG = register("{eid}_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.{const(eid)})));')
-    m = models.build(eid)
-    wjson(f"{ASSETS}/reborn_models/{eid}.json", m.spec())
-    variants = models.VARIANTS.get(eid, [None])
-    for i, rec in enumerate(variants):
-        m.paint(seed=i, recolor=rec).save(f"{ASSETS}/textures/entity/{eid}{'' if i == 0 else '_' + str(i)}.png")
-    shadow = round(min(2.0, w * 0.55), 2)
-    java_client.append(f'\t\tEntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("{eid}"), () -> ModelSpec.get("{eid}").createLayer());')
-    java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new SpecRenderer<{cls}>(ctx, "{eid}", {shadow}f, {e["scale"]}f, {len(variants)}));')
+    if e.get("geo"):
+        java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ColossusRenderer::new);')
+    else:
+        m = models.build(eid)
+        wjson(f"{ASSETS}/reborn_models/{eid}.json", m.spec())
+        variants = models.VARIANTS.get(eid, [None])
+        for i, rec in enumerate(variants):
+            m.paint(seed=i, recolor=rec).save(f"{ASSETS}/textures/entity/{eid}{'' if i == 0 else '_' + str(i)}.png")
+        shadow = round(min(2.0, w * 0.55), 2)
+        java_client.append(f'\t\tEntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("{eid}"), () -> ModelSpec.get("{eid}").createLayer());')
+        java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new SpecRenderer<{cls}>(ctx, "{eid}", {shadow}f, {e["scale"]}f, {len(variants)}));')
     vrecolor.egg(e["egg"][0], e["egg"][1], f"{ASSETS}/textures/item/{eid}_spawn_egg.png")
     wjson(f"{ASSETS}/models/item/{eid}_spawn_egg.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"overworld_reborn:item/{eid}_spawn_egg"}})
     wjson(f"{ASSETS}/items/{eid}_spawn_egg.json", {"model": {"type": "minecraft:model", "model": f"overworld_reborn:item/{eid}_spawn_egg"}})
@@ -219,7 +229,7 @@ import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.Beastfolk;
 import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
-import com.overworldreborn.entity.CrystalPylon;
+import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.item.RelicItem;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
@@ -323,7 +333,7 @@ import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.Beastfolk;
 import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
-import com.overworldreborn.entity.CrystalPylon;
+import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
@@ -367,6 +377,10 @@ public final class ModEntities {
 
 %ENTITIES%
 
+	private static final ResourceKey<EntityType<?>> SHARD_KEY = ResourceKey.create(Registries.ENTITY_TYPE, OverworldReborn.id("crystal_shard"));
+	public static final EntityType<CrystalShard> CRYSTAL_SHARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, SHARD_KEY,
+			EntityType.Builder.<CrystalShard>of(CrystalShard::new, MobCategory.MISC).sized(0.6f, 0.6f).clientTrackingRange(8).updateInterval(1).build(SHARD_KEY));
+
 	public static void init() {
 	}
 }
@@ -379,7 +393,7 @@ CLIENT_JAVA = '''package com.overworldreborn.client;
 import com.overworldreborn.entity.Beastfolk;
 import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
-import com.overworldreborn.entity.CrystalPylon;
+import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.registry.ModEntities;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
@@ -389,10 +403,14 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 public final class ClientRegistry {
 	public static void init() {
 %CLIENT%
+		EntityRenderers.register(ModEntities.CRYSTAL_SHARD, ShardRenderer::new);
 	}
 }
 '''
 with open(f"{CJAVA}/ClientRegistry.java", "w") as f:
     f.write(CLIENT_JAVA.replace("%CLIENT%", "\n".join(java_client)))
 
+shutil.copy(os.path.join(os.path.dirname(__file__), "sounds.json"), f"{ASSETS}/sounds.json")
+import geo
+geo.colossus(); geo.shard(); geo.write_animations()
 print("items:", len(ITEMS), "entities:", len(ENTITIES), "lang keys:", len(lang["en_us"]))

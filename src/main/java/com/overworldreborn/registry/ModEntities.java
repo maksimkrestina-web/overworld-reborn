@@ -6,7 +6,7 @@ import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.Beastfolk;
 import com.overworldreborn.entity.ModCreatures;
 import com.overworldreborn.entity.Colossus;
-import com.overworldreborn.entity.CrystalPylon;
+import com.overworldreborn.entity.CrystalShard;
 import com.overworldreborn.entity.ModMobs;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
@@ -65,8 +65,11 @@ public final class ModEntities {
 	public static final EntityType<ModCreatures.Critter> SAND_FENNEC = creature("sand_fennec", ModCreatures.Critter::new, () -> ModCreatures.attrs(8, 0.32), 0.5f, 0.6f, false);
 	public static final EntityType<ModCreatures.Critter> BOG_CAPYBARA = creature("bog_capybara", ModCreatures.Critter::new, () -> ModCreatures.attrs(14, 0.22), 0.9f, 0.9f, false);
 	public static final EntityType<ModCreatures.Critter> JADE_RED_PANDA = creature("jade_red_panda", ModCreatures.Critter::new, () -> ModCreatures.attrs(10, 0.25), 0.6f, 0.7f, false);
-	public static final EntityType<CrystalPylon> CRYSTAL_PYLON = monster("crystal_pylon", CrystalPylon::new, CrystalPylon::createAttributes, 1.0f, 2.6f, false, false);
 	public static final EntityType<Colossus> AMETHYST_COLOSSUS = monster("amethyst_colossus", Colossus::new, Colossus::createAttributes, 2.4f, 4.8f, false, false);
+
+	private static final ResourceKey<EntityType<?>> SHARD_KEY = ResourceKey.create(Registries.ENTITY_TYPE, OverworldReborn.id("crystal_shard"));
+	public static final EntityType<CrystalShard> CRYSTAL_SHARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, SHARD_KEY,
+			EntityType.Builder.<CrystalShard>of(CrystalShard::new, MobCategory.MISC).sized(0.6f, 0.6f).clientTrackingRange(8).updateInterval(1).build(SHARD_KEY));
 
 	public static void init() {
 	}

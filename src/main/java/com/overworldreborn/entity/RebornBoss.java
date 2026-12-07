@@ -71,12 +71,21 @@ public abstract class RebornBoss extends RebornMonster {
 			if (this.recentDamage > this.getMaxHealth() * 0.1f) {
 				this.recentDamage = 0;
 				this.staggerTicks = 60;
+				this.onStagger(level);
 				this.pendingAbility = -1;
 				this.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 6));
 				Abilities.sound(level, this, SoundEvents.ANVIL_LAND, 1.2f, 0.6f);
 			}
 		}
 		return hurt;
+	}
+
+	/** Called when the boss loses its balance (big damage burst). */
+	protected void onStagger(ServerLevel level) {
+	}
+
+	protected boolean isStaggered() {
+		return this.staggerTicks > 0;
 	}
 
 	private void introduce(ServerLevel level) {

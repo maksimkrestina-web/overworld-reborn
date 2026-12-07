@@ -206,10 +206,8 @@ ENTITIES = [
          egg=("#8a6a48", "#4f8a3a"), ru="Капибара", en="Capybara"),
     dict(id="jade_red_panda", cls="ModCreatures.Critter", cat="creature", size=(0.6, 0.7), scale=1.0, attrs="() -> ModCreatures.attrs(10, 0.25)",
          egg=("#c8502a", "#2e221e"), ru="Красная панда", en="Red Panda"),
-    dict(id="crystal_pylon", cls="CrystalPylon", cat="minion", size=(1.0, 2.6), scale=1.0, egg=("#e8d8ff", "#b37bff"),
-         ru="Резонансный кристалл", en="Resonance Crystal"),
     # bosses
-    dict(id="amethyst_colossus", cls="Colossus", cat="boss", size=(2.4, 4.8), scale=1.0, egg=("#8a7aa8", "#ff60ff"),
+    dict(id="amethyst_colossus", cls="Colossus", cat="boss", geo=True, size=(2.4, 4.8), scale=1.0, egg=("#8a7aa8", "#ff60ff"),
          ru="Аметистовый Колосс", en="Amethyst Colossus", relic="colossus_heart", weapon="amethyst_greatsword", biome="crystal"),
 ]
 
