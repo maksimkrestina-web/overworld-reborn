@@ -6,6 +6,7 @@ import sprites
 import icons
 import vrecolor
 import sprites16
+import sprites_hd
 import geo_mobs
 import armor as armor_painter
 import models
@@ -203,9 +204,7 @@ for it in ITEMS:
 
     # sprite + models
     pal = it["pal"] if isinstance(it["pal"], dict) else P[it["pal"]]
-    if not sprites16.render(iid, it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png") and \
-            not vrecolor.item(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png", leather=it.get("mat") == "LEATHER"):
-        icons.render(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png", seed=len(iid))
+    sprites_hd.render(it, f"{ASSETS}/textures/item/{iid}.png")
     if kind == "armor":
         style = {"crown": "crown", "mask": "mask"}.get(it["shape"], "plate")
         style = {"smith_apron": "apron", "beastfolk_cloak": "cloak", "yeti_fur_boots": "fur"}.get(iid, style)
