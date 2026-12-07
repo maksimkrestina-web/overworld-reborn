@@ -199,7 +199,7 @@ public final class ModMobs {
 			a.add(Ability.of(90, 2, 16, eruptionLine(12, 9, dust(LEAF, 1.8f), MobEffects.SLOWNESS, SoundEvents.ROOTED_DIRT_BREAK)));
 			a.add(Ability.of(160, 0, 10, aura(9, MobEffects.WEAKNESS, 100, 1, ParticleTypes.SPORE_BLOSSOM_AIR, SoundEvents.BIG_DRIPLEAF_TILT_DOWN)));
 			a.add(Ability.of(300, 0, 24, summon(() -> ModEntities.FOREST_GOBLIN, 3, 6)).delay(200));
-			a.add(Ability.of(400, 0, 32, heal(40, ParticleTypes.HAPPY_VILLAGER)).noSight());
+			a.add(Ability.of(400, 0, 32, Abilities.heal(40, ParticleTypes.HAPPY_VILLAGER)).noSight());
 			a.add(Ability.of(120, 0, 5, slam(4.5, 10, 1.4, dust(LEAF, 1.8f), null)).anim(ACTION_SLAM));
 		}
 	}
@@ -265,7 +265,7 @@ public final class ModMobs {
 			a.add(Ability.of(120, 0, 18, cloud(5f, 200, MobEffects.POISON, 1)).noSight());
 			a.add(Ability.of(100, 4, 16, pull(1.4, dust(BOG, 1.6f))));
 			a.add(Ability.of(280, 0, 24, summon(() -> ModEntities.BOG_LURKER, 2, 4)).delay(160));
-			a.add(Ability.of(400, 0, 32, heal(50, dust(BOG, 2.0f))).noSight());
+			a.add(Ability.of(400, 0, 32, Abilities.heal(50, dust(BOG, 2.0f))).noSight());
 			a.add(Ability.of(140, 0, 9, aura(9, MobEffects.NAUSEA, 120, 0, ParticleTypes.SNEEZE, SoundEvents.SLIME_SQUISH)));
 		}
 	}
