@@ -608,3 +608,258 @@ _build_monster = build
 
 def build(name):
     return build_creature(name) if name in CREATURE_IDS else _build_monster(name)
+
+
+# ================================================================ bosses v2 (native scale, detailed)
+def _arm(m, name, pivot, phase, rot=(0, 0, 0), amp=1.0):
+    m.part(name, "", pivot, rot, [{"t": "arm", "phase": phase, "amp": amp}])
+
+
+def _leg(m, name, pivot, phase, amp=1.0):
+    m.part(name, "", pivot, (0, 0, 0), [{"t": "leg", "phase": phase, "amp": amp}])
+
+
+def _spike(m, parent, name, pivot, rot, size, pat, col, col2=None):
+    m.part(name, parent, pivot, rot)
+    m.cube(name, (-size[0] / 2, -size[1], -size[2] / 2), size, pat, col, col2)
+
+
+def build_boss(name):
+    m = Model(name)
+    if name == "amethyst_colossus":
+        S, S2, CR = "#7d7196", "#5f5578", "#b37bff"
+        for side, ph in ((-1, 1), (1, 0)):
+            n = f"leg_{side}"
+            _leg(m, n, (side * 9, 0, 2), ph, 0.6)
+            m.cube(n, (-6, 0, -6), (12, 20, 12), "stone", S2, CR)
+            m.cube(n, (-7, 18, -8), (14, 6, 15), "stone", S)
+        m.part("body", "", (0, 0, 2), (0, 0, 0), [{"t": "breathe", "amp": 1.5}, {"t": "pose", "action": 2, "rx": -0.25}])
+        m.cube("body", (-12, -8, -9), (24, 10, 18), "stone", S2, CR)
+        m.cube("body", (-18, -32, -11), (36, 25, 22), "stone", S, CR)
+        m.cube("body", (-8, -28, -12), (16, 14, 1), "crystal", "#d9a8ff")
+        for i, (x, y, z, rx, rz, h) in enumerate(((-12, -32, -2, -0.2, -0.5, 16), (-7, -32, 4, -0.5, -0.25, 12), (11, -32, -1, -0.15, 0.55, 18),
+                                                  (5, -32, 5, -0.45, 0.3, 11), (0, -30, 9, -0.8, 0.0, 14), (-15, -26, 8, -0.7, -0.4, 10))):
+            _spike(m, "body", f"cr{i}", (x, y, z), (rx, 0, rz), (5, h, 5), "crystal", CR)
+        m.part("head", "body", (0, -30, -6), (0, 0, 0), [{"t": "head"}, {"t": "pose", "action": 4, "rx": -0.45}])
+        m.cube("head", (-7, -11, -8), (14, 12, 13), "stone", S, None, "cyclops", eye="#ff70ff")
+        m.cube("head", (-8, -12, -6), (16, 3, 10), "stone", S2)
+        for side in (-1, 1):
+            _spike(m, "head", f"hc{side}", (side * 5, -11, -2), (-0.2, 0, side * 0.35), (3, 7, 3), "crystal", "#d9a8ff")
+            n = "right_arm" if side < 0 else "left_arm"
+            _arm(m, n, (side * 24, -28, 1), 0 if side < 0 else 1, (0, 0, side * -0.08), 0.7)
+            m.cube(n, (-7, -4, -7), (14, 10, 14), "stone", S, CR)
+            m.cube(n, (-5, 6, -5), (10, 18, 10), "stone", S2)
+            m.cube(n, (-8, 22, -8), (16, 14, 16), "crystal", "#9a62e8")
+            _spike(m, n, f"sh{side}", (side * 3, -4, 0), (0, 0, side * 0.45), (4, 12, 4), "crystal", CR)
+    elif name == "elder_treant":
+        BK, BK2, LF, MS = "#5a4028", "#4a3420", "#3f8a2e", "#6a9a3a"
+        for side, ph in ((-1, 1), (1, 0)):
+            n = f"leg_{side}"
+            _leg(m, n, (side * 6, 4, 0), ph, 0.5)
+            m.cube(n, (-5, 0, -5), (10, 16, 10), "bark", BK2, MS)
+            m.cube(n, (-8, 15, -8), (16, 5, 16), "bark", BK)
+            m.cube(n, (side * 6 - 2, 16, 3), (4, 4, 8), "bark", BK2)
+        m.part("body", "", (0, 4, 0), (0, 0, 0), [{"t": "breathe", "amp": 1.2}, {"t": "pose", "action": 2, "rx": -0.2}])
+        m.cube("body", (-11, -34, -9), (22, 36, 18), "bark", BK, MS)
+        m.cube("body", (-9, -44, -8), (18, 10, 16), "bark", BK2, MS)
+        m.cube("body", (-12, -4, -10), (24, 4, 20), "mud", "#4a5a2a", MS)
+        for i, (x, y, z) in enumerate(((10, -18, 2), (-11, -10, 5), (9, -6, -6))):
+            m.part(f"mush{i}", "body", (x, y, z), (0, 0, 0))
+            m.cube(f"mush{i}", (-2, -3, -2), (4, 2, 4), "skin", "#c83a2a")
+            m.cube(f"mush{i}", (-0.5, -1, -0.5), (1, 2, 1), "skin", "#e8dcc0")
+        m.part("head", "body", (0, -26, -9), (0, 0, 0), [{"t": "head"}, {"t": "pose", "action": 4, "rx": -0.3}])
+        m.cube("head", (-8, -8, -2), (16, 12, 3), "bark", "#6a4c30", None, "glow_eyes", eye="#a8ff60")
+        m.cube("head", (-6, 4, -1), (12, 9, 1), "leaf", MS, "#8ac04a")
+        m.part("crown", "body", (0, -44, 0), (0, 0, 0), [{"t": "sway", "axis": "z", "speed": 0.05, "amp": 0.04}])
+        m.cube("crown", (-17, -14, -14), (34, 14, 28), "leaf", LF, "#e8a0c8")
+        m.cube("crown", (-12, -22, -10), (24, 8, 20), "leaf", "#4a9a36")
+        for i, (x, z) in enumerate(((-15, -12), (13, 10), (-14, 11), (14, -11), (0, 13))):
+            m.part(f"vine{i}", "crown", (x, 0, z), (0, 0, 0), [{"t": "sway", "axis": "x", "speed": 0.06 + i * 0.01, "amp": 0.08}])
+            m.cube(f"vine{i}", (-1, 0, 0), (2, 10 + i * 2, 1), "leaf", "#2f6a24")
+        for side in (-1, 1):
+            n = "right_arm" if side < 0 else "left_arm"
+            _arm(m, n, (side * 14, -26, 0), 0 if side < 0 else 1, (0, 0, side * -0.15), 0.8)
+            m.cube(n, (-4, -3, -4), (8, 10, 8), "bark", BK, MS)
+            m.cube(n, (-3, 6, -3), (6, 20, 6), "bark", BK2)
+            for j, (dx, dz, r) in enumerate(((-2, -2, -0.3), (2, -2, 0.3), (0, 2, 0))):
+                _spike(m, n, f"tw{side}{j}", (dx, 26, dz), (3.14 + r, 0, r), (2, 8, 2), "bark", BK)
+            m.cube(n, (-5, -9, -5), (10, 6, 10), "leaf", LF)
+    elif name == "magma_tyrant":
+        CRUST, CR2, GLOW, OBS = "#3a2420", "#2a1a18", "#ff7a1a", "#2a2236"
+        for side, ph in ((-1, 1), (1, 0)):
+            n = f"leg_{side}"
+            _leg(m, n, (side * 8, 2, 1), ph, 0.7)
+            m.cube(n, (-5, 0, -5), (10, 14, 10), "magma", CRUST, GLOW)
+            m.cube(n, (-4, 12, -4), (8, 8, 8), "magma", CR2, GLOW)
+            m.cube(n, (-5, 19, -7), (10, 3, 12), "metal", OBS, GLOW)
+        m.part("body", "", (0, 2, 1), (0, 0, 0), [{"t": "breathe", "amp": 1.5}, {"t": "pose", "action": 1, "rx": -0.2}])
+        m.cube("body", (-11, -10, -7), (22, 12, 14), "magma", CR2, GLOW)
+        m.cube("body", (-17, -32, -11), (34, 23, 21), "magma", CRUST, GLOW)
+        m.cube("body", (-7, -27, -12), (14, 13, 1), "glow", "#ffb030")
+        m.cube("body", (-12, -12, -9), (24, 4, 18), "metal", OBS, "#ffb030")
+        for i in range(4):
+            _spike(m, "body", f"bs{i}", (-9 + i * 6, -31, 8), (-0.6, 0, 0), (3, 8, 3), "metal", OBS)
+        tail_chain(m, "body", (0, -6, 9), (8, 7, 8), 4, 0.2, "magma", CRUST, None, (3, 3, 8))
+        m.part("head", "body", (0, -31, -4), (0, 0, 0), [{"t": "head"}, {"t": "pose", "action": 4, "rx": -0.5}])
+        m.cube("head", (-7, -11, -9), (14, 12, 13), "magma", CRUST, GLOW, "glow_eyes", eye="#ffe040")
+        m.cube("head", (-6, 0, -9), (12, 3, 10), "magma", CR2, GLOW)
+        for side in (-1, 1):
+            h1 = f"horn{side}"
+            m.part(h1, "head", (side * 7, -9, -3), (-0.2, 0, side * 0.9))
+            m.cube(h1, (-2, -8, -2), (4, 8, 4), "bone", "#2a2026")
+            m.part(h1 + "b", h1, (0, -8, 0), (-0.5, 0, side * -0.7))
+            m.cube(h1 + "b", (-1.5, -7, -1.5), (3, 7, 3), "bone", "#3a2e34")
+            m.part(h1 + "c", h1 + "b", (0, -7, 0), (-0.4, 0, side * -0.5))
+            m.cube(h1 + "c", (-1, -5, -1), (2, 5, 2), "glow", "#ffb030")
+            n = "right_arm" if side < 0 else "left_arm"
+            _arm(m, n, (side * 21, -28, 1), 0 if side < 0 else 1, (0, 0, side * -0.1), 0.8)
+            m.cube(n, (-8, -5, -8), (16, 9, 16), "metal", OBS, GLOW)
+            m.cube(n, (-5, 4, -5), (10, 16, 10), "magma", CRUST, GLOW)
+            m.cube(n, (-6, 18, -6), (12, 11, 12), "metal", OBS, "#ffb030")
+            for j in range(3):
+                _spike(m, n, f"pd{side}{j}", (-4 + j * 4, -5, 0), (0, 0, side * 0.3), (2, 6, 2), "metal", "#3a3046")
+    elif name == "yeti_king":
+        FUR, FUR2, SKIN, ICE = "#eef4fa", "#d4e0ec", "#7a9ab8", "#9fe8ff"
+        for side, ph in ((-1, 1), (1, 0)):
+            n = f"leg_{side}"
+            _leg(m, n, (side * 9, 6, 4), ph, 0.6)
+            m.cube(n, (-6, 0, -6), (12, 14, 12), "fur", FUR2)
+            m.cube(n, (-6, 14, -8), (12, 4, 14), "skin", SKIN)
+        m.part("body", "", (0, 6, 4), (0.4, 0, 0), [{"t": "breathe", "amp": 2}, {"t": "pose", "action": 4, "rx": -0.35}])
+        m.cube("body", (-17, -30, -12), (34, 32, 24), "fur", FUR)
+        m.cube("body", (-12, -26, -13), (24, 22, 1), "fur", FUR2)
+        for i, (x, z, r) in enumerate(((-10, 4, -0.4), (-3, 8, -0.1), (5, 6, 0.2), (12, 2, 0.45), (0, 0, 0))):
+            _spike(m, "body", f"ice{i}", (x, -30, z), (-0.3, 0, r), (4, 9 + (i % 3) * 3, 4), "ice", ICE)
+        m.part("head", "", (0, -18, -12), (0, 0, 0), [{"t": "head"}, {"t": "pose", "action": 4, "rx": -0.5}])
+        m.cube("head", (-8, -14, -10), (16, 15, 14), "fur", FUR, None, "glow_eyes", eye="#40c0ff")
+        m.cube("head", (-5, -7, -13), (10, 7, 4), "skin", SKIN)
+        m.cube("head", (-9, -3, -8), (18, 6, 10), "fur", FUR2)
+        for side in (-1, 1):
+            _spike(m, "head", f"tusk{side}", (side * 4, -1, -12), (0.3, 0, side * -0.3), (2, 6, 2), "bone", "#f4f0e0")
+        for i, x in enumerate((-6, -2, 2, 6)):
+            _spike(m, "head", f"crown{i}", (x, -14, -2), (-0.1, 0, x * 0.05), (2, 6 + (i in (1, 2)) * 4, 2), "ice", "#c8f4ff")
+        for side in (-1, 1):
+            n = "right_arm" if side < 0 else "left_arm"
+            _arm(m, n, (side * 21, -16, -4), 0 if side < 0 else 1, (-0.1, 0, side * -0.12), 0.8)
+            m.cube(n, (-7, -4, -7), (14, 14, 14), "fur", FUR)
+            m.cube(n, (-6, 10, -6), (12, 22, 12), "fur", FUR2)
+            m.cube(n, (-7, 30, -7), (14, 8, 14), "ice", ICE)
+    elif name == "scorpion_queen":
+        GOLD, DK, GL = "#d8a848", "#a87a2a", "#ff4020"
+        m.part("body", "", (0, 12, 0), (0, 0, 0), [{"t": "breathe", "amp": 1}])
+        m.cube("body", (-12, -7, -14), (24, 11, 22), "chitin", GOLD)
+        for i, (w, h, l, z) in enumerate(((20, 9, 8, 8), (17, 8, 8, 16), (14, 7, 7, 24))):
+            m.cube("body", (-w / 2, -6 + i, z), (w, h, l), "chitin", DK if i % 2 else GOLD)
+        m.part("head", "body", (0, -2, -14), (0, 0, 0), [{"t": "head"}])
+        m.cube("head", (-8, -5, -7), (16, 9, 7), "chitin", GOLD, None, "glow_eyes", eye="#ff3020")
+        for i, x in enumerate((-5, -2, 2, 5)):
+            _spike(m, "head", f"crown{i}", (x, -5, -3), (-0.2, 0, x * 0.06), (2, 5 + (i in (1, 2)) * 3, 2), "metal", "#ffd060", GL)
+        for side in (-1, 1):
+            n = f"claw_arm{side}"
+            m.part(n, "body", (side * 11, -1, -12), (0, side * -0.5, 0), [{"t": "swing", "ry": side * 0.6, "rx": -0.3},
+                                                                           {"t": "pose", "action": 9, "rx": -0.4}])
+            m.cube(n, (-2.5, -2.5, -14), (5, 5, 14), "chitin", DK)
+            c = f"claw{side}"
+            m.part(c, n, (0, 0, -14), (0, side * 0.4, 0), [{"t": "sway", "axis": "y", "speed": 0.1, "amp": 0.05}])
+            m.cube(c, (-5, -4, -11), (10, 7, 11), "chitin", GOLD)
+            f = f"finger{side}"
+            m.part(f, c, (side * -3, 0, -11), (0, side * -0.25, 0), [{"t": "swing", "ry": side * -0.5}])
+            m.cube(f, (-1.5, -2, -8), (3, 4, 8), "chitin", DK)
+        legs6(m, "body", 2, 11, 12, "chitin", DK, count=4, z_spread=6, thick=3)
+        tail_chain(m, "body", (0, -3, 30), (8, 7, 8), 6, 0.5, "chitin", GOLD, None, (5, 5, 8))
+        last = [p["name"] for p in m.parts if p["name"].startswith("tail")][-1] if any(p["name"].startswith("tail") for p in m.parts) else "body"
+        _spike(m, last, "stinger", (0, 0, 8), (1.2, 0, 0), (3, 7, 3), "glow", GL)
+    elif name == "bog_mother":
+        MUD, MUD2, MS, GL = "#3f5a2c", "#34482a", "#6a9a3a", "#c8ff60"
+        for side, ph in ((-1, 1), (1, 0)):
+            n = f"leg_{side}"
+            _leg(m, n, (side * 10, 10, 3), ph, 0.6)
+            m.cube(n, (-5, 0, -5), (10, 10, 10), "mud", MUD2, MS)
+            m.cube(n, (-7, 10, -9), (14, 4, 14), "skin", "#4a6a34")
+        m.part("body", "", (0, 10, 2), (0.15, 0, 0), [{"t": "breathe", "amp": 2.5}])
+        m.cube("body", (-17, -30, -14), (34, 30, 28), "mud", MUD, MS)
+        m.cube("body", (-13, -24, -15), (26, 20, 1), "skin", "#8aa860")
+        for i, (x, z) in enumerate(((-10, 6), (6, 10), (12, -2), (-4, 12))):
+            m.part(f"lily{i}", "body", (x, -30, z), (0.1 * i, i * 0.7, 0))
+            m.cube(f"lily{i}", (-3, -1, -3), (6, 1, 6), "leaf", "#4f8a3a", "#ffb0d0")
+            _spike(m, "body", f"reed{i}", (x + 2, -30, z - 2), (0.1, 0, 0.15 * (i - 1.5)), (1, 10 + i * 2, 1), "leaf", "#7a8a3a")
+        m.part("head", "body", (0, -28, -12), (0, 0, 0), [{"t": "head"}, {"t": "pose", "action": 4, "rx": -0.35}])
+        m.cube("head", (-12, -10, -12), (24, 10, 14), "mud", MUD, MS, "glow_eyes", eye="#f0e040")
+        m.part("jaw", "head", (0, 0, 0), (0, 0, 0), [{"t": "swing", "rx": 0.6}, {"t": "pose", "action": 9, "rx": 0.5}])
+        m.cube("jaw", (-11, 0, -12), (22, 4, 13), "skin", "#6a8a4a")
+        m.part("lure", "head", (0, -10, -6), (-0.5, 0, 0), [{"t": "sway", "axis": "x", "speed": 0.08, "amp": 0.15}])
+        m.cube("lure", (-1, -12, -1), (2, 12, 2), "skin", "#4a6a34")
+        m.part("lure2", "lure", (0, -12, 0), (1.1, 0, 0), [{"t": "sway", "axis": "z", "speed": 0.11, "amp": 0.2}])
+        m.cube("lure2", (-1, -8, -1), (2, 8, 2), "skin", "#4a6a34")
+        m.cube("lure2", (-2.5, -13, -2.5), (5, 5, 5), "glow", GL)
+        for side in (-1, 1):
+            n = "right_arm" if side < 0 else "left_arm"
+            _arm(m, n, (side * 19, -14, -2), 0 if side < 0 else 1, (0, 0, side * -0.15), 0.7)
+            m.cube(n, (-4, -3, -4), (8, 26, 8), "mud", MUD2, MS)
+            m.cube(n, (-6, 22, -7), (12, 4, 11), "skin", "#6a8a4a")
+    elif name == "pumpkin_king":
+        WD, CL, TR = "#3a2a20", "#3a2244", "#d8a040"
+        for side, ph in ((-1, 1), (1, 0)):
+            n = f"leg_{side}"
+            _leg(m, n, (side * 3, 0, 0), ph, 0.8)
+            m.cube(n, (-2, 0, -2), (4, 24, 4), "wood", WD)
+            m.cube(n, (-3, -2, -3), (6, 8, 6), "cloth", "#2a1a30", "#5a2a20")
+        m.part("body", "", (0, 0, 0), (0, 0, 0), [{"t": "breathe", "amp": 1}])
+        m.cube("body", (-7, -20, -4), (14, 20, 8), "cloth", CL, TR)
+        m.cube("body", (-8, -4, -5), (16, 3, 10), "metal", "#5a3a20", TR)
+        for i, x in enumerate((-6, -2, 3, 6)):
+            _spike(m, "body", f"straw{i}", (x, -20, -3), (0.3, 0, (x) * 0.08), (2, 5, 1), "wood", "#d8b850")
+        m.part("cape", "body", (0, -20, 4), (0.12, 0, 0), [{"t": "sway", "axis": "x", "speed": 0.07, "amp": 0.06}])
+        m.cube("cape", (-9, 0, 0), (18, 34, 1), "cloth", "#24142c", "#8a1a1a")
+        m.part("head", "body", (0, -20, 0), (0, 0, 0), [{"t": "head"}, {"t": "pose", "action": 4, "rx": -0.4}])
+        m.cube("head", (-1.5, -3, -1.5), (3, 3, 3), "wood", WD)
+        m.cube("head", (-8, -17, -8), (16, 14, 16), "pumpkin", "#e87a1a", None, "pumpkin", eye="#ffd040")
+        m.cube("head", (-1, -20, -1), (2, 3, 2), "leaf", "#4a6a2a")
+        for i, (x, z) in enumerate(((-6, -6), (6, -6), (-6, 6), (6, 6), (0, -6), (0, 6), (-6, 0), (6, 0))):
+            _spike(m, "head", f"cr{i}", (x, -17, z), (0, 0, 0), (2, 4 if i < 4 else 3, 2), "metal", "#ffcc33", "#ff3040")
+        for side in (-1, 1):
+            n = "right_arm" if side < 0 else "left_arm"
+            _arm(m, n, (side * 9, -18, 0), 0 if side < 0 else 1, (0, 0, side * -0.1), 0.9)
+            m.cube(n, (-2, -2, -2), (4, 22, 4), "wood", WD)
+            m.cube(n, (-3, -3, -3), (6, 6, 6), "cloth", CL, TR)
+        m.part("scythe", "right_arm", (0, 19, 0), (-0.15, 0, 0))
+        m.cube("scythe", (-1, -16, -1), (2, 34, 2), "wood", "#2a1a14")
+        m.cube("scythe", (-0.5, -17, -16), (1, 4, 16), "metal", "#c8c8d8", "#ff9a1a")
+        m.cube("scythe", (-0.5, -14, -18), (1, 6, 3), "metal", "#b8b8c8")
+    elif name == "jade_ronin":
+        JD, JD2, CL, GD = "#2fa87a", "#1f7a5a", "#1a3a2a", "#c8b070"
+        for side, ph in ((-1, 1), (1, 0)):
+            n = f"leg_{side}"
+            _leg(m, n, (side * 2.6, 12, 0), ph, 0.9)
+            m.cube(n, (-3, 0, -3), (6, 10, 6), "cloth", CL, GD)
+            m.cube(n, (-2.5, 9, -3), (5, 3, 6), "metal", "#2a2a30")
+        m.part("body", "", (0, 12, 0), (0, 0, 0), [{"t": "breathe", "amp": 1}])
+        m.cube("body", (-5, -14, -3), (10, 14, 6), "metal", JD, GD)
+        m.cube("body", (-6, -3, -4), (12, 5, 8), "metal", JD2, GD)
+        m.part("sheath", "body", (5, -2, 0), (0.9, 0, -0.2))
+        m.cube("sheath", (-0.5, -1, -2), (1, 2, 16), "wood", "#2a1414", GD)
+        m.part("head", "", (0, -2, 0), (0, 0, 0), [{"t": "head"}])
+        m.cube("head", (-4, -8, -4), (8, 8, 8), "metal", "#2a2a30", None, "glow_eyes", eye="#6affc8")
+        m.cube("head", (-5, -10, -5), (10, 4, 10), "metal", JD, GD)
+        m.cube("head", (-6, -6, -1), (12, 4, 6), "metal", JD2)
+        for side in (-1, 1):
+            _spike(m, "head", f"crest{side}", (side * 1.5, -10, -5), (-0.2, 0, side * 0.6), (1, 8, 1), "metal", "#ffd060")
+            n = "right_arm" if side < 0 else "left_arm"
+            _arm(m, n, (side * 6.5, 1, 0), 0 if side < 0 else 1, (0, 0, 0), 1.0)
+            m.cube(n, (-2, -2, -2), (4, 13, 4), "cloth", CL)
+            m.cube(n, (-3.5, -3, -3), (7, 6, 6), "metal", JD, GD)
+            m.cube(n, (-2.5, 8, -2.5), (5, 4, 5), "metal", "#2a2a30")
+        m.part("katana", "right_arm", (0, 11, -1), (0.25, 0, 0))
+        m.cube("katana", (-0.5, -1, -4), (1, 2, 5), "wood", "#1a1414")
+        m.cube("katana", (-1.5, -1.5, -5), (3, 3, 1), "metal", GD)
+        m.cube("katana", (-0.5, -1, -21), (1, 2, 16), "metal", "#e8fff4", "#ffffff")
+    m.pack()
+    return m
+
+
+BOSS_IDS = ("amethyst_colossus", "elder_treant", "magma_tyrant", "yeti_king", "scorpion_queen", "bog_mother", "pumpkin_king", "jade_ronin")
+_build_prev = build
+
+
+def build(name):
+    return build_boss(name) if name in BOSS_IDS else _build_prev(name)

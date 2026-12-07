@@ -76,6 +76,21 @@ public class SpecModel extends EntityModel<SpecRenderState> {
 						ry += Mth.cos(t) * 0.45f * speed * a.amp();
 						rz += Math.abs(Mth.sin(t)) * 0.4f * speed * a.amp() * a.side();
 					}
+					case "pose" -> {            // extra rotation while a given action (windup/cast) plays; action 9 = any
+						if (s.action == a.action() || (a.action() == 9 && s.action != 0)) {
+							rx += a.rx();
+							ry += a.ry();
+							rz += a.rz();
+						}
+					}
+					case "swing" -> {           // melee swing
+						float t = Mth.sin(attack * PI);
+						rx += t * a.rx();
+						ry += t * a.ry();
+						rz += t * a.rz();
+					}
+					case "breathe" -> rx += Mth.sin(age * 0.07f + a.phase()) * 0.03f * a.amp();
+					case "flap" -> rz += Mth.sin(age * a.speed() + a.phase()) * a.amp() * a.side();
 					default -> {
 					}
 				}

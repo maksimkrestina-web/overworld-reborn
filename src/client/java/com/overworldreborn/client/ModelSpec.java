@@ -24,7 +24,7 @@ public final class ModelSpec {
 	public record Cube(int u, int v, float x, float y, float z, float w, float h, float d, float inflate, boolean mirror) {
 	}
 
-	public record Anim(String type, float phase, float amp, float speed, String axis, float side) {
+	public record Anim(String type, float phase, float amp, float speed, String axis, float side, int action, float rx, float ry, float rz) {
 	}
 
 	public record Part(String name, String parent, float px, float py, float pz, float rx, float ry, float rz, List<Cube> cubes, List<Anim> anims) {
@@ -82,7 +82,7 @@ public final class ModelSpec {
 				for (JsonElement ae : p.getAsJsonArray("anim")) {
 					JsonObject a = ae.getAsJsonObject();
 					anims.add(new Anim(str(a, "t", ""), num(a, "phase", 0f), num(a, "amp", 1f), num(a, "speed", 0.1f),
-							str(a, "axis", "x"), num(a, "side", 1f)));
+							str(a, "axis", "x"), num(a, "side", 1f), (int) num(a, "action", 0f), num(a, "rx", 0f), num(a, "ry", 0f), num(a, "rz", 0f)));
 				}
 				parts.add(new Part(p.get("name").getAsString(), str(p, "parent", ""), f(pivot, 0), f(pivot, 1), f(pivot, 2),
 						f(rot, 0), f(rot, 1), f(rot, 2), cubes, anims));

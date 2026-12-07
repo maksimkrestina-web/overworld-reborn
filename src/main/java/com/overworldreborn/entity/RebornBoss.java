@@ -1,6 +1,12 @@
 package com.overworldreborn.entity;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -38,8 +44,73 @@ public abstract class RebornBoss extends RebornMonster {
 		this.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 600, 0));
 	}
 
+	private boolean introduced;
+	private int staggerTicks;
+	private int invulnerableTicks;
+	private float recentDamage;
+	private int recentTimer;
+
+	@Override
+	protected boolean canUseAbilities() {
+		return this.staggerTicks <= 0 && this.invulnerableTicks <= 0;
+	}
+
+	/** Big hits in a short window break the boss's guard: it staggers and takes extra damage. */
+	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+		if (this.invulnerableTicks > 0) {
+			return false;
+		}
+		if (this.staggerTicks > 0) {
+			amount *= 1.35f;
+		}
+		boolean hurt = super.hurtServer(level, source, amount);
+		if (hurt && this.staggerTicks <= 0 && source.getEntity() instanceof Player) {
+			this.recentDamage += amount;
+			this.recentTimer = 80;
+			if (this.recentDamage > this.getMaxHealth() * 0.1f) {
+				this.recentDamage = 0;
+				this.staggerTicks = 60;
+				this.pendingAbility = -1;
+				this.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 6));
+				Abilities.sound(level, this, SoundEvents.ANVIL_LAND, 1.2f, 0.6f);
+			}
+		}
+		return hurt;
+	}
+
+	private void introduce(ServerLevel level) {
+		this.introduced = true;
+		String path = BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath();
+		for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(40))) {
+			p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 60, 20));
+			p.connection.send(new ClientboundSetTitleTextPacket(this.getDisplayName().copy().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)));
+			p.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("boss.overworld_reborn." + path + ".title").withStyle(ChatFormatting.GRAY)));
+		}
+		Abilities.sound(level, this, SoundEvents.ENDER_DRAGON_GROWL, 2.5f, 0.7f);
+	}
+
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
+		if (!this.introduced && this.getTarget() instanceof ServerPlayer) {
+			this.introduce(level);
+		}
+		if (this.invulnerableTicks > 0) {
+			this.invulnerableTicks--;
+		}
+		if (this.recentTimer > 0 && --this.recentTimer == 0) {
+			this.recentDamage = 0;
+		}
+		if (this.staggerTicks > 0) {
+			this.staggerTicks--;
+			if (this.staggerTicks % 5 == 0) {
+				for (int k = 0; k < 6; k++) {
+					double a = k * Math.PI / 3 + this.tickCount * 0.2;
+					level.sendParticles(Abilities.dust(0xFFE040, 1.2f), this.getX() + Math.cos(a) * 1.2, this.getY() + this.getBbHeight() + 0.3,
+							this.getZ() + Math.sin(a) * 1.2, 1, 0, 0, 0, 0);
+				}
+			}
+		}
 		super.customServerAiStep(level);
 		this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 		if (!this.enraged && this.getHealth() < this.getMaxHealth() * 0.5f) {
@@ -49,6 +120,10 @@ public abstract class RebornBoss extends RebornMonster {
 			Abilities.sound(level, this, SoundEvents.RAVAGER_ROAR, 3.0f, 0.5f);
 			Abilities.announce(level, this, Component.translatable("boss.overworld_reborn.enraged", this.getDisplayName()).withStyle(ChatFormatting.RED));
 			this.onEnrage(level);
+			this.invulnerableTicks = 40;               // phase change: brief invulnerability + shockwave
+			this.staggerTicks = 0;
+			level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 1, this.getZ(), 6, 2.0, 0.5, 2.0, 0);
+			Abilities.hurtArea(this, level, this.position(), 7.0, 3.0f, 1.6, null, 0, 0);
 		}
 	}
 

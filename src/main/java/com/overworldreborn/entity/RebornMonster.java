@@ -106,7 +106,7 @@ public abstract class RebornMonster extends Monster {
 				this.cooldowns[i] = Math.max(0, this.cooldowns[i] - speed);
 				continue;
 			}
-			if (used || this.pendingAbility >= 0 || target == null || !target.isAlive()) {
+			if (used || this.pendingAbility >= 0 || !this.canUseAbilities() || target == null || !target.isAlive()) {
 				continue;
 			}
 			Ability ability = this.abilities.get(i);
@@ -128,10 +128,20 @@ public abstract class RebornMonster extends Monster {
 			this.cooldowns[i] = (int) (ability.cooldown * 1.3f);
 			this.pendingAbility = i;
 			this.pendingTicks = this.windupTicks();
+			this.pendingX = target.getX();
+			this.pendingY = target.getY();
+			this.pendingZ = target.getZ();
 			this.setAction(ability.animation, this.pendingTicks + 12);
 			level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + this.getBbHeight() + 0.4, this.getZ(), 12, 0.3, 0.2, 0.3, 0.05);
 			this.playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 0.8f, 1.3f);
 			used = true;
+		}
+		if (this.pendingAbility >= 0 && this.pendingTicks % 4 == 0) {
+			for (int k = 0; k < 16; k++) {        // red warning ring where the blow will land
+				double a = k * Math.PI / 8;
+				level.sendParticles(Abilities.dust(0xFF3030, 1.4f), this.pendingX + Math.cos(a) * 2.5, this.pendingY + 0.15,
+						this.pendingZ + Math.sin(a) * 2.5, 1, 0, 0, 0, 0);
+			}
 		}
 		if (this.pendingAbility >= 0 && --this.pendingTicks <= 0) {
 			Ability ability = this.abilities.get(this.pendingAbility);
@@ -143,6 +153,11 @@ public abstract class RebornMonster extends Monster {
 	}
 
 	protected int pendingAbility = -1;
+	protected double pendingX, pendingY, pendingZ;
+
+	protected boolean canUseAbilities() {
+		return true;
+	}
 	protected int pendingTicks;
 
 	/** Ticks between the warning and the hit. */

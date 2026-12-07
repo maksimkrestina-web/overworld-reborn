@@ -3,6 +3,7 @@ import json, os, re, sys, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 from content import ITEMS, ENTITIES, BIOME_NAMES, P
 import sprites
+import icons
 import armor as armor_painter
 import models
 from PIL import Image
@@ -66,6 +67,18 @@ def L(key, ru, en):
 
 L("itemGroup.overworld_reborn", "Overworld Reborn", "Overworld Reborn")
 L("boss.overworld_reborn.enraged", "%s впадает в ярость!", "%s becomes enraged!")
+BOSS_TITLES = {
+    "amethyst_colossus": ("Страж кристальных пустошей", "Warden of the Crystal Wastes"),
+    "elder_treant": ("Древнейший из Великого леса", "Eldest of the Great Forest"),
+    "magma_tyrant": ("Владыка вулканических разломов", "Lord of the Volcanic Crags"),
+    "yeti_king": ("Повелитель Морозных клыков", "Ruler of the Frost Fangs"),
+    "scorpion_queen": ("Мать песков", "Mother of the Sands"),
+    "bog_mother": ("Та, что ждёт в тине", "She Who Waits in the Murk"),
+    "pumpkin_king": ("Хозяин Багряной рощи", "Master of the Crimson Grove"),
+    "jade_ronin": ("Клинок без господина", "The Masterless Blade"),
+}
+for k, (ru, en) in BOSS_TITLES.items():
+    L(f"boss.overworld_reborn.{k}.title", ru, en)
 for k, (ru, en) in BIOME_NAMES.items():
     L(f"biome.overworld_reborn.{k}", ru, en)
 
@@ -139,7 +152,7 @@ for it in ITEMS:
 
     # sprite + models
     pal = it["pal"] if isinstance(it["pal"], dict) else P[it["pal"]]
-    sprites.render(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png")
+    icons.render(it["shape"], pal, f"{ASSETS}/textures/item/{iid}.png", seed=len(iid))
     if kind == "armor":
         style = {"crown": "crown", "mask": "mask"}.get(it["shape"], "plate")
         style = {"smith_apron": "apron", "beastfolk_cloak": "cloak", "yeti_fur_boots": "fur"}.get(iid, style)
@@ -179,7 +192,7 @@ for e in ENTITIES:
     shadow = round(min(2.0, w * 0.55), 2)
     java_client.append(f'\t\tEntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("{eid}"), () -> ModelSpec.get("{eid}").createLayer());')
     java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new SpecRenderer<{cls}>(ctx, "{eid}", {shadow}f, {e["scale"]}f, {len(variants)}));')
-    sprites.egg(*e["egg"]).image().save(f"{ASSETS}/textures/item/{eid}_spawn_egg.png")
+    icons.egg(e["egg"][0], e["egg"][1], f"{ASSETS}/textures/item/{eid}_spawn_egg.png", seed=len(eid))
     wjson(f"{ASSETS}/models/item/{eid}_spawn_egg.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"overworld_reborn:item/{eid}_spawn_egg"}})
     wjson(f"{ASSETS}/items/{eid}_spawn_egg.json", {"model": {"type": "minecraft:model", "model": f"overworld_reborn:item/{eid}_spawn_egg"}})
 
