@@ -1,6 +1,5 @@
 {
  "values": [
-  "overworld_reborn:great_forest",
   "overworld_reborn:glowing_marsh",
   "overworld_reborn:crimson_grove",
   "minecraft:dark_forest",
@@ -10,6 +9,7 @@
   "minecraft:old_growth_spruce_taiga",
   "minecraft:swamp",
   "minecraft:pale_garden",
-  "minecraft:birch_forest"
+  "minecraft:birch_forest",
+  "minecraft:plains"
  ]
 }

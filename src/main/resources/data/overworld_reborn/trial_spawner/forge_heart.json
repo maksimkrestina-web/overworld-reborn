@@ -1,0 +1,79 @@
+{
+ "spawn_potentials": [
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:blaze",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.13",
+      "fallback": "Хранитель горна",
+      "color": "#ffb347",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Health": 60.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 60.0
+      }
+     ]
+    }
+   },
+   "weight": 1
+  },
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:magma_cube",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.8",
+      "fallback": "Сердце горна",
+      "color": "#ffaa00",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Size": 3
+    }
+   },
+   "weight": 2
+  },
+  {
+   "data": {
+    "entity": {
+     "id": "overworld_reborn:magma_salamander",
+     "PersistenceRequired": true,
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.15",
+      "fallback": "Саламандра горна",
+      "color": "#ff8a3a",
+      "italic": false
+     },
+     "Health": 34.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 34.0
+      }
+     ]
+    }
+   },
+   "weight": 2
+  }
+ ],
+ "total_mobs": 8,
+ "simultaneous_mobs": 3,
+ "total_mobs_added_per_player": 2.0,
+ "simultaneous_mobs_added_per_player": 0.5,
+ "ticks_between_spawn": 40,
+ "loot_tables_to_eject": [
+  {
+   "data": "overworld_reborn:spawners/key",
+   "weight": 1
+  },
+  {
+   "data": "minecraft:spawners/trial_chamber/consumables",
+   "weight": 1
+  }
+ ]
+}

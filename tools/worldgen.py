@@ -34,7 +34,9 @@ sub("part_sign", 'msgs = [{"text": l} for l in (lines + ["", "", "", ""])[:4]]',
 NAMED_EN = {"Звёздный страж": "Star Guardian", "Страж склепа": "Crypt Guard", "Иссохший латник": "Withered Man-at-Arms",
             "Костяной лучник": "Bone Archer", "Забытый Король": "The Forgotten King", "Гигантский паук": "Giant Spider",
             "Ядовитый прыгун": "Venomous Leaper", "Пламенный дух": "Flame Spirit", "Сердце горна": "Forge Heart",
-            "Кузнец-изгнанник": "Exiled Smith", "Лесной браконьер": "Forest Poacher"}
+            "Кузнец-изгнанник": "Exiled Smith", "Лесной браконьер": "Forest Poacher",
+            "Звёздный ползун": "Star Crawler", "Утопленник склепа": "Crypt Drowned", "Хранитель горна": "Forge Keeper",
+            "Вождь гоблинов": "Goblin Chieftain", "Саламандра горна": "Forge Salamander", "Гоблин-налётчик": "Goblin Raider"}
 sub("part_structures3", 'def txt(t_, color): return {"text": t_, "color": color, "italic": False}',
     'def txt(t_, color): return {"translate": NAMED_KEY[t_], "fallback": t_, "color": color, "italic": False}')
 
@@ -88,6 +90,10 @@ put(f"data/{NS}/structure/forest_shrine/great_tree_village.nbt"''')
 # goblins raid the village instead of skeleton poachers (beastfolk warriors fight them)
 sub("part_structures3", 'spawner_cfg("forest_hunters", [mob("skeleton", "Лесной браконьер", "#6fbf3a", 24, equipment=eq_hunter)], 6, 2)',
     'spawner_cfg("forest_hunters", [{"data": {"entity": {"id": f"{NS}:forest_goblin"}}, "weight": 1}], 8, 3)')
+
+# ---------------------------------------------------------------- dungeons v5: replace the old observatory / crypt / forge builders
+sub("part_structures3", r"# -{64} Abandoned Observatory.*?(?=\n# ={64} PROCESSORS)",
+    lambda m: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dungeons.py"), encoding="utf-8").read(), regex=True)
 
 # ---------------------------------------------------------------- boss arenas (inserted before the structure writer)
 ARENA = r'''
@@ -205,6 +211,30 @@ for biome in G["BOSS_OF"]:
     en = {"crystal": "Colossus Arena", "forest": "Elder Treant Grove", "volcano": "Tyrant's Throne", "frost": "Frozen Throne",
           "oasis": "Queen's Nest", "marsh": "Mother's Lair", "crimson": "Pumpkin Court", "jade": "Ronin Dojo"}[biome]
     EXTRA_LANG[f"structure.overworld_reborn.boss_arena_{biome}"] = (ru, en)
+
+# ================================================================ dungeon spawners with the mod's own mobs
+spawner_cfg, vmob, txt_ = G["spawner_cfg"], G["mob"], G["txt"]
+
+
+def modmob(eid, name=None, color="#ffffff", health=None, dmg=None, weight=1):
+    ent = {"id": f"{NS}:{eid}", "PersistenceRequired": True}
+    if name: ent["CustomName"] = txt_(name, color)
+    attrs = []
+    if health: attrs.append({"id": "minecraft:max_health", "base": float(health)}); ent["Health"] = float(health)
+    if dmg: attrs.append({"id": "minecraft:attack_damage", "base": float(dmg)})
+    if attrs: ent["attributes"] = attrs
+    return {"data": {"entity": ent}, "weight": weight}
+
+
+spawner_cfg("star_crawlers", [modmob("crystal_crawler", "Звёздный ползун", "#c9a2ff", 30, weight=3),
+                              vmob("stray", "Звёздный страж", "#9fd4ff", 26, equipment=f"{NS}:equipment/star_guardian")], 7, 3)
+spawner_cfg("crypt_drowned", [vmob("drowned", "Утопленник склепа", "#5fa08a", 28, weight=2), modmob("bog_lurker")], 6, 2)
+spawner_cfg("forge_salamanders", [modmob("magma_salamander", "Саламандра горна", "#ff8a3a", 34)], 5, 2)
+spawner_cfg("forge_heart", [vmob("blaze", "Хранитель горна", "#ffb347", 60, weight=1),
+                            vmob("magma_cube", "Сердце горна", "#ffaa00", None, extra={"Size": 3}, weight=2),
+                            modmob("magma_salamander", "Саламандра горна", "#ff8a3a", 34, weight=2)], 8, 3)
+spawner_cfg("root_goblins", [modmob("forest_goblin", "Гоблин-налётчик", "#8fbf4a", 26)], 8, 3)
+spawner_cfg("goblin_chief", [modmob("forest_goblin", "Вождь гоблинов", "#ffcc33", 110, dmg=9)], 1, 1, 20, per_player=False)
 
 # ================================================================ NO LAKE FEATURES (crash with C2ME/VMP: lakes read biomes outside the gen region)
 LAKES = {f"{NS}:{k}" for k in ("crystal_pool", "volcanic_lava_lake", "oasis_ponds", "marsh_pools", "cave_pools")}

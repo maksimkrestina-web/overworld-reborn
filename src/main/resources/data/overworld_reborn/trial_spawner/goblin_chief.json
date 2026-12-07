@@ -1,0 +1,45 @@
+{
+ "spawn_potentials": [
+  {
+   "data": {
+    "entity": {
+     "id": "overworld_reborn:forest_goblin",
+     "PersistenceRequired": true,
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.14",
+      "fallback": "Вождь гоблинов",
+      "color": "#ffcc33",
+      "italic": false
+     },
+     "Health": 110.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 110.0
+      },
+      {
+       "id": "minecraft:attack_damage",
+       "base": 9.0
+      }
+     ]
+    }
+   },
+   "weight": 1
+  }
+ ],
+ "total_mobs": 1,
+ "simultaneous_mobs": 1,
+ "total_mobs_added_per_player": 0.0,
+ "simultaneous_mobs_added_per_player": 0.0,
+ "ticks_between_spawn": 20,
+ "loot_tables_to_eject": [
+  {
+   "data": "overworld_reborn:spawners/key",
+   "weight": 1
+  },
+  {
+   "data": "minecraft:spawners/trial_chamber/consumables",
+   "weight": 1
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "spawn_potentials": [
+  {
+   "data": {
+    "entity": {
+     "id": "overworld_reborn:crystal_crawler",
+     "PersistenceRequired": true,
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.11",
+      "fallback": "Звёздный ползун",
+      "color": "#c9a2ff",
+      "italic": false
+     },
+     "Health": 30.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 30.0
+      }
+     ]
+    }
+   },
+   "weight": 3
+  },
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:stray",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.0",
+      "fallback": "Звёздный страж",
+      "color": "#9fd4ff",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Health": 26.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 26.0
+      }
+     ]
+    },
+    "equipment": {
+     "loot_table": "overworld_reborn:equipment/star_guardian",
+     "slot_drop_chances": 0.0
+    }
+   },
+   "weight": 1
+  }
+ ],
+ "total_mobs": 7,
+ "simultaneous_mobs": 3,
+ "total_mobs_added_per_player": 2.0,
+ "simultaneous_mobs_added_per_player": 0.5,
+ "ticks_between_spawn": 40,
+ "loot_tables_to_eject": [
+  {
+   "data": "overworld_reborn:spawners/key",
+   "weight": 1
+  },
+  {
+   "data": "minecraft:spawners/trial_chamber/consumables",
+   "weight": 1
+  }
+ ]
+}

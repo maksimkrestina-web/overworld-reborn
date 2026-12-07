@@ -1,0 +1,50 @@
+{
+ "spawn_potentials": [
+  {
+   "data": {
+    "entity": {
+     "id": "minecraft:drowned",
+     "CustomName": {
+      "translate": "entity.overworld_reborn.named.12",
+      "fallback": "Утопленник склепа",
+      "color": "#5fa08a",
+      "italic": false
+     },
+     "PersistenceRequired": true,
+     "Health": 28.0,
+     "attributes": [
+      {
+       "id": "minecraft:max_health",
+       "base": 28.0
+      }
+     ]
+    }
+   },
+   "weight": 2
+  },
+  {
+   "data": {
+    "entity": {
+     "id": "overworld_reborn:bog_lurker",
+     "PersistenceRequired": true
+    }
+   },
+   "weight": 1
+  }
+ ],
+ "total_mobs": 6,
+ "simultaneous_mobs": 2,
+ "total_mobs_added_per_player": 2.0,
+ "simultaneous_mobs_added_per_player": 0.5,
+ "ticks_between_spawn": 40,
+ "loot_tables_to_eject": [
+  {
+   "data": "overworld_reborn:spawners/key",
+   "weight": 1
+  },
+  {
+   "data": "minecraft:spawners/trial_chamber/consumables",
+   "weight": 1
+  }
+ ]
+}
