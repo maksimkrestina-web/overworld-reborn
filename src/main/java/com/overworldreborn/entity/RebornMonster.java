@@ -4,6 +4,10 @@ import net.minecraft.sounds.SoundEvents;
 
 import net.minecraft.core.particles.ParticleTypes;
 
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +33,26 @@ import net.minecraft.world.level.Level;
  * Base class for every hostile creature of the mod. Subclasses describe their special
  * attacks as a list of {@link Ability abilities}; melee hits can add extra effects.
  */
-public abstract class RebornMonster extends Monster {
+public abstract class RebornMonster extends Monster implements GeoEntity {
+	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+
+	@Override
+	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		MobAnims.register(this, controllers);
+	}
+
+	@Override
+	public AnimatableInstanceCache getAnimatableInstanceCache() {
+		return this.geoCache;
+	}
+
+	@Override
+	public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+		boolean hurt = super.hurtServer(level, source, amount);
+		if (hurt && !this.isDeadOrDying()) this.triggerAnim("hurt", "hurt");
+		return hurt;
+	}
+
 	public static final int ACTION_NONE = 0;
 	public static final int ACTION_CAST = 1;
 	public static final int ACTION_SLAM = 2;
@@ -79,6 +102,13 @@ public abstract class RebornMonster extends Monster {
 	public void setAction(int action, int ticks) {
 		this.entityData.set(ACTION, (byte) action);
 		this.actionTicks = ticks;
+		switch (action) {
+			case ACTION_CAST -> this.triggerAnim("action", "cast");
+			case ACTION_SLAM, ACTION_LEAP -> this.triggerAnim("action", "slam");
+			case ACTION_ROAR -> this.triggerAnim("action", "roar");
+			default -> {
+			}
+		}
 	}
 
 	@Override
@@ -173,6 +203,7 @@ public abstract class RebornMonster extends Monster {
 	@Override
 	public boolean doHurtTarget(ServerLevel level, Entity target) {
 		boolean hit = super.doHurtTarget(level, target);
+		if (hit) this.triggerAnim("action", "attack");
 		if (hit && target instanceof LivingEntity living) {
 			this.onMeleeHit(level, living);
 		}

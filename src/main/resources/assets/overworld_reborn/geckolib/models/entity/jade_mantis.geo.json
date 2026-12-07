@@ -1,0 +1,440 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.jade_mantis",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 8,
+    "visible_bounds_height": 7,
+    "visible_bounds_offset": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "hurt_root",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "leg_l",
+     "pivot": [
+      2,
+      10,
+      2
+     ],
+     "parent": "hurt_root",
+     "cubes": [
+      {
+       "origin": [
+        1.5,
+        0,
+        1.5
+       ],
+       "size": [
+        1,
+        10,
+        1
+       ],
+       "uv": [
+        50,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_l1",
+     "pivot": [
+      2,
+      10,
+      6
+     ],
+     "parent": "hurt_root",
+     "cubes": [
+      {
+       "origin": [
+        1.5,
+        0,
+        5.5
+       ],
+       "size": [
+        1,
+        10,
+        1
+       ],
+       "uv": [
+        54,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_r",
+     "pivot": [
+      -2,
+      10,
+      2
+     ],
+     "parent": "hurt_root",
+     "cubes": [
+      {
+       "origin": [
+        -2.5,
+        0,
+        1.5
+       ],
+       "size": [
+        1,
+        10,
+        1
+       ],
+       "uv": [
+        58,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg_r1",
+     "pivot": [
+      -2,
+      10,
+      6
+     ],
+     "parent": "hurt_root",
+     "cubes": [
+      {
+       "origin": [
+        -2.5,
+        0,
+        5.5
+       ],
+       "size": [
+        1,
+        10,
+        1
+       ],
+       "uv": [
+        0,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      10,
+      2
+     ],
+     "parent": "hurt_root",
+     "cubes": [
+      {
+       "origin": [
+        -2.5,
+        9,
+        2
+       ],
+       "size": [
+        5,
+        4,
+        12
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -3,
+        12,
+        3
+       ],
+       "size": [
+        6,
+        1,
+        10
+       ],
+       "uv": [
+        4,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "chest",
+     "pivot": [
+      0,
+      11,
+      2
+     ],
+     "parent": "body",
+     "rotation": [
+      -20,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        11,
+        -1
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "uv": [
+        34,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      23,
+      0
+     ],
+     "parent": "chest",
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        22,
+        -4
+       ],
+       "size": [
+        7,
+        5,
+        4
+       ],
+       "uv": [
+        0,
+        27
+       ]
+      }
+     ]
+    },
+    {
+     "name": "antenna_l",
+     "pivot": [
+      1.5,
+      27,
+      -2
+     ],
+     "parent": "head",
+     "rotation": [
+      -30,
+      0,
+      -20
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1.0,
+        27,
+        -2.5
+       ],
+       "size": [
+        1,
+        6,
+        1
+       ],
+       "uv": [
+        22,
+        27
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm_l",
+     "pivot": [
+      2.5,
+      20,
+      -1
+     ],
+     "parent": "chest",
+     "rotation": [
+      -40,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        1.5,
+        13,
+        -2
+       ],
+       "size": [
+        2,
+        8,
+        2
+       ],
+       "uv": [
+        48,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "blade_l",
+     "pivot": [
+      2.5,
+      13,
+      -1
+     ],
+     "parent": "arm_l",
+     "rotation": [
+      150,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.0,
+        13,
+        -1.5
+       ],
+       "size": [
+        1,
+        9,
+        2
+       ],
+       "uv": [
+        36,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "antenna_r",
+     "pivot": [
+      -1.5,
+      27,
+      -2
+     ],
+     "parent": "head",
+     "rotation": [
+      -30,
+      0,
+      20
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.0,
+        27,
+        -2.5
+       ],
+       "size": [
+        1,
+        6,
+        1
+       ],
+       "uv": [
+        26,
+        27
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm_r",
+     "pivot": [
+      -2.5,
+      20,
+      -1
+     ],
+     "parent": "chest",
+     "rotation": [
+      -40,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        13,
+        -2
+       ],
+       "size": [
+        2,
+        8,
+        2
+       ],
+       "uv": [
+        56,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "blade_r",
+     "pivot": [
+      -2.5,
+      13,
+      -1
+     ],
+     "parent": "arm_r",
+     "rotation": [
+      150,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.0,
+        13,
+        -1.5
+       ],
+       "size": [
+        1,
+        9,
+        2
+       ],
+       "uv": [
+        42,
+        16
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

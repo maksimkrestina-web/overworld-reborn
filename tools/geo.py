@@ -34,8 +34,16 @@ class Geo:
         m = self.m
         m.pack()
         tex = m.paint(seed=3)
-        tex.save(f"{OUT}/textures/{folder}/{m.name}.png")
         gm = Image.new("RGBA", tex.size, (0, 0, 0, 0))
+        for p in m.parts:
+            for c in p["cubes"]:
+                if c["face"] and str(c["face"]).startswith("x_"):
+                    import faces as F
+                    u, v, w, h = faces(c)["front"]
+                    for (x, y, col, glow) in F.paint(c["face"], w, h, c.get("eye") or "#ffffff", hexc(c["col"])):
+                        tex.putpixel((u + x, v + y), col + (255,))
+                        if glow: gm.putpixel((u + x, v + y), col + (255,))
+        tex.save(f"{OUT}/textures/{folder}/{m.name}.png")
         for p in m.parts:
             for c in p["cubes"]:
                 if id(c) not in self.glow and id(c) not in self.veins: continue

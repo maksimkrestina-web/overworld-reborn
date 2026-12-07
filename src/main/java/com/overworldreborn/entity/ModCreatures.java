@@ -2,6 +2,11 @@ package com.overworldreborn.entity;
 
 import java.util.Map;
 
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AgeableMob;
@@ -46,7 +51,26 @@ public final class ModCreatures {
 				.add(Attributes.TEMPT_RANGE, 10);
 	}
 
-	public static class Critter extends Animal {
+	public static class Critter extends Animal implements GeoEntity {
+		private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+
+		@Override
+		public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+			MobAnims.register(this, controllers);
+		}
+
+		@Override
+		public AnimatableInstanceCache getAnimatableInstanceCache() {
+			return this.geoCache;
+		}
+
+		@Override
+		public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+			boolean hurt = super.hurtServer(level, source, amount);
+			if (hurt && !this.isDeadOrDying()) this.triggerAnim("hurt", "hurt");
+			return hurt;
+		}
+
 		public Critter(EntityType<? extends Critter> type, Level level) {
 			super(type, level);
 		}

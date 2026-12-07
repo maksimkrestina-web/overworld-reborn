@@ -1,5 +1,10 @@
 package com.overworldreborn.entity;
 
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
 import java.util.Optional;
 
 import com.overworldreborn.registry.ModItems;
@@ -34,7 +39,26 @@ public final class Beastfolk {
 	}
 
 	/** Peaceful beastfolk who trade forest goods for emeralds. */
-	public static class Trader extends WanderingTrader {
+	public static class Trader extends WanderingTrader implements GeoEntity {
+		private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+
+		@Override
+		public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+			MobAnims.register(this, controllers);
+		}
+
+		@Override
+		public AnimatableInstanceCache getAnimatableInstanceCache() {
+			return this.geoCache;
+		}
+
+		@Override
+		public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+			boolean hurt = super.hurtServer(level, source, amount);
+			if (hurt && !this.isDeadOrDying()) this.triggerAnim("hurt", "hurt");
+			return hurt;
+		}
+
 		private boolean tradesReady;
 
 		public Trader(EntityType<? extends WanderingTrader> type, Level level) {
@@ -83,7 +107,33 @@ public final class Beastfolk {
 	}
 
 	/** Beastfolk warriors guard villages and attack monsters (and anyone who hurts them). */
-	public static class Warrior extends PathfinderMob {
+	public static class Warrior extends PathfinderMob implements GeoEntity {
+		@Override
+		public boolean doHurtTarget(net.minecraft.server.level.ServerLevel level, net.minecraft.world.entity.Entity target) {
+			boolean hit = super.doHurtTarget(level, target);
+			if (hit) this.triggerAnim("action", "attack");
+			return hit;
+		}
+
+		private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+
+		@Override
+		public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+			MobAnims.register(this, controllers);
+		}
+
+		@Override
+		public AnimatableInstanceCache getAnimatableInstanceCache() {
+			return this.geoCache;
+		}
+
+		@Override
+		public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+			boolean hurt = super.hurtServer(level, source, amount);
+			if (hurt && !this.isDeadOrDying()) this.triggerAnim("hurt", "hurt");
+			return hurt;
+		}
+
 		public Warrior(EntityType<? extends PathfinderMob> type, Level level) {
 			super(type, level);
 		}

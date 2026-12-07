@@ -6,6 +6,7 @@ import sprites
 import icons
 import vrecolor
 import sprites16
+import geo_mobs
 import armor as armor_painter
 import models
 from PIL import Image
@@ -204,6 +205,9 @@ for e in ENTITIES:
     java_eggs.append(f'\tpublic static final Item {const(eid)}_SPAWN_EGG = register("{eid}_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.{const(eid)})));')
     if e.get("geo"):
         java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ColossusRenderer::new);')
+    elif eid in geo_mobs.BUILDERS:
+        shadow = round(min(1.5, w * 0.55), 2)
+        java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new GeoMobRenderer<>(ctx, "{eid}", {shadow}f));')
     else:
         m = models.build(eid)
         wjson(f"{ASSETS}/reborn_models/{eid}.json", m.spec())
@@ -422,5 +426,5 @@ with open(f"{CJAVA}/ClientRegistry.java", "w") as f:
 
 shutil.copy(os.path.join(os.path.dirname(__file__), "sounds.json"), f"{ASSETS}/sounds.json")
 import geo
-geo.colossus(); geo.shard(); geo.write_animations()
+geo.colossus(); geo.shard(); geo.write_animations(); geo_mobs.build_all()
 print("items:", len(ITEMS), "entities:", len(ENTITIES), "lang keys:", len(lang["en_us"]))
