@@ -2,6 +2,8 @@ package com.overworldreborn.client;
 
 import com.overworldreborn.entity.Beastfolk;
 import com.overworldreborn.entity.ModCreatures;
+import com.overworldreborn.entity.Colossus;
+import com.overworldreborn.entity.CrystalPylon;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.registry.ModEntities;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;

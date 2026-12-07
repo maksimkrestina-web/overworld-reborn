@@ -8,6 +8,8 @@ import java.util.function.Function;
 import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.Beastfolk;
 import com.overworldreborn.entity.ModCreatures;
+import com.overworldreborn.entity.Colossus;
+import com.overworldreborn.entity.CrystalPylon;
 import com.overworldreborn.entity.ModMobs;
 import com.overworldreborn.item.RelicItem;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;

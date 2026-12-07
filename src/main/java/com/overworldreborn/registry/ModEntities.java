@@ -5,6 +5,8 @@ import java.util.function.Supplier;
 import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.Beastfolk;
 import com.overworldreborn.entity.ModCreatures;
+import com.overworldreborn.entity.Colossus;
+import com.overworldreborn.entity.CrystalPylon;
 import com.overworldreborn.entity.ModMobs;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.minecraft.core.Registry;
