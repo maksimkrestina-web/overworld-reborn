@@ -107,8 +107,22 @@ public abstract class RebornBoss extends RebornMonster {
 		Abilities.sound(level, this, SoundEvents.ENDER_DRAGON_GROWL, 2.5f, 0.7f);
 	}
 
+	/** Illusions and other boss copies: no title, no boss bar, no phase change. */
+	protected boolean isMinion() {
+		return false;
+	}
+
+	/** Phase-change threshold (fraction of max health). */
+	protected float enrageAt() {
+		return 0.5f;
+	}
+
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
+		if (this.isMinion()) {
+			super.customServerAiStep(level);
+			return;
+		}
 		if (!this.introduced && this.getTarget() instanceof ServerPlayer) {
 			this.introduce(level);
 		}
@@ -130,7 +144,7 @@ public abstract class RebornBoss extends RebornMonster {
 		}
 		super.customServerAiStep(level);
 		this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
-		if (!this.enraged && this.getHealth() < this.getMaxHealth() * 0.5f) {
+		if (!this.enraged && this.getHealth() < this.getMaxHealth() * this.enrageAt()) {
 			this.enraged = true;
 			this.bossEvent.setColor(BossEvent.BossBarColor.RED);
 			level.sendParticles(ParticleTypes.ANGRY_VILLAGER, this.getX(), this.getY() + this.getBbHeight(), this.getZ(), 20, 1.0, 0.5, 1.0, 0.1);
@@ -147,7 +161,7 @@ public abstract class RebornBoss extends RebornMonster {
 	@Override
 	public void startSeenByPlayer(ServerPlayer player) {
 		super.startSeenByPlayer(player);
-		this.bossEvent.addPlayer(player);
+		if (!this.isMinion()) this.bossEvent.addPlayer(player);
 	}
 
 	@Override

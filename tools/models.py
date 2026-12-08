@@ -35,7 +35,8 @@ class Model:
         return p
 
     def cube(self, part, frm, size, pat, col, col2=None, face=None, inflate=0.0, eye=None, mirror=False):
-        self.index[part]["cubes"].append({"from": list(frm), "size": [int(s) for s in size], "pat": pat, "col": col,
+        self.index[part]["cubes"].append({"from": list(frm), "size": [int(s) for s in size],
+                                          "fsize": [round(float(s), 3) for s in size], "pat": pat, "col": col,
                                           "col2": col2, "face": face, "inflate": inflate, "eye": eye, "mirror": mirror})
 
     # ------------------------------------------------------------ texture layout

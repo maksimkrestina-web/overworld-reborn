@@ -1,0 +1,234 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.bolt_star",
+    "texture_width": 64,
+    "texture_height": 32,
+    "visible_bounds_width": 8,
+    "visible_bounds_height": 7,
+    "visible_bounds_offset": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "shard",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        2.5,
+        -1.5
+       ],
+       "size": [
+        3.0,
+        3.0,
+        3.0
+       ],
+       "uv": [
+        48,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "p0",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "parent": "shard",
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        4,
+        -1.0
+       ],
+       "size": [
+        2.0,
+        5.0,
+        2.0
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "p1",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "parent": "shard",
+     "rotation": [
+      0,
+      0,
+      90
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        4,
+        -1.0
+       ],
+       "size": [
+        2.0,
+        5.0,
+        2.0
+       ],
+       "uv": [
+        8,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "p2",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "parent": "shard",
+     "rotation": [
+      0,
+      0,
+      180
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        4,
+        -1.0
+       ],
+       "size": [
+        2.0,
+        5.0,
+        2.0
+       ],
+       "uv": [
+        16,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "p3",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "parent": "shard",
+     "rotation": [
+      0,
+      0,
+      270
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        4,
+        -1.0
+       ],
+       "size": [
+        2.0,
+        5.0,
+        2.0
+       ],
+       "uv": [
+        24,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "p4",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "parent": "shard",
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        4,
+        -1.0
+       ],
+       "size": [
+        2.0,
+        5.0,
+        2.0
+       ],
+       "uv": [
+        32,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "p5",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "parent": "shard",
+     "rotation": [
+      -90,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.0,
+        4,
+        -1.0
+       ],
+       "size": [
+        2.0,
+        5.0,
+        2.0
+       ],
+       "uv": [
+        40,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

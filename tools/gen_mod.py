@@ -80,6 +80,19 @@ for k, (ru, en) in {"beam_charge": ("Колосс заряжает луч", "Col
 L("item.overworld_reborn.resonant_prism.need_altar", "Используйте призму на магнетите в центре кристальной арены", "Use the prism on the lodestone in the crystal arena's centre")
 L("item.overworld_reborn.resonant_prism.already", "Колосс уже пробуждён", "The Colossus is already awake")
 L("boss.overworld_reborn.frenzy", "Колосс впадает в кристальное безумие!", "The Colossus enters a crystal frenzy!")
+for k, ru, en in (
+        ("king.decree", "Королевский указ! Уходите с отмеченной земли!", "Royal decree! Leave the marked ground!"),
+        ("king.guards", "Король призывает костяных стражей — пока они живы, его не ранить!", "The King calls his bone guards — while they stand, he cannot be harmed!"),
+        ("king.exposed", "Стражи пали — Король уязвим!", "The guards have fallen — the King is exposed!"),
+        ("chief.drum", "Вождь бьёт в боевой барабан — гоблины звереют!", "The Chieftain beats the war drum — the goblins go wild!"),
+        ("chief.spin", "Вождь впадает в боевое безумие!", "The Chieftain goes berserk!"),
+        ("chief.stunned", "Вождь врезался в стену и оглушён — бей!", "The Chieftain smashed into a wall and is stunned — strike!"),
+        ("keeper.vent", "Хранитель горна перегрелся и стравливает пар — сейчас его броня бессильна!", "The Forge Keeper overheats and vents steam — its armour is useless now!"),
+        ("warden.constellation", "Страж чертит созвездие — не стойте на линиях!", "The Warden draws a constellation — stay off the lines!"),
+        ("warden.mirror", "Страж расщепляется на отражения!", "The Warden splits into reflections!")):
+    L(f"boss.overworld_reborn.{k}", ru, en)
+L("entity.overworld_reborn.spectral_blade", "Призрачный клинок", "Spectral Blade")
+L("entity.overworld_reborn.bone_guard", "Костяной страж", "Bone Guard")
 L("boss.overworld_reborn.pylons", "Колосс поднимает резонансные кристаллы! Разбейте аметистовые столпы киркой, чтобы снять щит.", "The Colossus raises resonance crystals! Mine the amethyst pillars to break its shield.")
 L("boss.overworld_reborn.enraged", "%s впадает в ярость!", "%s becomes enraged!")
 BOSS_TITLES = {
@@ -239,7 +252,8 @@ for e in ENTITIES:
         java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ColossusRenderer::new);')
     elif eid in geo_mobs.BUILDERS:
         shadow = round(min(1.5, w * 0.55), 2)
-        java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new GeoMobRenderer<>(ctx, "{eid}", {shadow}f));')
+        nv = 3 if eid in ("beastfolk", "beastfolk_warrior") else 1
+        java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new GeoMobRenderer<>(ctx, "{eid}", {shadow}f, {nv}));')
     else:
         m = models.build(eid)
         wjson(f"{ASSETS}/reborn_models/{eid}.json", m.spec())

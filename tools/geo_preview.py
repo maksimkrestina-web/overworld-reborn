@@ -36,7 +36,7 @@ for i, n in enumerate(names):
     ax = fig.add_subplot(1, len(names), i + 1, projection="3d")
     draw(ax, g)
     R = 24 if n not in ("snow_troll", "beastfolk", "beastfolk_warrior", "scarecrow", "bog_lurker") else 26
-    R = 36 if n in ("forgotten_king", "goblin_chieftain", "forge_keeper", "star_warden") else R
+    R = 34 if n in ("forgotten_king", "goblin_chieftain", "forge_keeper", "star_warden") else R
     ax.set_xlim(-R/1.5, R/1.5); ax.set_ylim(-R/1.5, R/1.5); ax.set_zlim(0, R * 1.4)
     ax.view_init(elev=12, azim=-120); ax.set_axis_off(); ax.set_title(n, fontsize=8)
     ax.set_box_aspect((1, 1, 1.4))

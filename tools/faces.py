@@ -78,6 +78,14 @@ def paint(kind, w, h, eye, base):
             put(sx, ey, (24, 18, 16)); put(sx + 1, ey, (24, 18, 16)); put(sx, ey + 1, (24, 18, 16)); put(sx + 1, ey + 1, (24, 18, 16))
             put(sx + 1, ey, (250, 250, 250))                                                     # shine
         put(sx - 1 + 0, ey - 1, shade(base, 0.25))
+    elif kind == "x_vanilla":
+        # vanilla-animal eyes: white outside, pupil inside, symmetric about the centre
+        ey = max(1, int(round(h * 0.3)))
+        gap = 1 if w <= 5 else 2
+        lx = max(0, cx - gap - 2)
+        rx = w - lx - 2
+        put(lx, ey, (240, 240, 236)); put(lx + 1, ey, E)
+        put(rx, ey, E); put(rx + 1, ey, (240, 240, 236))
     elif kind == "x_snout":
         put(cx - 1, 0, (30, 22, 20)); put(cx, 0, (30, 22, 20))
         if h > 2: put(cx - 1, h - 1, shade(base, -0.4)); put(cx, h - 1, shade(base, -0.4))

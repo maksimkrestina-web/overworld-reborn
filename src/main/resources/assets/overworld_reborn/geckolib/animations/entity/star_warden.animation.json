@@ -6,38 +6,45 @@
    "animation_length": 4.0,
    "bones": {
     "body": {
-     "rotation": [
-      "math.sin(query.anim_time*90+0)*1.5",
+     "position": [
       0,
+      "math.sin(query.anim_time*90+0)*0.25",
       0
      ]
     },
     "head": {
      "rotation": [
-      "math.sin(query.anim_time*70+40)*3",
-      "math.sin(query.anim_time*40+0)*6",
+      "math.sin(query.anim_time*70+40)*2",
+      0,
       0
      ]
     },
     "arm_l": {
      "rotation": [
-      "math.sin(query.anim_time*90+0)*3",
+      "math.sin(query.anim_time*90+0)*2",
       0,
-      "math.sin(query.anim_time*90+0)*3"
+      0
      ]
     },
     "arm_r": {
      "rotation": [
-      "math.sin(query.anim_time*90+0)*3",
+      "math.sin(query.anim_time*90+0)*2",
       0,
-      "math.sin(query.anim_time*90+0)*-3"
+      0
      ]
     },
-    "cape": {
-     "rotation": [
-      "math.sin(query.anim_time*80+30)*4",
+    "hover": {
+     "position": [
       0,
-      "math.sin(query.anim_time*60+0)*2"
+      "2+math.sin(query.anim_time*100+0)*1.5",
+      0
+     ]
+    },
+    "halo": {
+     "rotation": [
+      0,
+      0,
+      "query.anim_time*-45"
      ]
     },
     "orbit": {
@@ -60,20 +67,15 @@
    "bones": {
     "body": {
      "rotation": [
-      "math.sin(query.anim_time*800+0)*1.5",
-      "math.sin(query.anim_time*400+0)*3",
-      "math.sin(query.anim_time*400+0)*2"
-     ],
-     "position": [
+      8,
       0,
-      "math.abs(math.sin(query.anim_time*400+0)*0.8)",
       0
      ]
     },
     "head": {
      "rotation": [
-      "math.sin(query.anim_time*70+40)*3",
-      "math.sin(query.anim_time*40+0)*6",
+      "math.sin(query.anim_time*70+40)*2",
+      0,
       0
      ]
     },
@@ -91,25 +93,18 @@
       0
      ]
     },
-    "leg_l": {
-     "rotation": [
-      "math.sin(query.anim_time*400+0)*32",
+    "hover": {
+     "position": [
       0,
+      "2+math.sin(query.anim_time*200+0)*1",
       0
      ]
     },
-    "leg_r": {
+    "halo": {
      "rotation": [
-      "math.sin(query.anim_time*400+0)*-32",
       0,
-      0
-     ]
-    },
-    "cape": {
-     "rotation": [
-      "20+math.sin(query.anim_time*400+0)*8",
       0,
-      "math.sin(query.anim_time*200+0)*3"
+      "query.anim_time*-45"
      ]
     },
     "orbit": {
@@ -583,17 +578,17 @@
       },
       "0.08": {
        "post": [
-        -10,
+        -8,
         0,
-        5
+        0
        ],
        "lerp_mode": "catmullrom"
       },
       "0.20": {
        "post": [
-        4,
+        3,
         0,
-        -2
+        0
        ],
        "lerp_mode": "catmullrom"
       },

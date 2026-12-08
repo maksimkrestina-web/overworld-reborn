@@ -123,22 +123,8 @@ class Canvas:
     def image(self, ramps):
         im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
         for (x, y), v in self.px.items():
-            if v == "A":
-                im.putpixel((x, y), self.edge_colour(x, y, ramps))
-            else:
-                im.putpixel((x, y), ramps[v[0]][v[1]] + (255,))
+            im.putpixel((x, y), OUT_C if v == "A" else ramps[v[0]][v[1]] + (255,))
         return im
-
-    def edge_colour(self, x, y, ramps):
-        """Vanilla items outline each material with its own darkest shade (not one black line)."""
-        votes = {}
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
-            v = self.px.get((x + dx, y + dy))
-            if v and v != "A": votes[v[0]] = votes.get(v[0], 0) + (2 if dx == 0 or dy == 0 else 1)
-        if not votes: return OUT_C
-        r = max(votes, key=votes.get)
-        d = ramps[r][0]
-        return tuple(int(c * 0.62) for c in d) + (255,)
 
 
 def default_cross(f):            # f: +1 lit edge (upper-left) .. -1 shadow edge
@@ -157,13 +143,14 @@ def raster(a, b):
 # ================================================================ shapes
 def sword(c, main, guard="gold", grip="purple", gem="red", style="broad"):
     if style == "broad":
-        c.blade((5.0, 11.0), (15.2, 0.8), 1.45, main)
+        c.blade((5.0, 11.0), (15.4, 0.6), 1.85, main)
+        c.put(14, 1, main, 4)
     elif style == "flame":
-        c.blade((5.0, 11.0), (15.2, 0.8), 1.4, main)
+        c.blade((5.0, 11.0), (15.2, 0.8), 1.7, main)
         for (x, y) in ((8, 5), (10, 3), (12, 1)): c.put(x, y, main, 3)          # flame tongues on the lit edge
         for (x, y) in ((7, 5), (9, 3), (11, 1)): c.put(x, y, main, 4)
     elif style == "king":
-        c.blade((5.0, 11.0), (15.2, 0.8), 1.75, main)
+        c.blade((5.0, 11.0), (15.4, 0.6), 2.1, main)
         for (x, y) in raster((7, 8), (13, 2)): c.put(x, y, main, 1)            # fuller groove
     for (x, y, t) in ((2, 6, 2), (3, 7, 2), (4, 8, 3), (5, 9, 3), (7, 11, 3), (8, 12, 2), (9, 13, 1), (2, 5, 3), (9, 12, 2)):
         c.put(x, y, guard, t)
@@ -191,7 +178,7 @@ def katana(c, main, guard, grip):
 
 
 def greatsword(c, main, guard, grip, gem):
-    c.blade((4.5, 11.5), (15.4, 0.6), 2.15, main, taper=2.5)
+    c.blade((4.5, 11.5), (15.6, 0.4), 2.6, main, taper=2.5)
     for (x, y) in raster((7, 9), (13, 3)): c.put(x, y, gem, 3)                # rune line in the fuller
     for (x, y, t) in ((1, 7, 2), (2, 7, 3), (2, 8, 3), (3, 9, 2), (4, 10, 2), (5, 11, 2), (6, 12, 2), (7, 13, 1), (7, 14, 2), (8, 14, 1)):
         c.put(x, y, guard, t)

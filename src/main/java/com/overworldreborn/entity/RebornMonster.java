@@ -140,6 +140,9 @@ public abstract class RebornMonster extends Monster implements GeoEntity {
 				continue;
 			}
 			Ability ability = this.abilities.get(i);
+			if (!this.allowAbility(i)) {
+				continue;
+			}
 			if (ability.enragedOnly && !this.isEnragedState()) {
 				continue;
 			}
@@ -162,14 +165,13 @@ public abstract class RebornMonster extends Monster implements GeoEntity {
 			this.pendingY = target.getY();
 			this.pendingZ = target.getZ();
 			this.setAction(ability.animation, this.pendingTicks + 12);
-			level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + this.getBbHeight() + 0.4, this.getZ(), 12, 0.3, 0.2, 0.3, 0.05);
-			this.playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 0.8f, 1.3f);
+			this.telegraphStart(level);
 			used = true;
 		}
 		if (this.pendingAbility >= 0 && this.pendingTicks % 4 == 0) {
 			for (int k = 0; k < 16; k++) {        // red warning ring where the blow will land
 				double a = k * Math.PI / 8;
-				Abilities.fx(level, Abilities.dust(0xFF3030, 1.6f), this.pendingX + Math.cos(a) * 2.5, this.pendingY + 0.15,
+				Abilities.fx(level, this.telegraphParticle(), this.pendingX + Math.cos(a) * 2.5, this.pendingY + 0.15,
 						this.pendingZ + Math.sin(a) * 2.5, 1, 0, 0, 0, 0);
 			}
 		}
@@ -180,6 +182,21 @@ public abstract class RebornMonster extends Monster implements GeoEntity {
 				ability.action.use(this, target, level);
 			}
 		}
+	}
+
+	/** Lets subclasses switch abilities off per individual (e.g. illusions). */
+	protected boolean allowAbility(int index) {
+		return true;
+	}
+
+	/** Wind-up cue: what the player sees and hears before a special attack. */
+	protected void telegraphStart(ServerLevel level) {
+		level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + this.getBbHeight() + 0.4, this.getZ(), 12, 0.3, 0.2, 0.3, 0.05);
+		this.playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 0.8f, 1.3f);
+	}
+
+	protected net.minecraft.core.particles.ParticleOptions telegraphParticle() {
+		return Abilities.dust(0xFF3030, 1.6f);
 	}
 
 	protected int pendingAbility = -1;

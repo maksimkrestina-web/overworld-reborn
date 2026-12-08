@@ -64,7 +64,7 @@ class Geo:
             if p["parent"]: b["parent"] = p["parent"]
             if any(self.rot[p["name"]]): b["rotation"] = self.rot[p["name"]]
             if p["cubes"]:
-                b["cubes"] = [{"origin": [round(v, 3) for v in c["from"]], "size": c["size"], "uv": list(c["uv"]),
+                b["cubes"] = [{"origin": [round(v, 3) for v in c["from"]], "size": c.get("fsize", c["size"]), "uv": list(c["uv"]),
                                **({"inflate": c["inflate"]} if c["inflate"] else {})} for c in p["cubes"]]
             bones.append(b)
         geo = {"format_version": "1.12.0", "minecraft:geometry": [{
@@ -166,6 +166,42 @@ def shard():
     g.cube("shard", (-1.5, 0, -1.5), (3, 8, 3), "crystal", "#e0a8ff")
     for i, (rx, rz) in enumerate(((0, 45), (0, -45), (45, 0), (-45, 0))):
         g.spike(f"s{i}", "shard", (0, 3, 0), (rx, 0, rz), 2, 5, "#c88bff")
+    g.export()
+    bolts()
+
+
+def bolts():
+    """Other projectile looks; root bone is called "shard" so they share the spin animation."""
+    g = Geo("bolt_soul")                                   # ghostly skull wrapped in soul flame
+    g.bone("shard", None, (0, 4, 0))
+    g.cube("shard", (-2.5, 1.5, -2.5), (5, 5, 5), "bone", "#d8e8e0", None, "x_hollow", "#40f0ff")
+    g.cube("shard", (-1.5, 0.5, -2.6), (3, 1, 1), "bone", "#b8c8c0")
+    for i, (x, z) in enumerate(((0, 3), (-2, 2.5), (2, 2.5))):
+        g.spike(f"f{i}", "shard", (x, 4, z), (-70, 0, x * 8), 2, 5, "#30d8ff", "glow")
+    g.export()
+    g = Geo("bolt_fire")                                   # molten ingot
+    g.bone("shard", None, (0, 2, 0))
+    g.cube("shard", (-3, 0, -1.5), (6, 2, 3), "magma", "#5a1a0a", "#ffb030")
+    g.cube("shard", (-2.5, 2, -1), (5, 1, 2), "glow", "#ff8a1a", glow=True)
+    g.export()
+    g = Geo("bolt_star")                                   # four-pointed star
+    g.bone("shard", None, (0, 4, 0))
+    g.cube("shard", (-1.5, 2.5, -1.5), (3, 3, 3), "glow", "#fff4c0", glow=True)
+    for i, rot in enumerate(((0, 0, 0), (0, 0, 90), (0, 0, 180), (0, 0, 270), (90, 0, 0), (-90, 0, 0))):
+        g.spike(f"p{i}", "shard", (0, 4, 0), rot, 2, 5, "#ffe880", "glow")
+    g.export()
+    g = Geo("bolt_poison")                                 # clay bomb with a lit fuse
+    g.bone("shard", None, (0, 3, 0))
+    g.cube("shard", (-2.5, 0, -2.5), (5, 5, 5), "wood", "#6a4a2a", "#4a3018")
+    g.cube("shard", (-2.6, 2, -2.6), (5.2, 1, 5.2), "cloth", "#5a8a2a")
+    g.cube("shard", (-0.5, 5, -0.5), (1, 2, 1), "wood", "#c8b080")
+    g.cube("shard", (-0.5, 7, -0.5), (1, 1, 1), "glow", "#ffd040", glow=True)
+    g.export()
+    g = Geo("bolt_frost")                                  # ice shard
+    g.bone("shard", None, (0, 4, 0))
+    g.cube("shard", (-1, 0, -1), (2, 8, 2), "ice", "#c8f0ff")
+    for i, (rx, rz) in enumerate(((0, 40), (0, -40), (40, 0))):
+        g.spike(f"s{i}", "shard", (0, 2, 0), (rx, 0, rz), 2, 4, "#9fe0ff", "ice")
     g.export()
 
 
