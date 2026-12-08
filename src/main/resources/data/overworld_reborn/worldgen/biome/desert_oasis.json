@@ -10,7 +10,31 @@
   "minecraft:visual/sky_color": "#7ec4ff",
   "minecraft:visual/fog_color": "#f4e2b8",
   "minecraft:visual/water_fog_color": "#1b6f7a",
-  "minecraft:gameplay/snow_golem_melts": true
+  "minecraft:gameplay/snow_golem_melts": true,
+  "minecraft:visual/fog_end_distance": {
+   "modifier": "multiply",
+   "argument": 0.7
+  },
+  "minecraft:visual/ambient_particles": [
+   {
+    "particle": {
+     "type": "minecraft:firefly"
+    },
+    "probability": 0.002
+   }
+  ],
+  "minecraft:audio/ambient_sounds": {
+   "mood": {
+    "block_search_extent": 8,
+    "offset": 2.0,
+    "sound": "minecraft:ambient.cave",
+    "tick_delay": 6000
+   },
+   "additions": {
+    "sound": "minecraft:block.dry_grass.ambient",
+    "tick_chance": 0.006
+   }
+  }
  },
  "carvers": [
   "minecraft:cave",

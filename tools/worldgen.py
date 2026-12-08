@@ -101,7 +101,8 @@ sub("part_structures3", 'sh.set(cx, P + 1, cz - 9, *trial_spawner("forest_beasts
 
 # ---------------------------------------------------------------- dungeons v5: replace the old observatory / crypt / forge builders
 sub("part_structures3", r"# -{64} Abandoned Observatory.*?(?=\n# ={64} PROCESSORS)",
-    lambda m: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dungeons.py"), encoding="utf-8").read(), regex=True)
+    lambda m: "".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), encoding="utf-8").read() + "\n"
+                      for f in ("dungeons.py", "tf_features.py")), regex=True)
 
 # ---------------------------------------------------------------- boss arenas (inserted before the structure writer)
 ARENA = r'''
@@ -271,6 +272,48 @@ for path_, obj in list(FILES.items()):
     if "/worldgen/biome/" in path_ and isinstance(obj, dict) and "features" in obj:
         obj["features"] = [[f for f in step if f not in LAKES] for step in obj["features"]]
 FILES[f"data/{NS}/worldgen/biome/desert_oasis.json"]["features"][1].append(f"{NS}:oasis_water")
+
+# ---------------------------------------------------------------- Twilight-Forest-like atmosphere: thicker fog, drifting lights, ambient sounds
+def atmos(biome, fog_mult, particles, additions=None, mood="minecraft:ambient.cave", fog=None, sky=None):
+    attrs = FILES[f"data/{NS}/worldgen/biome/{biome}.json"]["attributes"]
+    attrs["minecraft:visual/fog_end_distance"] = {"modifier": "multiply", "argument": fog_mult}
+    attrs["minecraft:visual/ambient_particles"] = [{"particle": {"type": f"minecraft:{p_}"}, "probability": pr} for p_, pr in particles]
+    if fog: attrs["minecraft:visual/fog_color"] = fog
+    if sky: attrs["minecraft:visual/sky_color"] = sky
+    if "minecraft:audio/ambient_sounds" not in attrs:
+        snd = {"mood": {"block_search_extent": 8, "offset": 2.0, "sound": mood, "tick_delay": 6000}}
+        if additions: snd["additions"] = {"sound": additions[0], "tick_chance": additions[1]}
+        attrs["minecraft:audio/ambient_sounds"] = snd
+
+
+atmos("great_forest", 0.42, [("firefly", 0.006), ("spore_blossom_air", 0.005)], ("minecraft:block.firefly_bush.idle", 0.006), fog="#8fa88a")
+atmos("glowing_marsh", 0.38, [("firefly", 0.009), ("warped_spore", 0.012), ("spore_blossom_air", 0.003)], ("minecraft:entity.frog.ambient", 0.006), fog="#6f9a86")
+atmos("crystal_wastes", 0.6, [("end_rod", 0.0015), ("glow", 0.004), ("white_ash", 0.004)], ("minecraft:block.amethyst_block.chime", 0.012), fog="#b6a2d8")
+atmos("frost_fangs", 0.5, [("snowflake", 0.025), ("white_ash", 0.01)], ("minecraft:block.powder_snow.step", 0.004), fog="#d8e4f0")
+atmos("crimson_grove", 0.48, [("crimson_spore", 0.012), ("firefly", 0.004)], ("minecraft:block.firefly_bush.idle", 0.004), fog="#b07a6a")
+atmos("jade_cliffs", 0.55, [("spore_blossom_air", 0.004), ("firefly", 0.003), ("cherry_leaves", 0.003)], ("minecraft:block.bamboo.step", 0.003), fog="#9cc4ae")
+atmos("desert_oasis", 0.7, [("firefly", 0.002)], ("minecraft:block.dry_grass.ambient", 0.006))
+
+# loot for the small wonders
+put(f"data/{NS}/loot_table/chests/wonder_small.json", {"type": "minecraft:chest", "pools": [
+    {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 6}, "entries": [
+        {"type": "minecraft:item", "name": "minecraft:bread", "weight": 10, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 4}}]},
+        {"type": "minecraft:item", "name": "minecraft:torch", "weight": 8, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 8}}]},
+        {"type": "minecraft:item", "name": "minecraft:emerald", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": f"{NS}:crystal_shard", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": f"{NS}:glow_cap", "weight": 6, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+        {"type": "minecraft:item", "name": "minecraft:golden_carrot", "weight": 4},
+        {"type": "minecraft:item", "name": "minecraft:map", "weight": 3},
+        {"type": "minecraft:item", "name": "minecraft:name_tag", "weight": 2},
+        {"type": "minecraft:item", "name": "minecraft:golden_apple", "weight": 1},
+        {"type": "minecraft:item", "name": "minecraft:book", "weight": 3, "functions": [{"function": "minecraft:enchant_randomly"}]}]}]})
+put(f"data/{NS}/loot_table/chests/wonder_crystal.json", {"type": "minecraft:chest", "pools": [
+    {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 5}, "entries": [
+        {"type": "minecraft:item", "name": f"{NS}:crystal_shard", "weight": 10, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 5}}]},
+        {"type": "minecraft:item", "name": "minecraft:amethyst_shard", "weight": 8, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 8}}]},
+        {"type": "minecraft:item", "name": "minecraft:diamond", "weight": 2},
+        {"type": "minecraft:item", "name": "minecraft:spyglass", "weight": 2},
+        {"type": "minecraft:item", "name": "minecraft:experience_bottle", "weight": 4, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]}]}]})
 FILES[f"data/{NS}/worldgen/biome/glowing_marsh.json"]["features"][1].append(f"{NS}:marsh_water")
 for k in ("crystal_pool", "volcanic_lava_lake", "oasis_pond", "marsh_pool", "cave_pool"):
     FILES.pop(f"data/{NS}/worldgen/configured_feature/{k}.json", None)

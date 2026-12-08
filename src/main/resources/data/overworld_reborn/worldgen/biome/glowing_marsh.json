@@ -8,11 +8,11 @@
    }
   },
   "minecraft:visual/sky_color": "#6f9a8a",
-  "minecraft:visual/fog_color": "#7fae8e",
+  "minecraft:visual/fog_color": "#6f9a86",
   "minecraft:visual/water_fog_color": "#1f3a20",
   "minecraft:visual/fog_end_distance": {
    "modifier": "multiply",
-   "argument": 0.5
+   "argument": 0.38
   },
   "minecraft:gameplay/increased_fire_burnout": true,
   "minecraft:visual/ambient_particles": [
@@ -20,15 +20,33 @@
     "particle": {
      "type": "minecraft:firefly"
     },
-    "probability": 0.004
+    "probability": 0.009
    },
    {
     "particle": {
-     "type": "minecraft:glow"
+     "type": "minecraft:warped_spore"
     },
-    "probability": 0.0006
+    "probability": 0.012
+   },
+   {
+    "particle": {
+     "type": "minecraft:spore_blossom_air"
+    },
+    "probability": 0.003
    }
-  ]
+  ],
+  "minecraft:audio/ambient_sounds": {
+   "mood": {
+    "block_search_extent": 8,
+    "offset": 2.0,
+    "sound": "minecraft:ambient.cave",
+    "tick_delay": 6000
+   },
+   "additions": {
+    "sound": "minecraft:entity.frog.ambient",
+    "tick_chance": 0.006
+   }
+  }
  },
  "carvers": [
   "minecraft:cave",

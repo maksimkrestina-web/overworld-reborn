@@ -13,6 +13,8 @@ BLOCKS = [
     dict(id="glowing_moss", kind="cube", tool="hoe", hard=0.2, sound="MOSS", color="COLOR_CYAN", light=7, ru="Светящийся мох", en="Glowing Moss"),
     dict(id="jade_stone", kind="cube", tool="pickaxe", hard=1.5, sound="STONE", color="COLOR_GREEN", ru="Нефритовый камень", en="Jade Stone"),
     dict(id="jade_bricks", kind="cube", tool="pickaxe", hard=1.8, sound="STONE", color="COLOR_GREEN", ru="Нефритовый кирпич", en="Jade Bricks"),
+    dict(id="ancient_shrine", kind="shrine", tool="pickaxe", hard=4.0, sound="DEEPSLATE_BRICKS", color="COLOR_CYAN",
+         ru="Древнее святилище", en="Ancient Shrine"),
     dict(id="crystal_sprout", kind="plant", sound="AMETHYST_CLUSTER", color="COLOR_PURPLE", light=5, ru="Кристальный росток", en="Crystal Sprout"),
     dict(id="glow_cap", kind="plant", sound="FUNGUS", color="COLOR_LIGHT_BLUE", light=10, ru="Светогриб", en="Glow Cap"),
     dict(id="ember_bloom", kind="plant", sound="GRASS", color="COLOR_ORANGE", light=7, ru="Угольный цвет", en="Ember Bloom"),
@@ -152,7 +154,37 @@ def textures():
     T["jade_bricks"] = bricks(["#1e5440", "#286a50", "#348060", "#449874", "#5cb48a"], "#123a2c", 5)
     for b in BLOCKS:
         if b["kind"] == "plant": T[b["id"]] = sprite(b["id"])
+    T.update(shrine_textures())
     return T
+
+
+def shrine_textures():
+    """Mossy carved pedestal; the top holds a rune that glows while the shrine is charged."""
+    side, _ = remap("stone_bricks", ["#2a2e34", "#3c424a", "#525a62", "#6a727a", "#868e94"], 7)
+    rng = random.Random(9)
+    for x in range(16):                                   # moss creeping down from the top
+        for y in range(rng.randint(1, 4)):
+            side.putpixel((x, y), hx("#4a7a34" if (x + y) % 3 else "#5e9440"))
+    for y in range(6, 12):                                # carved rune channel
+        side.putpixel((7, y), hx("#1a1e24")); side.putpixel((8, y), hx("#1a1e24"))
+    for x in (5, 6, 9, 10): side.putpixel((x, 8), hx("#1a1e24"))
+    top_off = Image.new("RGBA", (16, 16), hx("#3c424a"))
+    base, _ = remap("stone_bricks", ["#2e3238", "#40464e", "#565e66", "#6e767e", "#8a9298"], 11)
+    top_off = base.copy()
+    top_on = base.copy()
+    rune = [(7, 2), (8, 2), (7, 3), (8, 3), (7, 4), (8, 4), (5, 5), (6, 5), (9, 5), (10, 5), (4, 6), (11, 6), (4, 7), (11, 7),
+            (5, 8), (10, 8), (6, 9), (7, 9), (8, 9), (9, 9), (7, 10), (8, 10), (7, 11), (8, 11), (6, 12), (9, 12), (5, 13), (10, 13)]
+    for (x, y) in rune:
+        top_off.putpixel((x, y), hx("#1e2228"))
+        top_on.putpixel((x, y), hx("#8ffcff") if (x + y) % 2 else hx("#4ae0f0"))
+    for x in range(16):
+        for y in (0, 15):
+            for im in (top_on, top_off): im.putpixel((x, y), hx("#262a30"))
+    for y in range(16):
+        for x in (0, 15):
+            for im in (top_on, top_off): im.putpixel((x, y), hx("#262a30"))
+    return {"ancient_shrine_side": side, "ancient_shrine_top": top_on, "ancient_shrine_top_off": top_off,
+            "ancient_shrine_bottom": base}
 
 
 SOUND = lambda s: f"SoundType.{s}"
@@ -163,6 +195,11 @@ def java():
     for b in BLOCKS:
         c = b["id"].upper()
         light = f".lightLevel(s -> {b['light']})" if b.get("light") else ""
+        if b["kind"] == "shrine":
+            props = (f"BlockBehaviour.Properties.of().mapColor(MapColor.{b['color']}).strength({b['hard']}f, 1200f)"
+                     f".requiresCorrectToolForDrops().sound({SOUND(b['sound'])}).lightLevel(ShrineBlock::light)")
+            lines.append(f'\tpublic static final Block {c} = register("{b["id"]}", ShrineBlock::new, {props});')
+            continue
         if b["kind"] == "plant":
             props = (f"BlockBehaviour.Properties.of().mapColor(MapColor.{b['color']}).noCollision().instabreak()"
                      f".sound({SOUND(b['sound'])}){light}.pushReaction(PushReaction.DESTROY)")
@@ -186,6 +223,15 @@ def generate(L, ASSETS, RES, JAVA):
         bid = b["id"]
         L(f"block.overworld_reborn.{bid}", b["ru"], b["en"])
         w(f"{ASSETS}/blockstates/{bid}.json", {"variants": {"": {"model": f"overworld_reborn:block/{bid}"}}})
+        if b["kind"] == "shrine":
+            for tag, top in (("", "ancient_shrine_top"), ("_off", "ancient_shrine_top_off")):
+                w(f"{ASSETS}/models/block/{bid}{tag}.json", {"parent": "minecraft:block/cube_bottom_top", "textures": {
+                    "top": f"overworld_reborn:block/{top}", "bottom": "overworld_reborn:block/ancient_shrine_bottom",
+                    "side": "overworld_reborn:block/ancient_shrine_side"}})
+            w(f"{ASSETS}/blockstates/{bid}.json", {"variants": {"charged=true": {"model": f"overworld_reborn:block/{bid}"},
+                                                              "charged=false": {"model": f"overworld_reborn:block/{bid}_off"}}})
+            w(f"{ASSETS}/items/{bid}.json", {"model": {"type": "minecraft:model", "model": f"overworld_reborn:block/{bid}"}})
+            continue
         if b["kind"] == "plant":
             w(f"{ASSETS}/models/block/{bid}.json", {"parent": "minecraft:block/cross", "textures": {"cross": f"overworld_reborn:block/{bid}"}})
             w(f"{ASSETS}/models/item/{bid}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"overworld_reborn:block/{bid}"}})
@@ -206,7 +252,7 @@ def data(put, FILES):
         bid = b["id"]
         put(f"data/overworld_reborn/loot_table/blocks/{bid}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
             {"type": "minecraft:item", "name": f"overworld_reborn:{bid}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-        if b["kind"] == "cube": tools.setdefault(b["tool"], []).append(f"overworld_reborn:{bid}")
+        if b["kind"] in ("cube", "shrine"): tools.setdefault(b["tool"], []).append(f"overworld_reborn:{bid}")
     for tool, vals in tools.items():
         path = f"data/minecraft/tags/block/mineable/{tool}.json"
         old = FILES.get(path, {"replace": False, "values": []})
@@ -230,6 +276,7 @@ import java.util.function.Function;
 
 import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.block.ModPlant;
+import com.overworldreborn.block.ShrineBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;

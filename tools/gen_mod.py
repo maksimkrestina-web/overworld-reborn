@@ -7,6 +7,7 @@ import icons
 import vrecolor
 import sprites16
 import sprites_hd
+import armor_paint
 import geo_mobs
 import armor as armor_painter
 import models
@@ -91,6 +92,13 @@ for k, ru, en in (
         ("warden.constellation", "Страж чертит созвездие — не стойте на линиях!", "The Warden draws a constellation — stay off the lines!"),
         ("warden.mirror", "Страж расщепляется на отражения!", "The Warden splits into reflections!")):
     L(f"boss.overworld_reborn.{k}", ru, en)
+for k, ru, en in (("sleeping", "Святилище дремлет. Вернитесь позже.", "The shrine is dormant. Come back later."),
+                  ("regen", "Благословение жизни", "Blessing of Life"), ("speed", "Благословение ветра", "Blessing of the Wind"),
+                  ("strength", "Благословение силы", "Blessing of Strength"), ("luck", "Благословение удачи", "Blessing of Fortune"),
+                  ("haste", "Благословение ремесла", "Blessing of Craft"), ("sight", "Благословение совы", "Blessing of the Owl"),
+                  ("shield", "Благословение щита", "Blessing of the Shield"), ("leap", "Благословение зайца", "Blessing of the Hare"),
+                  ("stone", "Благословение камня", "Blessing of Stone")):
+    L(f"block.overworld_reborn.ancient_shrine.{k}", ru, en)
 L("entity.overworld_reborn.spectral_blade", "Призрачный клинок", "Spectral Blade")
 L("entity.overworld_reborn.bone_guard", "Костяной страж", "Bone Guard")
 L("boss.overworld_reborn.pylons", "Колосс поднимает резонансные кристаллы! Разбейте аметистовые столпы киркой, чтобы снять щит.", "The Colossus raises resonance crystals! Mine the amethyst pillars to break its shield.")
@@ -227,7 +235,8 @@ for it in ITEMS:
         trim = pal.get("guard") or "#%02x%02x%02x" % tuple(max(0, int(c * 0.6)) for c in sprites_hex(main))
         layer = "humanoid_leggings" if it["piece"] == "LEGGINGS" else "humanoid"
         os.makedirs(f"{ASSETS}/textures/entity/equipment/{layer}", exist_ok=True)
-        vrecolor.armor_layer(it["piece"], main, trim, f"{ASSETS}/textures/entity/equipment/{layer}/{iid}.png", leather=it.get("mat") == "LEATHER")
+        if not armor_paint.paint(iid, f"{ASSETS}/textures/entity/equipment/{layer}/{iid}.png"):
+            vrecolor.armor_layer(it["piece"], main, trim, f"{ASSETS}/textures/entity/equipment/{layer}/{iid}.png", leather=it.get("mat") == "LEATHER")
         wjson(f"{ASSETS}/equipment/{iid}.json", {"layers": {layer: [{"texture": f"overworld_reborn:{iid}"}]}})
     parent = "minecraft:item/handheld" if kind in ("sword", "axe", "pickaxe", "hoe", "relic_sword") or it["shape"] in ("staff",) else "minecraft:item/generated"
     wjson(f"{ASSETS}/models/item/{iid}.json", {"parent": parent, "textures": {"layer0": f"overworld_reborn:item/{iid}"}})

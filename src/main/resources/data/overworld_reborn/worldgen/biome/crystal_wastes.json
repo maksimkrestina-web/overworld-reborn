@@ -8,22 +8,44 @@
    }
   },
   "minecraft:visual/sky_color": "#c3a8ff",
-  "minecraft:visual/fog_color": "#e2d2ff",
+  "minecraft:visual/fog_color": "#b6a2d8",
   "minecraft:visual/water_fog_color": "#3b2a63",
   "minecraft:visual/ambient_particles": [
    {
     "particle": {
      "type": "minecraft:end_rod"
     },
-    "probability": 0.002
+    "probability": 0.0015
+   },
+   {
+    "particle": {
+     "type": "minecraft:glow"
+    },
+    "probability": 0.004
    },
    {
     "particle": {
      "type": "minecraft:white_ash"
     },
-    "probability": 0.006
+    "probability": 0.004
    }
-  ]
+  ],
+  "minecraft:visual/fog_end_distance": {
+   "modifier": "multiply",
+   "argument": 0.6
+  },
+  "minecraft:audio/ambient_sounds": {
+   "mood": {
+    "block_search_extent": 8,
+    "offset": 2.0,
+    "sound": "minecraft:ambient.cave",
+    "tick_delay": 6000
+   },
+   "additions": {
+    "sound": "minecraft:block.amethyst_block.chime",
+    "tick_chance": 0.012
+   }
+  }
  },
  "carvers": [
   "minecraft:cave",

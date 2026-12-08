@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "overworld_reborn:druid_grove",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 18,
+  "separation": 7,
+  "salt": 51008
+ }
+}

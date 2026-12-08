@@ -6,6 +6,7 @@ import java.util.function.Function;
 
 import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.block.ModPlant;
+import com.overworldreborn.block.ShrineBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -40,6 +41,7 @@ public final class ModBlocks {
 	public static final Block GLOWING_MOSS = register("glowing_moss", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(0.2f, 0.6000000000000001f).sound(SoundType.MOSS).lightLevel(s -> 7));
 	public static final Block JADE_STONE = register("jade_stone", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.5f, 4.5f).requiresCorrectToolForDrops().sound(SoundType.STONE));
 	public static final Block JADE_BRICKS = register("jade_bricks", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(1.8f, 5.4f).requiresCorrectToolForDrops().sound(SoundType.STONE));
+	public static final Block ANCIENT_SHRINE = register("ancient_shrine", ShrineBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(4.0f, 1200f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE_BRICKS).lightLevel(ShrineBlock::light));
 	public static final Block CRYSTAL_SPROUT = register("crystal_sprout", ModPlant::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(SoundType.AMETHYST_CLUSTER).lightLevel(s -> 5).pushReaction(PushReaction.DESTROY));
 	public static final Block GLOW_CAP = register("glow_cap", ModPlant::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noCollision().instabreak().sound(SoundType.FUNGUS).lightLevel(s -> 10).pushReaction(PushReaction.DESTROY));
 	public static final Block EMBER_BLOOM = register("ember_bloom", ModPlant::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(s -> 7).pushReaction(PushReaction.DESTROY));

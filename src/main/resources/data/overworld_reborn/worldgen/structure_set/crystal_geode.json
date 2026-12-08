@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "overworld_reborn:crystal_geode",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 8,
+  "separation": 3,
+  "salt": 51005
+ }
+}

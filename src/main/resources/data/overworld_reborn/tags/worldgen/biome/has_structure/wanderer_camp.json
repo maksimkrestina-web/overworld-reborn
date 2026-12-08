@@ -1,0 +1,21 @@
+{
+ "values": [
+  "overworld_reborn:great_forest",
+  "minecraft:forest",
+  "minecraft:dark_forest",
+  "minecraft:birch_forest",
+  "minecraft:old_growth_birch_forest",
+  "minecraft:flower_forest",
+  "minecraft:taiga",
+  "minecraft:old_growth_spruce_taiga",
+  "minecraft:old_growth_pine_taiga",
+  "minecraft:plains",
+  "minecraft:meadow",
+  "minecraft:cherry_grove",
+  "minecraft:savanna",
+  "overworld_reborn:jade_cliffs",
+  "overworld_reborn:crimson_grove",
+  "minecraft:snowy_taiga",
+  "overworld_reborn:desert_oasis"
+ ]
+}

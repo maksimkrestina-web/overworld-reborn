@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "charged=true": {
+   "model": "overworld_reborn:block/ancient_shrine"
+  },
+  "charged=false": {
+   "model": "overworld_reborn:block/ancient_shrine_off"
+  }
+ }
+}
