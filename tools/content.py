@@ -235,16 +235,16 @@ ENTITIES = [
     dict(id="jade_red_panda", cls="ModCreatures.Critter", cat="creature", size=(0.6, 0.7), scale=1.0, attrs="() -> ModCreatures.attrs(10, 0.25)",
          egg=("#c8502a", "#2e221e"), ru="Красная панда", en="Red Panda"),
     # bosses
-    dict(id="amethyst_colossus", cls="Colossus", cat="boss", geo=True, size=(2.4, 4.8), scale=1.0, egg=("#8a7aa8", "#ff60ff"),
+    dict(id="amethyst_colossus", cls="Colossus", cat="boss", geo=True, size=(2.4, 4.6), scale=1.0, egg=("#8a7aa8", "#ff60ff"),
          ru="Аметистовый Колосс", en="Amethyst Colossus", relic="colossus_heart", weapon="amethyst_greatsword", biome="crystal"),
     # dungeon guardians (spawned by the dungeons' trial spawners)
-    dict(id="forgotten_king", cls="MiniBosses.ForgottenKing", cat="miniboss", size=(1.2, 3.2), scale=1.0, egg=("#2a1a3a", "#d8b040"),
+    dict(id="forgotten_king", cls="MiniBosses.ForgottenKing", cat="miniboss", size=(1.5, 4.5), scale=1.0, egg=("#2a1a3a", "#d8b040"),
          ru="Забытый Король", en="The Forgotten King", set="crypt", seal="crypt_seal"),
-    dict(id="goblin_chieftain", cls="MiniBosses.GoblinChieftain", cat="miniboss", size=(1.7, 2.6), scale=1.0, egg=("#4f8a3a", "#e8dcc0"),
+    dict(id="goblin_chieftain", cls="MiniBosses.GoblinChieftain", cat="miniboss", size=(1.4, 3.8), scale=1.0, egg=("#4f8a3a", "#e8dcc0"),
          ru="Вождь гоблинов", en="Goblin Chieftain", set="shrine", seal="forest_seal"),
-    dict(id="forge_keeper", cls="MiniBosses.ForgeKeeper", cat="miniboss", size=(2.0, 2.9), scale=1.0, fire=True, egg=("#5a5a64", "#ff7a1a"),
+    dict(id="forge_keeper", cls="MiniBosses.ForgeKeeper", cat="miniboss", size=(1.6, 4.2), scale=1.0, fire=True, egg=("#5a5a64", "#ff7a1a"),
          ru="Хранитель горна", en="Forge Keeper", set="forge", seal="forge_seal"),
-    dict(id="star_warden", cls="MiniBosses.StarWarden", cat="miniboss", size=(1.1, 3.0), scale=1.0, egg=("#1a2a5a", "#a8d8ff"),
+    dict(id="star_warden", cls="MiniBosses.StarWarden", cat="miniboss", size=(1.5, 4.4), scale=1.0, egg=("#1a2a5a", "#a8d8ff"),
          ru="Звёздный страж", en="Star Warden", set="observatory", seal="star_seal"),
 ]
 

@@ -31,10 +31,10 @@ public final class ClientRegistry {
 		EntityRenderers.register(ModEntities.BOG_CAPYBARA, ctx -> new GeoMobRenderer<>(ctx, "bog_capybara", 0.5f, 1));
 		EntityRenderers.register(ModEntities.JADE_RED_PANDA, ctx -> new GeoMobRenderer<>(ctx, "jade_red_panda", 0.33f, 1));
 		EntityRenderers.register(ModEntities.AMETHYST_COLOSSUS, ColossusRenderer::new);
-		EntityRenderers.register(ModEntities.FORGOTTEN_KING, ctx -> new GeoMobRenderer<>(ctx, "forgotten_king", 0.66f, 1));
-		EntityRenderers.register(ModEntities.GOBLIN_CHIEFTAIN, ctx -> new GeoMobRenderer<>(ctx, "goblin_chieftain", 0.94f, 1));
-		EntityRenderers.register(ModEntities.FORGE_KEEPER, ctx -> new GeoMobRenderer<>(ctx, "forge_keeper", 1.1f, 1));
-		EntityRenderers.register(ModEntities.STAR_WARDEN, ctx -> new GeoMobRenderer<>(ctx, "star_warden", 0.61f, 1));
+		EntityRenderers.register(ModEntities.FORGOTTEN_KING, ctx -> new GeoMobRenderer<>(ctx, "forgotten_king", 0.83f, 1));
+		EntityRenderers.register(ModEntities.GOBLIN_CHIEFTAIN, ctx -> new GeoMobRenderer<>(ctx, "goblin_chieftain", 0.77f, 1));
+		EntityRenderers.register(ModEntities.FORGE_KEEPER, ctx -> new GeoMobRenderer<>(ctx, "forge_keeper", 0.88f, 1));
+		EntityRenderers.register(ModEntities.STAR_WARDEN, ctx -> new GeoMobRenderer<>(ctx, "star_warden", 0.83f, 1));
 		EntityRenderers.register(ModEntities.CRYSTAL_SHARD, ShardRenderer::new);
 	}
 }

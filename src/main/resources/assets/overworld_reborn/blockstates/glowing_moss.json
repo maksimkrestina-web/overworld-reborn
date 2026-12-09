@@ -1,7 +1,7 @@
 {
- "variants": {
-  "": {
-   "model": "overworld_reborn:block/glowing_moss"
+  "variants": {
+    "": {
+      "model": "overworld_reborn:block/glowing_moss"
+    }
   }
- }
 }

@@ -1,6 +1,6 @@
 {
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "overworld_reborn:block/crystal_sprout"
- }
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "overworld_reborn:block/crystal_sprout"
+  }
 }

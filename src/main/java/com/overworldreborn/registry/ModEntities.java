@@ -66,11 +66,11 @@ public final class ModEntities {
 	public static final EntityType<ModCreatures.Critter> SAND_FENNEC = creature("sand_fennec", ModCreatures.Critter::new, () -> ModCreatures.attrs(8, 0.32), 0.5f, 0.6f, false);
 	public static final EntityType<ModCreatures.Critter> BOG_CAPYBARA = creature("bog_capybara", ModCreatures.Critter::new, () -> ModCreatures.attrs(14, 0.22), 0.9f, 0.9f, false);
 	public static final EntityType<ModCreatures.Critter> JADE_RED_PANDA = creature("jade_red_panda", ModCreatures.Critter::new, () -> ModCreatures.attrs(10, 0.25), 0.6f, 0.7f, false);
-	public static final EntityType<Colossus> AMETHYST_COLOSSUS = monster("amethyst_colossus", Colossus::new, Colossus::createAttributes, 2.4f, 4.8f, false, false);
-	public static final EntityType<MiniBosses.ForgottenKing> FORGOTTEN_KING = monster("forgotten_king", MiniBosses.ForgottenKing::new, MiniBosses.ForgottenKing::createAttributes, 1.2f, 3.2f, false, false);
-	public static final EntityType<MiniBosses.GoblinChieftain> GOBLIN_CHIEFTAIN = monster("goblin_chieftain", MiniBosses.GoblinChieftain::new, MiniBosses.GoblinChieftain::createAttributes, 1.7f, 2.6f, false, false);
-	public static final EntityType<MiniBosses.ForgeKeeper> FORGE_KEEPER = monster("forge_keeper", MiniBosses.ForgeKeeper::new, MiniBosses.ForgeKeeper::createAttributes, 2.0f, 2.9f, true, false);
-	public static final EntityType<MiniBosses.StarWarden> STAR_WARDEN = monster("star_warden", MiniBosses.StarWarden::new, MiniBosses.StarWarden::createAttributes, 1.1f, 3.0f, false, false);
+	public static final EntityType<Colossus> AMETHYST_COLOSSUS = monster("amethyst_colossus", Colossus::new, Colossus::createAttributes, 2.4f, 4.6f, false, false);
+	public static final EntityType<MiniBosses.ForgottenKing> FORGOTTEN_KING = monster("forgotten_king", MiniBosses.ForgottenKing::new, MiniBosses.ForgottenKing::createAttributes, 1.5f, 4.5f, false, false);
+	public static final EntityType<MiniBosses.GoblinChieftain> GOBLIN_CHIEFTAIN = monster("goblin_chieftain", MiniBosses.GoblinChieftain::new, MiniBosses.GoblinChieftain::createAttributes, 1.4f, 3.8f, false, false);
+	public static final EntityType<MiniBosses.ForgeKeeper> FORGE_KEEPER = monster("forge_keeper", MiniBosses.ForgeKeeper::new, MiniBosses.ForgeKeeper::createAttributes, 1.6f, 4.2f, true, false);
+	public static final EntityType<MiniBosses.StarWarden> STAR_WARDEN = monster("star_warden", MiniBosses.StarWarden::new, MiniBosses.StarWarden::createAttributes, 1.5f, 4.4f, false, false);
 
 	private static final ResourceKey<EntityType<?>> SHARD_KEY = ResourceKey.create(Registries.ENTITY_TYPE, OverworldReborn.id("crystal_shard"));
 	public static final EntityType<CrystalShard> CRYSTAL_SHARD = Registry.register(BuiltInRegistries.ENTITY_TYPE, SHARD_KEY,

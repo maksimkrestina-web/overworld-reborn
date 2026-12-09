@@ -634,3 +634,15 @@ for code_, idx in (("ru_ru", 0), ("en_us", 1)):
     for k, v in EXTRA_LANG.items(): d[k] = v[idx]
     json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("data files:", n, "structures:", sorted(G["STRUCT"]))
+
+# ---------------------------------------------------------------- user-made assets win over generated ones
+import shutil as _sh
+_OV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "overrides")
+_n = 0
+for _root, _dirs, _files in os.walk(_OV):
+    for _f in _files:
+        _src = os.path.join(_root, _f)
+        _dst = os.path.join(RES, os.path.relpath(_src, _OV))
+        os.makedirs(os.path.dirname(_dst), exist_ok=True)
+        _sh.copy(_src, _dst); _n += 1
+print("user overrides:", _n)

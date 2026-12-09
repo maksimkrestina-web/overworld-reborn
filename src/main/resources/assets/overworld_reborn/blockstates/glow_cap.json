@@ -1,7 +1,7 @@
 {
- "variants": {
-  "": {
-   "model": "overworld_reborn:block/glow_cap"
+  "variants": {
+    "": {
+      "model": "overworld_reborn:block/glow_cap"
+    }
   }
- }
 }

@@ -1,6 +1,6 @@
 {
- "model": {
-  "type": "minecraft:model",
-  "model": "overworld_reborn:item/crystal_sprout"
- }
+  "model": {
+    "type": "minecraft:model",
+    "model": "overworld_reborn:item/crystal_sprout"
+  }
 }

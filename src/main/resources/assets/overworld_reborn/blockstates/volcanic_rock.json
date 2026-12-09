@@ -1,7 +1,7 @@
 {
- "variants": {
-  "": {
-   "model": "overworld_reborn:block/volcanic_rock"
+  "variants": {
+    "": {
+      "model": "overworld_reborn:block/volcanic_rock"
+    }
   }
- }
 }

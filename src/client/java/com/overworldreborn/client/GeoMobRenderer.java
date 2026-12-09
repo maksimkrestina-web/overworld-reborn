@@ -17,6 +17,7 @@ import software.bernie.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 public class GeoMobRenderer<T extends Mob & GeoAnimatable, R extends LivingEntityRenderState & GeoRenderState> extends GeoEntityRenderer<T, R> {
 	private static final DataTicket<Integer> VARIANT = DataTicket.create("overworld_reborn_variant", Integer.class);
 	private final int variants;
+	private final boolean boss;
 
 	public GeoMobRenderer(EntityRendererProvider.Context context, String name, float shadow) {
 		this(context, name, shadow, 1);
@@ -31,8 +32,14 @@ public class GeoMobRenderer<T extends Mob & GeoAnimatable, R extends LivingEntit
 			}
 		});
 		this.variants = variants;
+		this.boss = java.util.Set.of("forgotten_king", "goblin_chieftain", "forge_keeper", "star_warden").contains(name);
 		withRenderLayer(AutoGlowingGeoLayer::new);
 		this.shadowRadius = shadow;
+	}
+
+	@Override
+	protected float getDeathMaxRotation(GeoRenderState renderState) {
+		return this.boss ? 0f : super.getDeathMaxRotation(renderState);
 	}
 
 	@Override

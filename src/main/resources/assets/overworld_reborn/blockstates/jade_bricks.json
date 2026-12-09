@@ -1,7 +1,7 @@
 {
- "variants": {
-  "": {
-   "model": "overworld_reborn:block/jade_bricks"
+  "variants": {
+    "": {
+      "model": "overworld_reborn:block/jade_bricks"
+    }
   }
- }
 }

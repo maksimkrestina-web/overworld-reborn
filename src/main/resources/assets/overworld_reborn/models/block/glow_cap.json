@@ -1,6 +1,6 @@
 {
- "parent": "minecraft:block/cross",
- "textures": {
-  "cross": "overworld_reborn:block/glow_cap"
- }
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "overworld_reborn:block/glow_cap"
+  }
 }

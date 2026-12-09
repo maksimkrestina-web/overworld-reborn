@@ -1,7 +1,7 @@
 {
- "variants": {
-  "": {
-   "model": "overworld_reborn:block/ember_bloom"
+  "variants": {
+    "": {
+      "model": "overworld_reborn:block/ember_bloom"
+    }
   }
- }
 }

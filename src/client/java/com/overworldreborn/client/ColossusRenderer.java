@@ -41,7 +41,7 @@ public class ColossusRenderer<R extends LivingEntityRenderState & GeoRenderState
 	@Override
 	public void preRenderPass(RenderPassInfo<R> renderPassInfo, SubmitNodeCollector renderTasks) {
 		super.preRenderPass(renderPassInfo, renderTasks);
-		renderPassInfo.addBonePositionListener("beam_origin", (worldPos, modelPos, localPos) -> {
+		renderPassInfo.addBonePositionListener("muzzle_core", (worldPos, modelPos, localPos) -> {
 			if (worldPos != null) {
 				renderPassInfo.getGeckolibData(DataTickets.ANIMATABLE_MANAGER).setAnimatableData(HAND, worldPos);
 			}

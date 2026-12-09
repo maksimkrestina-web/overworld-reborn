@@ -1,6 +1,6 @@
 {
- "parent": "minecraft:block/cross",
- "textures": {
-  "cross": "overworld_reborn:block/crystal_sprout"
- }
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "overworld_reborn:block/crystal_sprout"
+  }
 }

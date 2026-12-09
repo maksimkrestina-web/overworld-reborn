@@ -44,6 +44,36 @@ public final class MiniBosses {
 			super(type, level, color);
 		}
 
+		/** Hand-made model: its name and how our actions map onto its animations. */
+		protected abstract String model();
+
+		protected abstract java.util.Map<String, String> anims();
+
+		protected boolean orbit() {
+			return false;
+		}
+
+		@Override
+		public void registerControllers(software.bernie.geckolib.animatable.manager.AnimatableManager.ControllerRegistrar controllers) {
+			BossAnims.register(this, controllers, this.model(), this.anims(), this.orbit());
+		}
+
+		@Override
+		protected void onStagger(ServerLevel level) {
+			super.onStagger(level);
+			this.triggerAnim("action", "stagger");
+		}
+
+		/** Let the death animation play out before the body disappears. */
+		@Override
+		protected void tickDeath() {
+			++this.deathTime;
+			if (this.deathTime >= 70 && !this.level().isClientSide() && !this.isRemoved()) {
+				this.level().broadcastEntityEvent(this, (byte) 60);
+				this.remove(Entity.RemovalReason.KILLED);
+			}
+		}
+
 		protected void later(int ticks, Consumer<ServerLevel> task) {
 			this.scheduled.add(new Object[] {this.tickCount + ticks, task});
 		}
@@ -99,6 +129,21 @@ public final class MiniBosses {
 	public static class ForgottenKing extends Guardian {
 		private final List<UUID> guards = new ArrayList<>();
 		private int guardTimer;
+
+		@Override
+		protected String model() {
+			return "forgotten_king";
+		}
+
+		@Override
+		protected java.util.Map<String, String> anims() {
+			return java.util.Map.of("attack", "attack_sweep", "cast", "shoot_projectiles", "slam", "attack_slam", "roar", "roar", "leap", "dash_windup", "volley", "ghost_volley", "stagger", "stagger");
+		}
+
+		@Override
+		protected boolean orbit() {
+			return true;
+		}
 
 		public ForgottenKing(EntityType<? extends Monster> type, Level level) {
 			super(type, level, BossEvent.BossBarColor.PURPLE);
@@ -260,6 +305,16 @@ public final class MiniBosses {
 		private int spinTicks;
 		private int stunned;
 
+		@Override
+		protected String model() {
+			return "goblin_chieftain";
+		}
+
+		@Override
+		protected java.util.Map<String, String> anims() {
+			return java.util.Map.of("attack", "attack_swing", "cast", "throw_axes", "slam", "attack_slam", "roar", "war_cry", "leap", "dash_windup", "spin", "attack_spin", "stagger", "stagger");
+		}
+
 		public GoblinChieftain(EntityType<? extends Monster> type, Level level) {
 			super(type, level, BossEvent.BossBarColor.GREEN);
 		}
@@ -307,6 +362,7 @@ public final class MiniBosses {
 			a.add(Ability.of(100, 0, 4.5, slam(4, 10, 1.2, ParticleTypes.CAMPFIRE_COSY_SMOKE, MobEffects.SLOWNESS)).anim(ACTION_SLAM));
 			a.add(Ability.of(220, 0, 10, (self, t, level) -> {                                   // berserk spin
 				this.spinTicks = 60;
+				this.triggerAnim("action", "spin");
 				this.say(level, "chief.spin", ChatFormatting.RED);
 				return true;
 			}).anim(ACTION_SLAM).enragedOnly());
@@ -335,6 +391,7 @@ public final class MiniBosses {
 				if (this.horizontalCollision && this.chargeTicks > 0) {                            // smashed into a wall: stunned
 					this.chargeTicks = 0;
 					this.stunned = 80;
+					this.triggerAnim("action", "stagger");
 					this.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 10));
 					fx(level, ParticleTypes.EXPLOSION, this.getX(), this.getY() + 1.5, this.getZ(), 2, 0.4, 0.4, 0.4, 0);
 					sound(level, this, SoundEvents.ANVIL_LAND, 1.5f, 0.5f);
@@ -399,6 +456,16 @@ public final class MiniBosses {
 	public static class ForgeKeeper extends Guardian {
 		private int heat;
 		private int venting;
+
+		@Override
+		protected String model() {
+			return "forge_keeper";
+		}
+
+		@Override
+		protected java.util.Map<String, String> anims() {
+			return java.util.Map.of("attack", "attack_smash", "cast", "shoot_fireball", "slam", "attack_slam", "roar", "war_cry", "leap", "dash_windup", "overheat", "overheat", "stagger", "stagger");
+		}
 
 		public ForgeKeeper(EntityType<? extends Monster> type, Level level) {
 			super(type, level, BossEvent.BossBarColor.YELLOW);
@@ -476,6 +543,7 @@ public final class MiniBosses {
 			} else if (++this.heat >= (this.isEnragedState() ? 300 : 420)) {
 				this.heat = 0;
 				this.venting = 90;
+				this.triggerAnim("action", "overheat");
 				this.pendingAbility = -1;
 				this.say(level, "keeper.vent", ChatFormatting.GOLD);
 			}
@@ -513,6 +581,21 @@ public final class MiniBosses {
 	public static class StarWarden extends Guardian {
 		private boolean illusion;
 		private int lifetime;
+
+		@Override
+		protected String model() {
+			return "star_warden";
+		}
+
+		@Override
+		protected java.util.Map<String, String> anims() {
+			return java.util.Map.of("attack", "attack_slash", "cast", "star_volley", "slam", "attack_slam", "roar", "starfall", "leap", "dash_windup", "stagger", "stagger");
+		}
+
+		@Override
+		protected boolean orbit() {
+			return true;
+		}
 
 		public StarWarden(EntityType<? extends Monster> type, Level level) {
 			super(type, level, BossEvent.BossBarColor.BLUE);

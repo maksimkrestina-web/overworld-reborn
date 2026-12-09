@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/bow",
+  "textures": {
+    "layer0": "overworld_reborn:item/forest_hunter_bow"
+  }
+}

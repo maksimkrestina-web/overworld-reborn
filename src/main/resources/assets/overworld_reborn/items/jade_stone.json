@@ -1,6 +1,6 @@
 {
- "model": {
-  "type": "minecraft:model",
-  "model": "overworld_reborn:block/jade_stone"
- }
+  "model": {
+    "type": "minecraft:model",
+    "model": "overworld_reborn:block/jade_stone"
+  }
 }

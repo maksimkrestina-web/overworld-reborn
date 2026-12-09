@@ -1,6 +1,6 @@
 {
- "parent": "minecraft:block/cross",
- "textures": {
-  "cross": "overworld_reborn:block/ember_bloom"
- }
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "overworld_reborn:block/ember_bloom"
+  }
 }

@@ -280,7 +280,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				this.triggerAnim("main", "charge");
 				this.playSound(ModSounds.ROAR, 3.0f, 1.4f);
 			}
-			case SHATTER -> this.triggerAnim("main", "stomp");
+			case SHATTER -> this.triggerAnim("main", "combo");
 			case PHASE -> {
 				this.triggerAnim("main", "phase");
 				this.playSound(ModSounds.BEAM_CHARGE, 4.0f, 0.6f);
@@ -701,31 +701,45 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	// ------------------------------------------------------------ GeckoLib
 	@Override
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		String m = "amethyst_colossus";
+		RawAnimation idle = RawAnimation.begin().thenLoop(BossAnims.a(m, "idle"));
+		RawAnimation walk = RawAnimation.begin().thenLoop(BossAnims.a(m, "walk"));
+		RawAnimation run = RawAnimation.begin().thenLoop(BossAnims.a(m, "run"));
+		RawAnimation death = RawAnimation.begin().thenPlayAndHold(BossAnims.a(m, "death"));
+		RawAnimation dash = RawAnimation.begin().thenPlay(BossAnims.a(m, "dash_windup")).thenPlay(BossAnims.a(m, "dash"))
+				.thenPlay(BossAnims.a(m, "dash")).thenPlay(BossAnims.a(m, "dash_end"));
+		RawAnimation orbitIdle = RawAnimation.begin().thenLoop(BossAnims.a(m, "orbit_idle"));
+		RawAnimation orbitFast = RawAnimation.begin().thenLoop(BossAnims.a(m, "orbit_fast"));
 		controllers.add(new AnimationController<Colossus>("main", 6, test -> {
-					if (this.isDeadOrDying()) return test.setAndContinue(DEATH);
-					return test.setAndContinue(this.entityData.get(WALKING) ? WALK : IDLE);
-				})
-						.triggerableAnim("sweep", RawAnimation.begin().thenPlay("attack.sweep"))
-						.triggerableAnim("stomp", RawAnimation.begin().thenPlay("attack.stomp"))
-						.triggerableAnim("slam", RawAnimation.begin().thenPlay("attack.slam"))
-						.triggerableAnim("barrage", RawAnimation.begin().thenPlay("attack.barrage"))
-						.triggerableAnim("fan", RawAnimation.begin().thenPlay("attack.fan"))
-						.triggerableAnim("beam", RawAnimation.begin().thenPlay("attack.beam_charge").thenLoop("attack.beam_loop"))
-						.triggerableAnim("dash", RawAnimation.begin().thenPlay("move.dash"))
-						.triggerableAnim("roar", RawAnimation.begin().thenPlay("misc.roar"))
-						.triggerableAnim("stagger", RawAnimation.begin().thenPlay("misc.stagger"))
-						.triggerableAnim("charge", RawAnimation.begin().thenPlay("attack.charge"))
-						.triggerableAnim("phase", RawAnimation.begin().thenPlay("misc.phase_transition")),
-				// legs step whenever the body actually moves (also while attacking), speed matched to ground speed
-				new AnimationController<Colossus>("legs", 4, test -> {
-					if (this.isDeadOrDying()) return PlayState.STOP;
+					if (this.isDeadOrDying()) return test.setAndContinue(death);
 					double v = this.clientSpeed();
-					if (v < 0.015 && !this.entityData.get(WALKING)) return PlayState.STOP;
-					test.setControllerSpeed((float) Mth.clamp(v / 0.1, 0.8, 2.2));
-					return test.setAndContinue(LEGS);
-				}),
+					if (v > 0.22) {
+						test.setControllerSpeed((float) Mth.clamp(v / 0.3, 0.8, 1.6));
+						return test.setAndContinue(run);
+					}
+					if (v > 0.015 || this.entityData.get(WALKING)) {
+						test.setControllerSpeed((float) Mth.clamp(v / 0.12, 0.7, 1.8));
+						return test.setAndContinue(walk);
+					}
+					test.setControllerSpeed(1.0f);
+					return test.setAndContinue(idle);
+				})
+						.triggerableAnim("sweep", RawAnimation.begin().thenPlay(BossAnims.a(m, "attack_hook_r")))
+						.triggerableAnim("stomp", RawAnimation.begin().thenPlay(BossAnims.a(m, "attack_stomp")))
+						.triggerableAnim("slam", RawAnimation.begin().thenPlay(BossAnims.a(m, "attack_slam")))
+						.triggerableAnim("barrage", RawAnimation.begin().thenPlay(BossAnims.a(m, "shard_volley")))
+						.triggerableAnim("fan", RawAnimation.begin().thenPlay(BossAnims.a(m, "shoot_projectiles")))
+						.triggerableAnim("beam", RawAnimation.begin().thenPlay(BossAnims.a(m, "laser")))
+						.triggerableAnim("dash", dash)
+						.triggerableAnim("roar", RawAnimation.begin().thenPlay(BossAnims.a(m, "roar")))
+						.triggerableAnim("stagger", RawAnimation.begin().thenPlay(BossAnims.a(m, "stagger")))
+						.triggerableAnim("charge", dash)
+						.triggerableAnim("phase", RawAnimation.begin().thenPlay(BossAnims.a(m, "stagger")).thenPlay(BossAnims.a(m, "roar")))
+						.triggerableAnim("combo", RawAnimation.begin().thenPlay(BossAnims.a(m, "attack_combo"))),
+				new AnimationController<Colossus>("orbit", 10, test -> this.isDeadOrDying() ? PlayState.STOP
+						: test.setAndContinue(this.entityData.get(BEAM) != 0 ? orbitFast : orbitIdle)),
 				new AnimationController<Colossus>("hurt", 0, test -> PlayState.STOP)
-						.triggerableAnim("hurt", RawAnimation.begin().thenPlay("misc.hurt")));
+						.triggerableAnim("hurt", RawAnimation.begin().thenPlay(BossAnims.a(m, "hurt"))));
 	}
 
 	private double smoothedSpeed;

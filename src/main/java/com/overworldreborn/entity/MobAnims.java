@@ -32,6 +32,7 @@ public final class MobAnims {
 						.triggerableAnim("attack", RawAnimation.begin().thenPlay("attack.melee"))
 						.triggerableAnim("cast", RawAnimation.begin().thenPlay("attack.cast"))
 						.triggerableAnim("slam", RawAnimation.begin().thenPlay("attack.slam"))
+						.triggerableAnim("leap", RawAnimation.begin().thenPlay("attack.slam"))
 						.triggerableAnim("roar", RawAnimation.begin().thenPlay("attack.roar")),
 				new AnimationController<T>("hurt", 0, test -> PlayState.STOP)
 						.triggerableAnim("hurt", RawAnimation.begin().thenPlay("misc.hurt")));

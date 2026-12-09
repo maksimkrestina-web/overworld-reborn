@@ -104,7 +104,8 @@ public abstract class RebornMonster extends Monster implements GeoEntity {
 		this.actionTicks = ticks;
 		switch (action) {
 			case ACTION_CAST -> this.triggerAnim("action", "cast");
-			case ACTION_SLAM, ACTION_LEAP -> this.triggerAnim("action", "slam");
+			case ACTION_SLAM -> this.triggerAnim("action", "slam");
+			case ACTION_LEAP -> this.triggerAnim("action", "leap");
 			case ACTION_ROAR -> this.triggerAnim("action", "roar");
 			default -> {
 			}
