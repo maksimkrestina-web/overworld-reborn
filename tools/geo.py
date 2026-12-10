@@ -5,7 +5,7 @@ from PIL import Image
 import models
 from models import Model, faces, hexc
 
-OUT = "/home/claude/mod/src/main/resources/assets/overworld_reborn"
+from paths import ASSETS as OUT
 
 
 class Geo:

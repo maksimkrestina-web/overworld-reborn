@@ -1,5 +1,5 @@
 """Entity model specs (cubes + animations) and procedural textures painted onto their UV layout."""
-import json, math, random
+import json, math, random, zlib
 from PIL import Image
 
 PI = math.pi
@@ -72,7 +72,7 @@ class Model:
     def paint(self, seed=0, recolor=None):
         W, H = self.tex
         img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        rnd = random.Random(hash(self.name) % 10000 + seed)
+        rnd = random.Random(zlib.crc32(self.name.encode()) % 10000 + seed)  # not hash(): str hashes change every run
         for p in self.parts:
             for c in p["cubes"]:
                 paint_cube(img, c, rnd, recolor)

@@ -1,5 +1,6 @@
 import sys, math
-sys.path.insert(0, "/home/claude/mod/tools")
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")

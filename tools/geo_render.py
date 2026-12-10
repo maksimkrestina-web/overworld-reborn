@@ -4,7 +4,9 @@ import json, math, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-ROOT = "/home/claude/mod/src/main/resources/assets/overworld_reborn"
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import ASSETS as ROOT
 
 
 def rmat(rx, ry, rz):

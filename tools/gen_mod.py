@@ -13,17 +13,11 @@ import armor as armor_painter
 import models
 from PIL import Image
 
-ROOT = "/home/claude/mod"
-RES = f"{ROOT}/src/main/resources"
-ASSETS = f"{RES}/assets/overworld_reborn"
-JAVA = f"{ROOT}/src/main/java/com/overworldreborn"
-CJAVA = f"{ROOT}/src/client/java/com/overworldreborn/client"
+from paths import RES, ASSETS, JAVA, CJAVA, clean_generated, apply_overrides, need_vanilla
 
-for d in ("textures/item", "textures/entity", "models/item", "items", "reborn_models", "lang", "equipment"):
-    p = f"{ASSETS}/{d}"
-    if os.path.exists(p):
-        shutil.rmtree(p)
-    os.makedirs(p)
+need_vanilla()
+clean_generated([os.path.join(ASSETS, d) for d in
+                 ("textures/item", "textures/entity", "models/item", "items", "reborn_models", "lang", "equipment")])
 
 
 def wjson(path, obj):
@@ -294,6 +288,11 @@ public final class ModBlocksClient {
 	}
 }
 """)
+# keys owned by worldgen.py (signs, structures, potions, ...), saved there so this script alone keeps them
+_wl = os.path.join(os.path.dirname(os.path.abspath(__file__)), "worldgen_lang.json")
+if os.path.exists(_wl):
+    for k, (ru, en) in json.load(open(_wl, encoding="utf-8")).items():
+        lang["ru_ru"][k] = ru; lang["en_us"][k] = en
 for code, d in lang.items():
     wjson(f"{ASSETS}/lang/{code}.json", d)
 
@@ -506,4 +505,5 @@ with open(f"{CJAVA}/ClientRegistry.java", "w") as f:
 shutil.copy(os.path.join(os.path.dirname(__file__), "sounds.json"), f"{ASSETS}/sounds.json")
 import geo
 geo.colossus(); geo.shard(); geo.write_animations(); geo_mobs.build_all()
+apply_overrides()
 print("items:", len(ITEMS), "entities:", len(ENTITIES), "lang keys:", len(lang["en_us"]))
