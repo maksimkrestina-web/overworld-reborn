@@ -22,12 +22,32 @@ jobs:
         run: gradle build --stacktrace 2>&1 | tee build.log
       - name: check result
         run: test -n "$(ls build/libs/*.jar 2>/dev/null | grep -v sources)"
+      - name: worldgen test (dedicated server, ~2500 chunks)
+        timeout-minutes: 35
+        run: |
+          set -o pipefail
+          gradle runWorldgenTest --stacktrace 2>&1 | tee worldgen-test.log
+      - name: worldgen test summary
+        if: always()
+        run: |
+          f=build/worldgentest/worldgen-test-result.txt
+          if [ -f "$f" ]; then
+            { echo '## Worldgen test'; echo '```'; head -c 60000 "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '## Worldgen test: no result file (server did not start or test did not run)' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: upload log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-log
-          path: build.log
+          path: |
+            build.log
+            worldgen-test.log
+            build/worldgentest/worldgen-test-result.txt
+            build/worldgentest/logs/
+            build/worldgentest/crash-reports/
+          if-no-files-found: ignore
       - name: publish jar
         if: success() && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
