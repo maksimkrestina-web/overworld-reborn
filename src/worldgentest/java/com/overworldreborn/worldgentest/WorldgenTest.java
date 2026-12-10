@@ -42,7 +42,7 @@ import java.util.regex.Pattern;
  *   owr.worldgentest.regionsPerSide  regions along each axis (default 5, so 25 regions)
  *   owr.worldgentest.regionChunks    region side length in chunks (default 10, so 100 chunks each)
  *   owr.worldgentest.spacing         distance between region centres in blocks (default 4000)
- *   owr.worldgentest.maxMinutes      give up and fail after this long (default 25)
+ *   owr.worldgentest.maxMinutes      give up and fail after this long (default 15)
  *   owr.worldgentest.ignore          regexes, separated by "||", for log messages that should not fail the test
  */
 public class WorldgenTest implements ModInitializer {
@@ -56,7 +56,7 @@ public class WorldgenTest implements ModInitializer {
 	private final int regionsPerSide = Integer.getInteger("owr.worldgentest.regionsPerSide", 5);
 	private final int regionChunks = Integer.getInteger("owr.worldgentest.regionChunks", 10);
 	private final int spacing = Integer.getInteger("owr.worldgentest.spacing", 4000);
-	private final long maxMillis = Integer.getInteger("owr.worldgentest.maxMinutes", 25) * 60_000L;
+	private final long maxMillis = Integer.getInteger("owr.worldgentest.maxMinutes", 15) * 60_000L;
 	private final List<Pattern> ignored = new ArrayList<>();
 
 	private final List<String> errors = Collections.synchronizedList(new ArrayList<>());
@@ -65,9 +65,9 @@ public class WorldgenTest implements ModInitializer {
 
 	private int[] queueX;
 	private int[] queueZ;
-	private int next;
+	private volatile int next;
 	private boolean running;
-	private boolean finished;
+	private volatile boolean finished;
 	private long startedAt;
 
 	@Override
@@ -89,6 +89,7 @@ public class WorldgenTest implements ModInitializer {
 					queueX.length, regionsPerSide * regionsPerSide, server.overworld().getSeed());
 			startedAt = System.currentTimeMillis();
 			running = true;
+			startWallClockWatchdog();
 		});
 		ServerTickEvents.END_SERVER_TICK.register(this::tick);
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
@@ -151,9 +152,39 @@ public class WorldgenTest implements ModInitializer {
 		if (next >= queueX.length) finish(server, "done");
 	}
 
+	/**
+	 * The tick-based timeout above only works while the server ticks. If the server thread hangs
+	 * (deadlock, paused server, endless generation), this thread fails the test on wall-clock time.
+	 */
+	private void startWallClockWatchdog() {
+		Thread watchdog = new Thread(() -> {
+			try {
+				Thread.sleep(maxMillis + 120_000);
+			} catch (InterruptedException e) {
+				return;
+			}
+			synchronized (this) {
+				if (finished) return;
+				finished = true;
+			}
+			String out = "FAIL\nreason: hang (server thread stopped making progress)\nchunks generated: "
+					+ next + "/" + queueX.length + "\n";
+			try {
+				Files.writeString(RESULT_FILE, out, StandardCharsets.UTF_8);
+			} catch (IOException ignored) {
+			}
+			LOGGER.info("[worldgen-test] FAIL: hang after {} chunks, killing the server", next);
+			Runtime.getRuntime().halt(1);
+		}, "worldgen-test-watchdog");
+		watchdog.setDaemon(true);
+		watchdog.start();
+	}
+
 	private void finish(MinecraftServer server, String reason) {
-		if (finished) return;
-		finished = true;
+		synchronized (this) {
+			if (finished) return;
+			finished = true;
+		}
 		running = false;
 		boolean pass = errorCount.get() == 0 && next >= queueX.length;
 		long seconds = (System.currentTimeMillis() - startedAt) / 1000;

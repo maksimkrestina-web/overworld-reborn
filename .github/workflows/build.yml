@@ -23,7 +23,7 @@ jobs:
       - name: check result
         run: test -n "$(ls build/libs/*.jar 2>/dev/null | grep -v sources)"
       - name: worldgen test (dedicated server, ~2500 chunks)
-        timeout-minutes: 35
+        timeout-minutes: 25
         run: |
           set -o pipefail
           gradle runWorldgenTest --stacktrace 2>&1 | tee worldgen-test.log

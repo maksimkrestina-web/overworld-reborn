@@ -116,8 +116,8 @@
    "middle_layer": 3.6,
    "outer_layer": 4.6
   },
-  "max_gen_offset": 16,
-  "min_gen_offset": -16,
+  "max_gen_offset": 15,
+  "min_gen_offset": -15,
   "noise_multiplier": 0.05,
   "outer_wall_distance": {
    "type": "minecraft:uniform",
