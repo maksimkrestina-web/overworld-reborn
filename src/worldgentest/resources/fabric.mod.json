@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "overworld_reborn_worldgentest",
+  "version": "1.0.0",
+  "name": "Overworld Reborn worldgen test",
+  "description": "Dev-only: generates chunks on a dedicated server and fails on errors. Not shipped in the jar.",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["com.overworldreborn.worldgentest.WorldgenTest"]
+  },
+  "depends": {
+    "overworld_reborn": "*",
+    "fabric-api": "*"
+  }
+}
