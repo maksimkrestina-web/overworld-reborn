@@ -602,11 +602,6 @@ for piece, pat in (("helmet", ["SKS", "SHS"]), ("chestplate", ["SKS", "SHS", "SS
                    ("boots", ["SKS", "SHS"])):
     shaped(f"colossus_{piece}", pat, {"S": f"{NS}:crystal_shard", "K": f"{NS}:colossus_core", "H": f"minecraft:diamond_{piece}"},
            f"{NS}:colossus_{piece}")
-put(f"data/{NS}/recipe/guide_book.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
-    "ingredients": ["minecraft:book", "minecraft:amethyst_shard"],
-    "result": {"id": "minecraft:written_book", "count": 1, "components": {"minecraft:written_book_content": {
-        "title": "Overworld Reborn", "author": "Overworld Reborn", "generation": 0, "resolved": True,
-        "pages": [{"translate": f"guide.overworld_reborn.p{i}"} for i in range(1, 11)]}}}})
 shaped("meteor_pickaxe", ["CDC", " S ", " S "], {"C": f"{NS}:crystal_shard", "D": "minecraft:diamond", "S": "minecraft:stick"}, f"{NS}:meteor_pickaxe")
 shaped("star_blade", ["C", "D", "S"], {"C": f"{NS}:crystal_shard", "D": "minecraft:diamond_sword", "S": "minecraft:echo_shard"}, f"{NS}:star_blade")
 shaped("constellation_helm", ["CCC", "CHC"], {"C": f"{NS}:crystal_shard", "H": "minecraft:diamond_helmet"}, f"{NS}:constellation_helm")
@@ -648,3 +643,7 @@ for _root, _dirs, _files in os.walk(_OV):
         os.makedirs(os.path.dirname(_dst), exist_ok=True)
         _sh.copy(_src, _dst); _n += 1
 print("user overrides:", _n)
+
+# the in-game lexicon (needs the final lang files and recipes)
+import lexicon
+lexicon.run()

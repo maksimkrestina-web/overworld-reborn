@@ -1,43 +1,48 @@
 package com.overworldreborn.registry;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import com.overworldreborn.OverworldReborn;
 import com.overworldreborn.entity.CrystalShard;
+import com.overworldreborn.item.LexiconItem;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.Filterable;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.Potions;
-import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.phys.Vec3;
 
-/** Gameplay glue: guide book, Colossus armour set bonus, custom potions. */
+/** Gameplay glue: the lexicon, Colossus armour set bonus, custom potions. */
 public final class ModFeatures {
 	private ModFeatures() {
 	}
 
-	public static final int GUIDE_PAGES = 10;
-	private static final String GUIDE_TAG = "overworld_reborn.got_guide";
+	private static final String GUIDE_TAG = "overworld_reborn.got_lexicon";
+
+	public static Item LEXICON;
 
 	public static Holder<Potion> CRYSTAL_SKIN;
 	public static Holder<Potion> LONG_CRYSTAL_SKIN;
@@ -49,14 +54,15 @@ public final class ModFeatures {
 	}
 
 	public static ItemStack guideBook() {
-		ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-		List<Filterable<Component>> pages = new ArrayList<>();
-		for (int i = 1; i <= GUIDE_PAGES; i++) {
-			pages.add(Filterable.passThrough(Component.translatable("guide.overworld_reborn.p" + i)));
-		}
-		book.set(DataComponents.WRITTEN_BOOK_CONTENT,
-				new WrittenBookContent(Filterable.passThrough("Overworld Reborn"), "Overworld Reborn", 0, pages, true));
-		return book;
+		return new ItemStack(LEXICON);
+	}
+
+	private static Item lexicon() {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, OverworldReborn.id("lexicon"));
+		Item.Properties properties = new Item.Properties().setId(key).stacksTo(1).rarity(Rarity.UNCOMMON)
+				.component(DataComponents.LORE, new ItemLore(List.of(
+						Component.translatable("item.overworld_reborn.lexicon.hint").withStyle(ChatFormatting.GRAY))));
+		return Registry.register(BuiltInRegistries.ITEM, key, new LexiconItem(properties));
 	}
 
 	public static boolean colossusSet(LivingEntity e) {
@@ -67,6 +73,9 @@ public final class ModFeatures {
 	}
 
 	public static void init() {
+		LEXICON = lexicon();
+		ModItems.ALL.add(0, LEXICON);
+
 		CRYSTAL_SKIN = potion("crystal_skin", new MobEffectInstance(MobEffects.RESISTANCE, 3600, 0));
 		LONG_CRYSTAL_SKIN = potion("long_crystal_skin", new MobEffectInstance(MobEffects.RESISTANCE, 9600, 0));
 		SALAMANDER = potion("salamander", new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 3600, 0), new MobEffectInstance(MobEffects.STRENGTH, 1800, 0));
@@ -79,7 +88,7 @@ public final class ModFeatures {
 			builder.addMix(SALAMANDER, Items.REDSTONE, LONG_SALAMANDER);
 		});
 
-		// first join: hand out the guide book once
+		// first join: hand out the lexicon once
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			ServerPlayer p = handler.getPlayer();
 			if (p.getTags().contains(GUIDE_TAG)) return;

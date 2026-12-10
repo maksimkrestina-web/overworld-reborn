@@ -1,0 +1,1943 @@
+{
+ "title": "Лексикон Возрождения",
+ "welcome": "Всё о новом Верхнем мире: земли, народы, чудовища и сокровища.",
+ "ui": {
+  "back": "Назад",
+  "home": "Содержание",
+  "prev": "Предыдущая страница",
+  "next": "Следующая страница",
+  "mark": "Поставить закладку",
+  "unmark": "Убрать закладку"
+ },
+ "categories": [
+  {
+   "id": "start",
+   "name": "Начало пути",
+   "icon": "overworld_reborn:lexicon",
+   "desc": "С чего начать и куда идти дальше.",
+   "entries": [
+    {
+     "id": "about",
+     "name": "О лексиконе",
+     "icon": "overworld_reborn:lexicon",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Эта книга выдаётся каждому при первом входе в мир.\n\nВыбирайте раздел, потом статью. Стрелки внизу листают страницы, «Назад» возвращает.\n\nНаведите на предмет, чтобы увидеть его название и свойства."
+      },
+      {
+       "t": "text",
+       "text": "Флажок у верхнего края ставит закладку на статью. Закладки висят справа от книги.\n\nКнига открывается там, где вы её закрыли.\n\nПотеряли лексикон? Соберите новый."
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:lexicon",
+       "count": 1,
+       "grid": [
+        "minecraft:book",
+        "minecraft:amethyst_shard",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "first_steps",
+     "name": "Первые шаги",
+     "icon": "minecraft:compass",
+     "pages": [
+      {
+       "t": "text",
+       "text": "1. Найдите Великий лес и деревню зверолюдей. Там торгуют и продают карты подземелий.\n\n2. Добывайте кристальные осколки в Кристальных пустошах.\n\n3. Соберите снаряжение получше и идите в подземелья."
+      }
+     ]
+    },
+    {
+     "id": "path",
+     "name": "Путь к Колоссу",
+     "icon": "overworld_reborn:resonant_prism",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Главная цель мира — Аметистовый Колосс.\n\nЧтобы его пробудить, нужна Резонансная призма. Для неё добудьте четыре печати из четырёх подземелий."
+      },
+      {
+       "t": "items",
+       "title": "Четыре печати",
+       "items": [
+        "overworld_reborn:star_seal",
+        "overworld_reborn:crypt_seal",
+        "overworld_reborn:forge_seal",
+        "overworld_reborn:forest_seal"
+       ],
+       "text": "Печать всегда лежит в хранилище своего подземелья."
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:resonant_prism",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:star_seal",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crypt_seal",
+        "overworld_reborn:crystal_shard",
+        "minecraft:amethyst_block",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:forge_seal",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:forest_seal"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "С призмой идите на арену в Кристальных пустошах и используйте её на магнетите в центре."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biomes",
+   "name": "Биомы",
+   "icon": "minecraft:grass_block",
+   "desc": "Восемь новых земель Верхнего мира.",
+   "entries": [
+    {
+     "id": "crystal_wastes",
+     "name": "Кристальные пустоши",
+     "icon": "minecraft:amethyst_cluster",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Равнины, поросшие аметистом. Здесь стоит арена Колосса.",
+       "icon": "minecraft:amethyst_cluster"
+      },
+      {
+       "t": "text",
+       "text": "§lОпасность§r\nКристальный ползун\n\n§lЗверь§r\nКристальный жук\n\n§lЧто найти§r\nАрена Колосса, обсерватория, кристальные жеоды."
+      }
+     ]
+    },
+    {
+     "id": "great_forest",
+     "name": "Великий лес",
+     "icon": "minecraft:oak_sapling",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Огромный древний лес, дом зверолюдей.",
+       "icon": "minecraft:oak_sapling"
+      },
+      {
+       "t": "text",
+       "text": "§lОпасность§r\nЛесной гоблин\n\n§lЗверь§r\nЛесной олень\n\n§lЧто найти§r\nДеревня зверолюдей, Святилище корней, великое древо."
+      }
+     ]
+    },
+    {
+     "id": "volcanic_crags",
+     "name": "Вулканические разломы",
+     "icon": "overworld_reborn:volcanic_rock",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Чёрные скалы, пепел и лава.",
+       "icon": "overworld_reborn:volcanic_rock"
+      },
+      {
+       "t": "text",
+       "text": "§lОпасность§r\nМагмовая саламандра\n\n§lЗверь§r\nПепельный кабан\n\n§lЧто найти§r\nПламенная кузня, пепельные ямы."
+      }
+     ]
+    },
+    {
+     "id": "frost_fangs",
+     "name": "Морозные клыки",
+     "icon": "minecraft:blue_ice",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Ледяные пики, острые как клыки.",
+       "icon": "minecraft:blue_ice"
+      },
+      {
+       "t": "text",
+       "text": "§lОпасность§r\nСнежный тролль\n\n§lЗверь§r\nСнежный заяц\n\n§lЧто найти§r\nОбсерватория, морозные святилища."
+      }
+     ]
+    },
+    {
+     "id": "desert_oasis",
+     "name": "Пустынный оазис",
+     "icon": "minecraft:cactus",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Зелёные оазисы среди песков.",
+       "icon": "minecraft:cactus"
+      },
+      {
+       "t": "text",
+       "text": "§lОпасность§r\nПустынный скорпион\n\n§lЗверь§r\nФенек\n\n§lЧто найти§r\nЛагеря странников."
+      }
+     ]
+    },
+    {
+     "id": "glowing_marsh",
+     "name": "Мерцающие топи",
+     "icon": "overworld_reborn:glow_cap",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Топи, где по ночам светятся грибы.",
+       "icon": "overworld_reborn:glow_cap"
+      },
+      {
+       "t": "text",
+       "text": "§lОпасность§r\nБолотный топляк\n\n§lЗверь§r\nКапибара\n\n§lЧто найти§r\nЗабытый некрополь, ведьмины круги, полые брёвна."
+      }
+     ]
+    },
+    {
+     "id": "crimson_grove",
+     "name": "Багряная роща",
+     "icon": "minecraft:carved_pumpkin",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Осенняя роща тыкв и туманов. Хэллоуин круглый год.",
+       "icon": "minecraft:carved_pumpkin"
+      },
+      {
+       "t": "text",
+       "text": "§lОпасность§r\nПугало\n\n§lЗверь§r\nЛесной олень\n\n§lЧто найти§r\nЗабытый некрополь, каменные круги, лагеря."
+      }
+     ]
+    },
+    {
+     "id": "jade_cliffs",
+     "name": "Нефритовые утёсы",
+     "icon": "overworld_reborn:jade_stone",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Высокие нефритовые утёсы и водопады.",
+       "icon": "overworld_reborn:jade_stone"
+      },
+      {
+       "t": "text",
+       "text": "§lОпасность§r\nНефритовый богомол\n\n§lЗверь§r\nКрасная панда\n\n§lЧто найти§r\nОбсерватория, каменные круги, лагеря."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beastfolk",
+   "name": "Зверолюди",
+   "icon": "minecraft:emerald",
+   "desc": "Мирный народ Великого леса.",
+   "entries": [
+    {
+     "id": "village",
+     "name": "Народ и деревни",
+     "icon": "minecraft:campfire",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Зверолюди живут деревнями в Великом лесу: жители, воины и дети.\n\nОни нейтральны. Воины нападают на чудовищ и на тех, кто их тронет.\n\nВоин: 40 здоровья, 7 урона."
+      }
+     ]
+    },
+    {
+     "id": "trade",
+     "name": "Торговля",
+     "icon": "minecraft:emerald",
+     "pages": [
+      {
+       "t": "items",
+       "title": "Покупают",
+       "items": [
+        "minecraft:bone",
+        "minecraft:leather",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:glow_cap",
+        "overworld_reborn:ember_bloom"
+       ],
+       "text": "Платят изумрудами за дары дикой природы."
+      },
+      {
+       "t": "items",
+       "title": "Продают",
+       "items": [
+        "minecraft:arrow",
+        "minecraft:cooked_porkchop",
+        "overworld_reborn:crystal_shard",
+        "minecraft:honey_bottle",
+        "overworld_reborn:wolf_fang_charm",
+        "overworld_reborn:beastfolk_cloak",
+        "overworld_reborn:forest_hunter_bow",
+        "overworld_reborn:lexicon"
+       ],
+       "text": "Оберег — 12, плащ — 18, лук — 24 изумруда."
+      }
+     ]
+    },
+    {
+     "id": "maps",
+     "name": "Карты подземелий",
+     "icon": "minecraft:filled_map",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Торговец предлагает карты двух из четырёх подземелий.\n\nЦена: 8 или 12 изумрудов и компас.\n\nНет нужной карты? Поищите другого торговца."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "name": "Звери",
+   "icon": "minecraft:apple",
+   "desc": "Мирные звери. Их можно приманивать и разводить.",
+   "entries": [
+    {
+     "id": "forest_deer",
+     "name": "Лесной олень",
+     "icon": "minecraft:apple",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 14\nГде живёт: Великий лес, Багряная роща",
+       "icon": "overworld_reborn:forest_deer_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Любимая еда",
+       "items": [
+        "minecraft:apple"
+       ],
+       "text": "Приманивает и позволяет разводить."
+      }
+     ]
+    },
+    {
+     "id": "crystal_beetle",
+     "name": "Кристальный жук",
+     "icon": "minecraft:amethyst_shard",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 10\nГде живёт: Кристальные пустоши",
+       "icon": "overworld_reborn:crystal_beetle_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Любимая еда",
+       "items": [
+        "minecraft:amethyst_shard"
+       ],
+       "text": "Приманивает и позволяет разводить."
+      }
+     ]
+    },
+    {
+     "id": "ash_boar",
+     "name": "Пепельный кабан",
+     "icon": "minecraft:beetroot",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 16\nГде живёт: Вулканические разломы",
+       "icon": "overworld_reborn:ash_boar_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Любимая еда",
+       "items": [
+        "minecraft:beetroot"
+       ],
+       "text": "Приманивает и позволяет разводить."
+      }
+     ]
+    },
+    {
+     "id": "snow_hare",
+     "name": "Снежный заяц",
+     "icon": "minecraft:carrot",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 6\nГде живёт: Морозные клыки",
+       "icon": "overworld_reborn:snow_hare_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Любимая еда",
+       "items": [
+        "minecraft:carrot"
+       ],
+       "text": "Приманивает и позволяет разводить."
+      }
+     ]
+    },
+    {
+     "id": "sand_fennec",
+     "name": "Фенек",
+     "icon": "minecraft:sweet_berries",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 8\nГде живёт: Пустынный оазис",
+       "icon": "overworld_reborn:sand_fennec_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Любимая еда",
+       "items": [
+        "minecraft:sweet_berries"
+       ],
+       "text": "Приманивает и позволяет разводить."
+      }
+     ]
+    },
+    {
+     "id": "bog_capybara",
+     "name": "Капибара",
+     "icon": "minecraft:melon_slice",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 14\nГде живёт: Мерцающие топи",
+       "icon": "overworld_reborn:bog_capybara_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Любимая еда",
+       "items": [
+        "minecraft:melon_slice"
+       ],
+       "text": "Приманивает и позволяет разводить."
+      }
+     ]
+    },
+    {
+     "id": "jade_red_panda",
+     "name": "Красная панда",
+     "icon": "minecraft:bamboo",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 10\nГде живёт: Нефритовые утёсы",
+       "icon": "overworld_reborn:jade_red_panda_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Любимая еда",
+       "items": [
+        "minecraft:bamboo"
+       ],
+       "text": "Приманивает и позволяет разводить."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monsters",
+   "name": "Чудовища",
+   "icon": "minecraft:iron_sword",
+   "desc": "Кто охотится на вас в новых землях.",
+   "entries": [
+    {
+     "id": "crystal_crawler",
+     "name": "Кристальный ползун",
+     "icon": "overworld_reborn:crystal_crawler_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 22\nУрон: 4\n\nПрыгает, выпускает кольцо осколков, укус замедляет.",
+       "icon": "overworld_reborn:crystal_crawler_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Добыча",
+       "items": [
+        "overworld_reborn:crystal_shard"
+       ],
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": "forest_goblin",
+     "name": "Лесной гоблин",
+     "icon": "overworld_reborn:forest_goblin_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 16\nУрон: 3\n\nБыстрый, нападает стаей, прыгает. Удар может ослабить.",
+       "icon": "overworld_reborn:forest_goblin_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "magma_salamander",
+     "name": "Магмовая саламандра",
+     "icon": "overworld_reborn:magma_salamander_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 26\nУрон: 5\n\nПлюётся огнём, дышит пламенем и поджигает. Не горит сама.",
+       "icon": "overworld_reborn:magma_salamander_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Добыча",
+       "items": [
+        "overworld_reborn:salamander_scale"
+       ],
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": "snow_troll",
+     "name": "Снежный тролль",
+     "icon": "overworld_reborn:snow_troll_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 44\nУрон: 8\n\nБьёт по земле и швыряется морозом. Всё это замедляет.",
+       "icon": "overworld_reborn:snow_troll_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "desert_scorpion",
+     "name": "Пустынный скорпион",
+     "icon": "overworld_reborn:desert_scorpion_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 22\nУрон: 4\n\nПрыгает на жертву. Жало отравляет.",
+       "icon": "overworld_reborn:desert_scorpion_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "bog_lurker",
+     "name": "Болотный топляк",
+     "icon": "overworld_reborn:bog_lurker_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 28\nУрон: 5\n\nТянет к себе и оставляет ядовитые облака.",
+       "icon": "overworld_reborn:bog_lurker_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "scarecrow",
+     "name": "Пугало",
+     "icon": "overworld_reborn:scarecrow_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 24\nУрон: 4\n\nПереносится вам за спину и нагоняет медлительный ужас.",
+       "icon": "overworld_reborn:scarecrow_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "jade_mantis",
+     "name": "Нефритовый богомол",
+     "icon": "overworld_reborn:jade_mantis_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Здоровье: 22\nУрон: 6\n\nОчень быстрый, пронзает рывком.",
+       "icon": "overworld_reborn:jade_mantis_spawn_egg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dungeons",
+   "name": "Подземелья",
+   "icon": "minecraft:trial_key",
+   "desc": "Четыре подземелья, ключи и хранилища.",
+   "entries": [
+    {
+     "id": "keys",
+     "name": "Ключи и хранилища",
+     "icon": "minecraft:vault",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Спавнеры испытаний выпускают волны врагов. Победите всех и получите ключ испытаний.\n\nКлюч открывает хранилище с лучшей добычей и печатью."
+      },
+      {
+       "t": "items",
+       "title": "Ключ и хранилище",
+       "items": [
+        "minecraft:trial_key",
+        "minecraft:vault",
+        "minecraft:trial_spawner"
+       ],
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": "observatory",
+     "name": "Звёздная обсерватория",
+     "icon": "minecraft:spyglass",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Заброшенная башня звездочётов в горах, снегах и кристальных пустошах.\n\nСтраж: Звёздный страж.\n\nКарту продают зверолюди."
+      },
+      {
+       "t": "items",
+       "title": "Печать",
+       "items": [
+        "overworld_reborn:star_seal"
+       ],
+       "text": "Ждёт в хранилище."
+      }
+     ]
+    },
+    {
+     "id": "crypt",
+     "name": "Забытый некрополь",
+     "icon": "minecraft:skeleton_skull",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Склепы в тёмных лесах, тайге, топях и Багряной роще.\n\nСтраж: Забытый Король.\n\nКарту продают зверолюди."
+      },
+      {
+       "t": "items",
+       "title": "Печать",
+       "items": [
+        "overworld_reborn:crypt_seal"
+       ],
+       "text": "Ждёт в хранилище."
+      }
+     ]
+    },
+    {
+     "id": "forge",
+     "name": "Пламенная кузня",
+     "icon": "minecraft:anvil",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Древняя кузница в Вулканических разломах. Возьмите огнестойкость.\n\nСтраж: Хранитель горна.\n\nКарту продают зверолюди."
+      },
+      {
+       "t": "items",
+       "title": "Печать",
+       "items": [
+        "overworld_reborn:forge_seal"
+       ],
+       "text": "Ждёт в хранилище."
+      }
+     ]
+    },
+    {
+     "id": "sanctum",
+     "name": "Святилище корней",
+     "icon": "minecraft:moss_block",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Подземное святилище под лесами, захваченное гоблинами и пауками.\n\nСтраж: Вождь гоблинов.\n\nКарту продают зверолюди."
+      },
+      {
+       "t": "items",
+       "title": "Печать",
+       "items": [
+        "overworld_reborn:forest_seal"
+       ],
+       "text": "Ждёт в хранилище."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosses",
+   "name": "Боссы",
+   "icon": "minecraft:nether_star",
+   "desc": "Стражи подземелий и Аметистовый Колосс.",
+   "entries": [
+    {
+     "id": "rules",
+     "name": "Общие правила",
+     "icon": "minecraft:shield",
+     "pages": [
+      {
+       "t": "text",
+       "text": "У каждого босса есть полоса здоровья.\n\nНа половине здоровья он впадает в ярость: на миг неуязвим и отбрасывает всех волной.\n\nСильный быстрый натиск сбивает босса с равновесия — тогда он получает больше урона."
+      }
+     ]
+    },
+    {
+     "id": "star_warden",
+     "name": "Звёздный страж",
+     "icon": "overworld_reborn:star_warden_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oХранитель звёздного неба§r\n\nЗдоровье: 230\nУрон: 9\n\nЗвёздные снаряды, пылающие созвездия, гравитационный колодец. В ярости — отражения и звездопад.",
+       "icon": "overworld_reborn:star_warden_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "Не стойте на линиях созвездия. Когда страж расщепится, не тратьте силы на отражения.",
+       "title": "Как победить"
+      },
+      {
+       "t": "items",
+       "title": "Добыча",
+       "items": [
+        "overworld_reborn:star_seal",
+        "minecraft:diamond",
+        "minecraft:experience_bottle"
+       ],
+       "text": "Одна редкая вещь подземелья — всегда. Печать — с шансом 50%."
+      }
+     ]
+    },
+    {
+     "id": "forgotten_king",
+     "name": "Забытый Король",
+     "icon": "overworld_reborn:forgotten_king_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oВладыка некрополя§r\n\nЗдоровье: 260\nУрон: 11\n\nШирокие взмахи меча, залпы душ, королевский указ: отмеченная земля взрывается. В ярости зовёт призрачные клинки.",
+       "icon": "overworld_reborn:forgotten_king_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "Пока живы два костяных стража, Король неуязвим. Сначала убейте их. С указом — бегите с отметки.",
+       "title": "Как победить"
+      },
+      {
+       "t": "items",
+       "title": "Добыча",
+       "items": [
+        "overworld_reborn:crypt_seal",
+        "minecraft:diamond",
+        "minecraft:experience_bottle"
+       ],
+       "text": "Одна редкая вещь подземелья — всегда. Печать — с шансом 50%."
+      }
+     ]
+    },
+    {
+     "id": "forge_keeper",
+     "name": "Хранитель горна",
+     "icon": "overworld_reborn:forge_keeper_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oПоследний мастер Пламенной кузни§r\n\nЗдоровье: 300\nУрон: 13\n\nТяжёлая броня снижает урон на 40%. В ярости обрушивает метеоры и зовёт саламандр.",
+       "icon": "overworld_reborn:forge_keeper_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "Когда горн перегреется и повалит пар, бейте изо всех сил: урон удвоен, а атаковать он не может.",
+       "title": "Как победить"
+      },
+      {
+       "t": "items",
+       "title": "Добыча",
+       "items": [
+        "overworld_reborn:forge_seal",
+        "minecraft:diamond",
+        "minecraft:experience_bottle"
+       ],
+       "text": "Одна редкая вещь подземелья — всегда. Печать — с шансом 50%."
+      }
+     ]
+    },
+    {
+     "id": "goblin_chieftain",
+     "name": "Вождь гоблинов",
+     "icon": "overworld_reborn:goblin_chieftain_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oХозяин Святилища корней§r\n\nЗдоровье: 230\nУрон: 10\n\nБоевой барабан усиливает всех вокруг, бомбы оставляют яд, бычий рывок. В ярости крутится в бою.",
+       "icon": "overworld_reborn:goblin_chieftain_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "Заманите рывок в стену: вождь оглушён и получает намного больше урона.",
+       "title": "Как победить"
+      },
+      {
+       "t": "items",
+       "title": "Добыча",
+       "items": [
+        "overworld_reborn:forest_seal",
+        "minecraft:diamond",
+        "minecraft:experience_bottle"
+       ],
+       "text": "Одна редкая вещь подземелья — всегда. Печать — с шансом 50%."
+      }
+     ]
+    },
+    {
+     "id": "amethyst_colossus",
+     "name": "Аметистовый Колосс",
+     "icon": "overworld_reborn:colossus_core",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oСтраж кристальных пустошей§r\n\nЗдоровье: 760\n\nПробуждается Резонансной призмой на магнетите в центре арены.",
+       "icon": "overworld_reborn:amethyst_colossus_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "Взмахи и топот вблизи, волны, залпы кристаллов, луч из призмы, рывки.\n\nНиже половины здоровья добавляется таранный разбег, ниже четверти — кристальное безумие.",
+       "title": "Атаки"
+      },
+      {
+       "t": "text",
+       "text": "На половине здоровья Колосс поднимает четыре аметистовых столпа. Пока они стоят, он лечится и почти не получает урона.\n\n§lРазбейте столпы киркой!",
+       "title": "Столпы"
+      },
+      {
+       "t": "items",
+       "title": "Добыча",
+       "items": [
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_heart",
+        "overworld_reborn:amethyst_greatsword",
+        "minecraft:diamond",
+        "minecraft:trial_key"
+       ],
+       "text": "Ядра выпадают всегда, сердце и двуручник — не всегда. Ключ открывает хранилище арены."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weapons",
+   "name": "Оружие и инструменты",
+   "icon": "overworld_reborn:star_blade",
+   "desc": "Клинки, топоры, лук и кирки.",
+   "entries": [
+    {
+     "id": "star_blade",
+     "name": "Звёздный клинок",
+     "icon": "overworld_reborn:star_blade",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:star_blade",
+       "text": "§o§8Выкован из осколка упавшей звезды.§r\n§1▸ +1 к урону, +5% к скорости в руке§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Обсерватория\n• Арена Колосса\n• Звёздный страж\n• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:star_blade",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        "minecraft:diamond_sword",
+        "",
+        "",
+        "minecraft:echo_shard",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "forgotten_king_blade",
+     "name": "Клинок Забытого Короля",
+     "icon": "overworld_reborn:forgotten_king_blade",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:forgotten_king_blade",
+       "text": "§o§8Король пал, клинок — нет.§r\n§1▸ +1 к урону, +2 к здоровью в руке§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Некрополь\n• Арена Колосса\n• Забытый Король"
+      }
+     ]
+    },
+    {
+     "id": "flame_blade",
+     "name": "Пламенный клинок",
+     "icon": "overworld_reborn:flame_blade",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:flame_blade",
+       "text": "§o§8Ещё тёплый от горна.§r\n§1▸ +0.5 к урону, горите меньше§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Кузня\n• Арена Колосса\n• Хранитель горна"
+      }
+     ]
+    },
+    {
+     "id": "jade_katana",
+     "name": "Нефритовая катана",
+     "icon": "overworld_reborn:jade_katana",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:jade_katana",
+       "text": "§o§8Режет сам ветер.§r\n§1▸ ПКМ: рывок-разрез сквозь врагов§r\n§1▸ Перезарядка 5 с§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Обсерватория\n• Звёздный страж"
+      }
+     ]
+    },
+    {
+     "id": "amethyst_greatsword",
+     "name": "Аметистовый двуручник",
+     "icon": "overworld_reborn:amethyst_greatsword",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:amethyst_greatsword",
+       "text": "§o§8Вырезан из плеча Колосса.§r\n§1▸ +2 к урону§r\n§4▾ Медленнее удары§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Арена Колосса\n• Аметистовый Колосс"
+      }
+     ]
+    },
+    {
+     "id": "tyrant_axe",
+     "name": "Топор Горнила",
+     "icon": "overworld_reborn:tyrant_axe",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:tyrant_axe",
+       "text": "§o§8Раскалён добела.§r\n§1▸ +2 к урону§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Кузня\n• Хранитель горна"
+      }
+     ]
+    },
+    {
+     "id": "reaper_scythe",
+     "name": "Коса Жнеца",
+     "icon": "overworld_reborn:reaper_scythe",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:reaper_scythe",
+       "text": "§o§8Ей собирали души.§r\n§1▸ +4 к урону, +0.5 к дальности§r\n§4▾ Медленные удары§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Некрополь\n• Арена Колосса\n• Забытый Король"
+      }
+     ]
+    },
+    {
+     "id": "shadow_dagger",
+     "name": "Кинжал Тени",
+     "icon": "overworld_reborn:shadow_dagger",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:shadow_dagger",
+       "text": "§o§8Лёгкий, как дыхание.§r\n§1▸ Очень быстрые удары§r\n§4▾ −1 к урону§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Некрополь\n• Арена Колосса\n• Забытый Король"
+      }
+     ]
+    },
+    {
+     "id": "pack_leader_fang",
+     "name": "Клык Вожака",
+     "icon": "overworld_reborn:pack_leader_fang",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:pack_leader_fang",
+       "text": "§o§8Клык вожака стаи.§r\n§1▸ Быстрые удары§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Арена Колосса\n• Вождь гоблинов"
+      }
+     ]
+    },
+    {
+     "id": "forest_hunter_bow",
+     "name": "Лук Лесного Охотника",
+     "icon": "overworld_reborn:forest_hunter_bow",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:forest_hunter_bow",
+       "text": "§o§8Из ветви Великого Древа.§r\n§1▸ В руке: +5% к скорости§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Арена Колосса\n• Вождь гоблинов\n• Торговцы-зверолюди"
+      }
+     ]
+    },
+    {
+     "id": "meteor_pickaxe",
+     "name": "Кирка Метеорита",
+     "icon": "overworld_reborn:meteor_pickaxe",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:meteor_pickaxe",
+       "text": "§o§8Её металл упал с неба.§r\n§1▸ Копает быстрее, +0.5 к дальности§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Обсерватория\n• Арена Колосса\n• Звёздный страж\n• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:meteor_pickaxe",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond",
+        "overworld_reborn:crystal_shard",
+        "",
+        "minecraft:stick",
+        "",
+        "",
+        "minecraft:stick",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "deep_pickaxe",
+     "name": "Кирка Глубин",
+     "icon": "overworld_reborn:deep_pickaxe",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:deep_pickaxe",
+       "text": "§o§8Ей прорубали путь к магме.§r\n§1▸ Копает быстрее§r\n§4▾ −5% к скорости§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Кузня\n• Арена Колосса\n• Хранитель горна"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "armour",
+   "name": "Броня",
+   "icon": "overworld_reborn:colossus_chestplate",
+   "desc": "Редкие доспехи и сила комплекта Колосса.",
+   "entries": [
+    {
+     "id": "colossus_helmet",
+     "name": "Шлем Колосса",
+     "icon": "overworld_reborn:colossus_helmet",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_helmet",
+       "text": "§o§8Гранён, как кристалл.§r\n§1▸ +1 к броне, +2 к здоровью§r\n§1▸ Полный комплект: сопротивление и кристальный ответ§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:colossus_helmet",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_helmet",
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        ""
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Полный комплект брони Колосса даёт Сопротивление. Когда вас ранят, он иногда отвечает залпом из трёх самонаводящихся осколков.",
+       "title": "Сила комплекта"
+      }
+     ]
+    },
+    {
+     "id": "colossus_chestplate",
+     "name": "Нагрудник Колосса",
+     "icon": "overworld_reborn:colossus_chestplate",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_chestplate",
+       "text": "§o§8Внутри звенит сердце Колосса.§r\n§1▸ +1 к броне, +4 к здоровью§r\n§1▸ Полный комплект: сопротивление и кристальный ответ§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:colossus_chestplate",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_chestplate",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Полный комплект брони Колосса даёт Сопротивление. Когда вас ранят, он иногда отвечает залпом из трёх самонаводящихся осколков.",
+       "title": "Сила комплекта"
+      }
+     ]
+    },
+    {
+     "id": "colossus_leggings",
+     "name": "Поножи Колосса",
+     "icon": "overworld_reborn:colossus_leggings",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_leggings",
+       "text": "§o§8Тяжёлые, но не сковывают шаг.§r\n§1▸ +1 к броне, +2 к здоровью§r\n§1▸ Полный комплект: сопротивление и кристальный ответ§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:colossus_leggings",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_leggings",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "",
+        "overworld_reborn:crystal_shard"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Полный комплект брони Колосса даёт Сопротивление. Когда вас ранят, он иногда отвечает залпом из трёх самонаводящихся осколков.",
+       "title": "Сила комплекта"
+      }
+     ]
+    },
+    {
+     "id": "colossus_boots",
+     "name": "Сапоги Колосса",
+     "icon": "overworld_reborn:colossus_boots",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_boots",
+       "text": "§o§8Под ними растут кристаллы.§r\n§1▸ +1 к броне, падение безопаснее§r\n§1▸ Полный комплект: сопротивление и кристальный ответ§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:colossus_boots",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_boots",
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        ""
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Полный комплект брони Колосса даёт Сопротивление. Когда вас ранят, он иногда отвечает залпом из трёх самонаводящихся осколков.",
+       "title": "Сила комплекта"
+      }
+     ]
+    },
+    {
+     "id": "constellation_helm",
+     "name": "Шлем Созвездий",
+     "icon": "overworld_reborn:constellation_helm",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:constellation_helm",
+       "text": "§o§8На забрале — карта неба.§r\n§1▸ +2 к здоровью, +1 к удаче§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Обсерватория\n• Арена Колосса\n• Звёздный страж\n• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:constellation_helm",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_helmet",
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "forgotten_king_crown",
+     "name": "Корона Забытого Короля",
+     "icon": "overworld_reborn:forgotten_king_crown",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:forgotten_king_crown",
+       "text": "§o§8Тяжела, как его проклятие.§r\n§1▸ +2 к здоровью, +1 к броне§r\n§4▾ −5% к скорости§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Некрополь\n• Арена Колосса\n• Забытый Король"
+      }
+     ]
+    },
+    {
+     "id": "volcano_helm",
+     "name": "Шлем Вулкана",
+     "icon": "overworld_reborn:volcano_helm",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:volcano_helm",
+       "text": "§o§8Выдержал извержение.§r\n§1▸ Взрывы почти не отбрасывают§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Кузня\n• Арена Колосса\n• Хранитель горна\n• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:volcano_helm",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "minecraft:iron_helmet",
+        "overworld_reborn:salamander_scale",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ronin_mask",
+     "name": "Маска Ронина",
+     "icon": "overworld_reborn:ronin_mask",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:ronin_mask",
+       "text": "§o§8Скрывает лицо, но не ярость.§r\n§1▸ +1 к урону, +5% к скорости§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Обсерватория\n• Звёздный страж"
+      }
+     ]
+    },
+    {
+     "id": "polar_night_chestplate",
+     "name": "Нагрудник Полярной Ночи",
+     "icon": "overworld_reborn:polar_night_chestplate",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:polar_night_chestplate",
+       "text": "§o§8Холоден, как горное небо.§r\n§1▸ +2 к здоровью, +1 к твёрдости§r\n§4▾ −5% к скорости§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Обсерватория\n• Арена Колосса\n• Звёздный страж"
+      }
+     ]
+    },
+    {
+     "id": "smith_apron",
+     "name": "Фартук Кузнеца",
+     "icon": "overworld_reborn:smith_apron",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:smith_apron",
+       "text": "§o§8Пропах дымом и железом.§r\n§1▸ Горите вдвое меньше, +1 к броне§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Кузня\n• Арена Колосса\n• Хранитель горна\n• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:smith_apron",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:salamander_scale",
+        "",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "minecraft:leather_chestplate",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "beastfolk_cloak",
+     "name": "Плащ Зверолюдей",
+     "icon": "overworld_reborn:beastfolk_cloak",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:beastfolk_cloak",
+       "text": "§o§8Сшит из шкур и листьев.§r\n§1▸ +5% к скорости, +2 к здоровью§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Арена Колосса\n• Вождь гоблинов\n• Торговцы-зверолюди"
+      }
+     ]
+    },
+    {
+     "id": "elder_bark_chestplate",
+     "name": "Кора Древа-Сердца",
+     "icon": "overworld_reborn:elder_bark_chestplate",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:elder_bark_chestplate",
+       "text": "§o§8Живая кора всё ещё растёт.§r\n§1▸ +4 к здоровью, устойчивость§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Вождь гоблинов"
+      }
+     ]
+    },
+    {
+     "id": "sandstrider_leggings",
+     "name": "Поножи Песчаного Бегуна",
+     "icon": "overworld_reborn:sandstrider_leggings",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:sandstrider_leggings",
+       "text": "§o§8Лёгкие, как ветер в дюнах.§r\n§1▸ +8% к скорости, тихий шаг§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Некрополь\n• Забытый Король"
+      }
+     ]
+    },
+    {
+     "id": "falling_star_boots",
+     "name": "Сапоги Падающей Звезды",
+     "icon": "overworld_reborn:falling_star_boots",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:falling_star_boots",
+       "text": "§o§8Их хозяин не боится высоты.§r\n§1▸ Безопасное падение +3 блока§r\n§1▸ Прыжок чуть выше§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Обсерватория\n• Арена Колосса\n• Звёздный страж\n• Крафт (см. дальше)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:falling_star_boots",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_boots",
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tracker_boots",
+     "name": "Сапоги Следопыта",
+     "icon": "overworld_reborn:tracker_boots",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:tracker_boots",
+       "text": "§o§8Ступают по лесу бесшумно.§r\n§1▸ +8% к скорости, шаг на блок§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Арена Колосса\n• Вождь гоблинов"
+      }
+     ]
+    },
+    {
+     "id": "yeti_fur_boots",
+     "name": "Меховые унты",
+     "icon": "overworld_reborn:yeti_fur_boots",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:yeti_fur_boots",
+       "text": "§o§8Тёплые даже во льдах.§r\n§1▸ +2 к броне, +6% к скорости§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Вождь гоблинов"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "relics",
+   "name": "Реликвии",
+   "icon": "overworld_reborn:starfall_staff",
+   "desc": "Предметы с силой по ПКМ и талисманы для второй руки.",
+   "entries": [
+    {
+     "id": "starfall_staff",
+     "name": "Посох Звездопада",
+     "icon": "overworld_reborn:starfall_staff",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:starfall_staff",
+       "text": "§o§8Зовёт звёзды с неба.§r\n§1▸ ПКМ: огненный звездопад там, куда смотришь§r\n§1▸ Перезарядка 30 с§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Обсерватория\n• Арена Колосса\n• Звёздный страж"
+      }
+     ]
+    },
+    {
+     "id": "kings_sigil",
+     "name": "Печать Короля",
+     "icon": "overworld_reborn:kings_sigil",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:kings_sigil",
+       "text": "§o§8Приказ мёртвого короля.§r\n§1▸ ПКМ: сила и сопротивление на 30 с§r\n§1▸ Перезарядка 60 с§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Некрополь\n• Арена Колосса\n• Забытый Король"
+      }
+     ]
+    },
+    {
+     "id": "tyrant_core",
+     "name": "Ядро Горна",
+     "icon": "overworld_reborn:tyrant_core",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:tyrant_core",
+       "text": "§o§8Вынуто из груди Хранителя горна.§r\n§1▸ ПКМ: веер из трёх огненных шаров§r\n§1▸ Перезарядка 6 с§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Кузня\n• Арена Колосса\n• Хранитель горна"
+      }
+     ]
+    },
+    {
+     "id": "treant_seed",
+     "name": "Семя Древа-Сердца",
+     "icon": "overworld_reborn:treant_seed",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:treant_seed",
+       "text": "§o§8Сорвано с Древа-Сердца в Святилище корней.§r\n§1▸ ПКМ: лечение и регенерация, снимает яд§r\n§1▸ Перезарядка 45 с§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Арена Колосса\n• Вождь гоблинов"
+      }
+     ]
+    },
+    {
+     "id": "colossus_heart",
+     "name": "Сердце Колосса",
+     "icon": "overworld_reborn:colossus_heart",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_heart",
+       "text": "§o§8Бьётся кристаллом.§r\n§1▸ ПКМ: сопротивление и поглощение на 10 с§r\n§1▸ Во второй руке: +2 к броне§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Арена Колосса\n• Аметистовый Колосс"
+      }
+     ]
+    },
+    {
+     "id": "yeti_fang",
+     "name": "Ледяной клык",
+     "icon": "overworld_reborn:yeti_fang",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:yeti_fang",
+       "text": "§o§8Холод пробирает до костей.§r\n§1▸ ПКМ: замораживает врагов вокруг§r\n§1▸ Перезарядка 20 с§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Вождь гоблинов"
+      }
+     ]
+    },
+    {
+     "id": "queen_stinger",
+     "name": "Жало Песков",
+     "icon": "overworld_reborn:queen_stinger",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:queen_stinger",
+       "text": "§o§8Яд всё ещё капает.§r\n§1▸ ПКМ: рывок вперёд, отравляет врагов§r\n§1▸ Перезарядка 12 с§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Некрополь\n• Забытый Король"
+      }
+     ]
+    },
+    {
+     "id": "bog_eye",
+     "name": "Око Топей",
+     "icon": "overworld_reborn:bog_eye",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:bog_eye",
+       "text": "§o§8Видит сквозь тину.§r\n§1▸ ПКМ: ночное зрение, дыхание под водой, невидимость§r\n§1▸ Перезарядка 90 с§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Вождь гоблинов"
+      }
+     ]
+    },
+    {
+     "id": "pumpkin_lantern",
+     "name": "Фонарь Жнеца",
+     "icon": "overworld_reborn:pumpkin_lantern",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:pumpkin_lantern",
+       "text": "§o§8Свет, которого боятся.§r\n§1▸ ПКМ: ужас — враги слабеют и замедляются§r\n§1▸ Перезарядка 30 с§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Некрополь\n• Забытый Король"
+      }
+     ]
+    },
+    {
+     "id": "astronomer_pendant",
+     "name": "Кулон Астронома",
+     "icon": "overworld_reborn:astronomer_pendant",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:astronomer_pendant",
+       "text": "§o§8Хранит свет погасшей звезды.§r\n§1▸ Во второй руке: +2 к здоровью§r\n§1▸ Спасает от смерти, как тотем§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Обсерватория\n• Арена Колосса\n• Звёздный страж"
+      }
+     ]
+    },
+    {
+     "id": "crypt_heart",
+     "name": "Сердце Склепа",
+     "icon": "overworld_reborn:crypt_heart",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:crypt_heart",
+       "text": "§o§8Всё ещё бьётся.§r\n§1▸ Во второй руке: +4 к здоровью§r\n§4▾ −8% к скорости§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Некрополь\n• Арена Колосса\n• Забытый Король"
+      }
+     ]
+    },
+    {
+     "id": "obsidian_aegis",
+     "name": "Обсидиановая эгида",
+     "icon": "overworld_reborn:obsidian_aegis",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:obsidian_aegis",
+       "text": "§o§8Тяжела, как гора.§r\n§1▸ Во второй руке: +3 к броне, устойчивость§r\n§4▾ −10% к скорости§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Кузня\n• Арена Колосса\n• Хранитель горна"
+      }
+     ]
+    },
+    {
+     "id": "great_tree_seed",
+     "name": "Семя Великого Древа",
+     "icon": "overworld_reborn:great_tree_seed",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:great_tree_seed",
+       "text": "§o§8Из него вырастет новый лес.§r\n§1▸ Во второй руке: +3 к здоровью, +1 к удаче§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Хранилище Святилища корней\n• Арена Колосса\n• Вождь гоблинов"
+      }
+     ]
+    },
+    {
+     "id": "wolf_fang_charm",
+     "name": "Оберег Волчьего Клыка",
+     "icon": "overworld_reborn:wolf_fang_charm",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:wolf_fang_charm",
+       "text": "§o§8Подарок зверолюдей.§r\n§1▸ Во второй руке: +0.5 к урону, +3% к скорости§r"
+      },
+      {
+       "t": "text",
+       "title": "Где взять",
+       "text": "• Святилище корней и деревни зверолюдей\n• Арена Колосса\n• Торговцы-зверолюди"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "craft",
+   "name": "Ремесло и природа",
+   "icon": "minecraft:brewing_stand",
+   "desc": "Материалы, блоки, растения, святилища и зелья.",
+   "entries": [
+    {
+     "id": "materials",
+     "name": "Материалы",
+     "icon": "overworld_reborn:crystal_shard",
+     "pages": [
+      {
+       "t": "items",
+       "title": "Материалы",
+       "items": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:colossus_core"
+       ],
+       "text": "Осколки — с кристальных ползунов, чешуя — с саламандр, ядра — с Колосса."
+      }
+     ]
+    },
+    {
+     "id": "shrine",
+     "name": "Древнее святилище",
+     "icon": "overworld_reborn:ancient_shrine",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Стоит в каменных кругах, друидских рощах и морозных святилищах.\n\nКоснитесь его пустой рукой и получите случайное благословение. Потом святилище засыпает и просыпается не сразу.",
+       "icon": "overworld_reborn:ancient_shrine"
+      },
+      {
+       "t": "items",
+       "title": "Подношения",
+       "items": [
+        "minecraft:gold_ingot",
+        "minecraft:emerald",
+        "overworld_reborn:crystal_shard"
+       ],
+       "text": "С подношением благословение сильнее и дольше, а святилище дарит подарок."
+      }
+     ]
+    },
+    {
+     "id": "potions",
+     "name": "Зелья",
+     "icon": "potion:overworld_reborn:salamander",
+     "pages": [
+      {
+       "t": "items",
+       "title": "Кристальная кожа",
+       "items": [
+        "potion:minecraft:awkward",
+        "overworld_reborn:crystal_shard",
+        "potion:overworld_reborn:crystal_skin"
+       ],
+       "text": "Неловкое зелье + кристальный осколок. Сопротивление на 3 минуты. Редстоун продлевает."
+      },
+      {
+       "t": "items",
+       "title": "Саламандра",
+       "items": [
+        "potion:minecraft:awkward",
+        "overworld_reborn:salamander_scale",
+        "potion:overworld_reborn:salamander"
+       ],
+       "text": "Неловкое зелье + чешуя саламандры. Огнестойкость 3 минуты и сила 1,5 минуты. Редстоун продлевает."
+      }
+     ]
+    },
+    {
+     "id": "plants",
+     "name": "Растения",
+     "icon": "overworld_reborn:glow_cap",
+     "pages": [
+      {
+       "t": "items",
+       "title": "Светящиеся растения",
+       "items": [
+        "overworld_reborn:crystal_sprout",
+        "overworld_reborn:glow_cap",
+        "overworld_reborn:ember_bloom",
+        "overworld_reborn:frost_lily"
+       ],
+       "text": "Все они светятся. Светогриб и угольный цвет покупают зверолюди."
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:glowing_moss",
+       "count": 1,
+       "grid": [
+        "minecraft:moss_block",
+        "overworld_reborn:glow_cap",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stone",
+     "name": "Камень и кирпич",
+     "icon": "overworld_reborn:jade_bricks",
+     "pages": [
+      {
+       "t": "items",
+       "title": "Новые блоки",
+       "items": [
+        "overworld_reborn:volcanic_rock",
+        "overworld_reborn:volcanic_bricks",
+        "overworld_reborn:ash_block",
+        "overworld_reborn:jade_stone",
+        "overworld_reborn:jade_bricks",
+        "overworld_reborn:glowing_moss"
+       ],
+       "text": "Кирпич можно делать и на камнерезе."
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:volcanic_bricks",
+       "count": 4,
+       "grid": [
+        "overworld_reborn:volcanic_rock",
+        "overworld_reborn:volcanic_rock",
+        "",
+        "overworld_reborn:volcanic_rock",
+        "overworld_reborn:volcanic_rock",
+        "",
+        "",
+        "",
+        ""
+       ]
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:jade_bricks",
+       "count": 4,
+       "grid": [
+        "overworld_reborn:jade_stone",
+        "overworld_reborn:jade_stone",
+        "",
+        "overworld_reborn:jade_stone",
+        "overworld_reborn:jade_stone",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lantern",
+     "name": "Кристальный фонарь",
+     "icon": "minecraft:soul_lantern",
+     "pages": [
+      {
+       "t": "recipe",
+       "result": "minecraft:soul_lantern",
+       "count": 2,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        "minecraft:lantern",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

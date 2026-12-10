@@ -507,3 +507,5 @@ shutil.copy(os.path.join(os.path.dirname(__file__), "sounds.json"), f"{ASSETS}/s
 import geo
 geo.colossus(); geo.shard(); geo.write_animations(); geo_mobs.build_all()
 print("items:", len(ITEMS), "entities:", len(ENTITIES), "lang keys:", len(lang["en_us"]))
+import lexicon
+lexicon.run()

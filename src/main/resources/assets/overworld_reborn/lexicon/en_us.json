@@ -1,0 +1,1943 @@
+{
+ "title": "Lexicon of Rebirth",
+ "welcome": "All about the reborn Overworld: its lands, people, monsters and treasures.",
+ "ui": {
+  "back": "Back",
+  "home": "Contents",
+  "prev": "Previous page",
+  "next": "Next page",
+  "mark": "Add bookmark",
+  "unmark": "Remove bookmark"
+ },
+ "categories": [
+  {
+   "id": "start",
+   "name": "Getting started",
+   "icon": "overworld_reborn:lexicon",
+   "desc": "Where to begin and where to go next.",
+   "entries": [
+    {
+     "id": "about",
+     "name": "About the Lexicon",
+     "icon": "overworld_reborn:lexicon",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Every traveller receives this book on first joining a world.\n\nPick a section, then an entry. The arrows turn pages and Back returns.\n\nHover an item to see its name and powers."
+      },
+      {
+       "t": "text",
+       "text": "The flag near the top bookmarks an entry. Bookmarks hang on the right side of the book.\n\nThe book reopens where you left it.\n\nLost the Lexicon? Craft a new one."
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:lexicon",
+       "count": 1,
+       "grid": [
+        "minecraft:book",
+        "minecraft:amethyst_shard",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "first_steps",
+     "name": "First steps",
+     "icon": "minecraft:compass",
+     "pages": [
+      {
+       "t": "text",
+       "text": "1. Find the Great Forest and a beastfolk village. They trade and sell dungeon maps.\n\n2. Collect crystal shards in the Crystal Wastes.\n\n3. Gear up and head into the dungeons."
+      }
+     ]
+    },
+    {
+     "id": "path",
+     "name": "Road to the Colossus",
+     "icon": "overworld_reborn:resonant_prism",
+     "pages": [
+      {
+       "t": "text",
+       "text": "The great goal of this world is the Amethyst Colossus.\n\nWaking it takes a Resonant Prism, made from the four seals of the four dungeons."
+      },
+      {
+       "t": "items",
+       "title": "The four seals",
+       "items": [
+        "overworld_reborn:star_seal",
+        "overworld_reborn:crypt_seal",
+        "overworld_reborn:forge_seal",
+        "overworld_reborn:forest_seal"
+       ],
+       "text": "Each seal is always in its dungeon's vault."
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:resonant_prism",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:star_seal",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crypt_seal",
+        "overworld_reborn:crystal_shard",
+        "minecraft:amethyst_block",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:forge_seal",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:forest_seal"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "Take the prism to the arena in the Crystal Wastes and use it on the lodestone in the centre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biomes",
+   "name": "Biomes",
+   "icon": "minecraft:grass_block",
+   "desc": "Eight new lands of the Overworld.",
+   "entries": [
+    {
+     "id": "crystal_wastes",
+     "name": "Crystal Wastes",
+     "icon": "minecraft:amethyst_cluster",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Plains overgrown with amethyst. The Colossus arena stands here.",
+       "icon": "minecraft:amethyst_cluster"
+      },
+      {
+       "t": "text",
+       "text": "§lDanger§r\nCrystal Crawler\n\n§lWildlife§r\nCrystal Beetle\n\n§lLandmarks§r\nColossus arena, observatory, crystal geodes."
+      }
+     ]
+    },
+    {
+     "id": "great_forest",
+     "name": "Great Forest",
+     "icon": "minecraft:oak_sapling",
+     "pages": [
+      {
+       "t": "text",
+       "text": "A vast ancient forest, home of the beastfolk.",
+       "icon": "minecraft:oak_sapling"
+      },
+      {
+       "t": "text",
+       "text": "§lDanger§r\nForest Goblin\n\n§lWildlife§r\nForest Deer\n\n§lLandmarks§r\nBeastfolk village, Root Sanctum, the great tree."
+      }
+     ]
+    },
+    {
+     "id": "volcanic_crags",
+     "name": "Volcanic Crags",
+     "icon": "overworld_reborn:volcanic_rock",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Black crags, ash and lava.",
+       "icon": "overworld_reborn:volcanic_rock"
+      },
+      {
+       "t": "text",
+       "text": "§lDanger§r\nMagma Salamander\n\n§lWildlife§r\nAsh Boar\n\n§lLandmarks§r\nFlame Forge, ash pits."
+      }
+     ]
+    },
+    {
+     "id": "frost_fangs",
+     "name": "Frost Fangs",
+     "icon": "minecraft:blue_ice",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Icy peaks sharp as fangs.",
+       "icon": "minecraft:blue_ice"
+      },
+      {
+       "t": "text",
+       "text": "§lDanger§r\nSnow Troll\n\n§lWildlife§r\nSnow Hare\n\n§lLandmarks§r\nObservatory, frost shrines."
+      }
+     ]
+    },
+    {
+     "id": "desert_oasis",
+     "name": "Desert Oasis",
+     "icon": "minecraft:cactus",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Green oases among the sands.",
+       "icon": "minecraft:cactus"
+      },
+      {
+       "t": "text",
+       "text": "§lDanger§r\nDesert Scorpion\n\n§lWildlife§r\nFennec Fox\n\n§lLandmarks§r\nWanderer camps."
+      }
+     ]
+    },
+    {
+     "id": "glowing_marsh",
+     "name": "Glowing Marsh",
+     "icon": "overworld_reborn:glow_cap",
+     "pages": [
+      {
+       "t": "text",
+       "text": "A marsh where mushrooms glow at night.",
+       "icon": "overworld_reborn:glow_cap"
+      },
+      {
+       "t": "text",
+       "text": "§lDanger§r\nBog Lurker\n\n§lWildlife§r\nCapybara\n\n§lLandmarks§r\nForgotten Necropolis, fairy rings, hollow logs."
+      }
+     ]
+    },
+    {
+     "id": "crimson_grove",
+     "name": "Crimson Grove",
+     "icon": "minecraft:carved_pumpkin",
+     "pages": [
+      {
+       "t": "text",
+       "text": "An autumn grove of pumpkins and mist. Halloween all year.",
+       "icon": "minecraft:carved_pumpkin"
+      },
+      {
+       "t": "text",
+       "text": "§lDanger§r\nScarecrow\n\n§lWildlife§r\nForest Deer\n\n§lLandmarks§r\nForgotten Necropolis, stone circles, camps."
+      }
+     ]
+    },
+    {
+     "id": "jade_cliffs",
+     "name": "Jade Cliffs",
+     "icon": "overworld_reborn:jade_stone",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Tall jade cliffs and waterfalls.",
+       "icon": "overworld_reborn:jade_stone"
+      },
+      {
+       "t": "text",
+       "text": "§lDanger§r\nJade Mantis\n\n§lWildlife§r\nRed Panda\n\n§lLandmarks§r\nObservatory, stone circles, camps."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beastfolk",
+   "name": "Beastfolk",
+   "icon": "minecraft:emerald",
+   "desc": "The peaceful people of the Great Forest.",
+   "entries": [
+    {
+     "id": "village",
+     "name": "People and villages",
+     "icon": "minecraft:campfire",
+     "pages": [
+      {
+       "t": "text",
+       "text": "The beastfolk live in villages in the Great Forest: villagers, warriors and children.\n\nThey are neutral. Warriors fight monsters and anyone who harms them.\n\nWarrior: 40 health, 7 damage."
+      }
+     ]
+    },
+    {
+     "id": "trade",
+     "name": "Trading",
+     "icon": "minecraft:emerald",
+     "pages": [
+      {
+       "t": "items",
+       "title": "They buy",
+       "items": [
+        "minecraft:bone",
+        "minecraft:leather",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:glow_cap",
+        "overworld_reborn:ember_bloom"
+       ],
+       "text": "They pay emeralds for the gifts of the wild."
+      },
+      {
+       "t": "items",
+       "title": "They sell",
+       "items": [
+        "minecraft:arrow",
+        "minecraft:cooked_porkchop",
+        "overworld_reborn:crystal_shard",
+        "minecraft:honey_bottle",
+        "overworld_reborn:wolf_fang_charm",
+        "overworld_reborn:beastfolk_cloak",
+        "overworld_reborn:forest_hunter_bow",
+        "overworld_reborn:lexicon"
+       ],
+       "text": "Charm: 12, cloak: 18, bow: 24 emeralds."
+      }
+     ]
+    },
+    {
+     "id": "maps",
+     "name": "Dungeon maps",
+     "icon": "minecraft:filled_map",
+     "pages": [
+      {
+       "t": "text",
+       "text": "A trader offers maps to two of the four dungeons.\n\nPrice: 8 or 12 emeralds plus a compass.\n\nMissing the one you need? Find another trader."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "name": "Wildlife",
+   "icon": "minecraft:apple",
+   "desc": "Peaceful animals. You can lure and breed them.",
+   "entries": [
+    {
+     "id": "forest_deer",
+     "name": "Forest Deer",
+     "icon": "minecraft:apple",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 14\nHome: Great Forest, Crimson Grove",
+       "icon": "overworld_reborn:forest_deer_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Favourite food",
+       "items": [
+        "minecraft:apple"
+       ],
+       "text": "Lures it and lets you breed it."
+      }
+     ]
+    },
+    {
+     "id": "crystal_beetle",
+     "name": "Crystal Beetle",
+     "icon": "minecraft:amethyst_shard",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 10\nHome: Crystal Wastes",
+       "icon": "overworld_reborn:crystal_beetle_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Favourite food",
+       "items": [
+        "minecraft:amethyst_shard"
+       ],
+       "text": "Lures it and lets you breed it."
+      }
+     ]
+    },
+    {
+     "id": "ash_boar",
+     "name": "Ash Boar",
+     "icon": "minecraft:beetroot",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 16\nHome: Volcanic Crags",
+       "icon": "overworld_reborn:ash_boar_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Favourite food",
+       "items": [
+        "minecraft:beetroot"
+       ],
+       "text": "Lures it and lets you breed it."
+      }
+     ]
+    },
+    {
+     "id": "snow_hare",
+     "name": "Snow Hare",
+     "icon": "minecraft:carrot",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 6\nHome: Frost Fangs",
+       "icon": "overworld_reborn:snow_hare_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Favourite food",
+       "items": [
+        "minecraft:carrot"
+       ],
+       "text": "Lures it and lets you breed it."
+      }
+     ]
+    },
+    {
+     "id": "sand_fennec",
+     "name": "Fennec Fox",
+     "icon": "minecraft:sweet_berries",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 8\nHome: Desert Oasis",
+       "icon": "overworld_reborn:sand_fennec_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Favourite food",
+       "items": [
+        "minecraft:sweet_berries"
+       ],
+       "text": "Lures it and lets you breed it."
+      }
+     ]
+    },
+    {
+     "id": "bog_capybara",
+     "name": "Capybara",
+     "icon": "minecraft:melon_slice",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 14\nHome: Glowing Marsh",
+       "icon": "overworld_reborn:bog_capybara_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Favourite food",
+       "items": [
+        "minecraft:melon_slice"
+       ],
+       "text": "Lures it and lets you breed it."
+      }
+     ]
+    },
+    {
+     "id": "jade_red_panda",
+     "name": "Red Panda",
+     "icon": "minecraft:bamboo",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 10\nHome: Jade Cliffs",
+       "icon": "overworld_reborn:jade_red_panda_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Favourite food",
+       "items": [
+        "minecraft:bamboo"
+       ],
+       "text": "Lures it and lets you breed it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monsters",
+   "name": "Monsters",
+   "icon": "minecraft:iron_sword",
+   "desc": "What hunts you in the new lands.",
+   "entries": [
+    {
+     "id": "crystal_crawler",
+     "name": "Crystal Crawler",
+     "icon": "overworld_reborn:crystal_crawler_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 22\nDamage: 4\n\nLeaps, bursts a ring of shards, its bite slows.",
+       "icon": "overworld_reborn:crystal_crawler_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Drops",
+       "items": [
+        "overworld_reborn:crystal_shard"
+       ],
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": "forest_goblin",
+     "name": "Forest Goblin",
+     "icon": "overworld_reborn:forest_goblin_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 16\nDamage: 3\n\nFast pack hunter that leaps. Hits may weaken.",
+       "icon": "overworld_reborn:forest_goblin_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "magma_salamander",
+     "name": "Magma Salamander",
+     "icon": "overworld_reborn:magma_salamander_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 26\nDamage: 5\n\nSpits and breathes fire, sets you alight. Immune to fire.",
+       "icon": "overworld_reborn:magma_salamander_spawn_egg"
+      },
+      {
+       "t": "items",
+       "title": "Drops",
+       "items": [
+        "overworld_reborn:salamander_scale"
+       ],
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": "snow_troll",
+     "name": "Snow Troll",
+     "icon": "overworld_reborn:snow_troll_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 44\nDamage: 8\n\nSlams the ground and hurls frost. Both slow you.",
+       "icon": "overworld_reborn:snow_troll_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "desert_scorpion",
+     "name": "Desert Scorpion",
+     "icon": "overworld_reborn:desert_scorpion_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 22\nDamage: 4\n\nPounces. Its sting poisons.",
+       "icon": "overworld_reborn:desert_scorpion_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "bog_lurker",
+     "name": "Bog Lurker",
+     "icon": "overworld_reborn:bog_lurker_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 28\nDamage: 5\n\nDrags you in and leaves toxic clouds.",
+       "icon": "overworld_reborn:bog_lurker_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "scarecrow",
+     "name": "Scarecrow",
+     "icon": "overworld_reborn:scarecrow_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 24\nDamage: 4\n\nBlinks behind you and spreads slowing dread.",
+       "icon": "overworld_reborn:scarecrow_spawn_egg"
+      }
+     ]
+    },
+    {
+     "id": "jade_mantis",
+     "name": "Jade Mantis",
+     "icon": "overworld_reborn:jade_mantis_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Health: 22\nDamage: 6\n\nVery fast, dashes through its prey.",
+       "icon": "overworld_reborn:jade_mantis_spawn_egg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dungeons",
+   "name": "Dungeons",
+   "icon": "minecraft:trial_key",
+   "desc": "Four dungeons, keys and vaults.",
+   "entries": [
+    {
+     "id": "keys",
+     "name": "Keys and vaults",
+     "icon": "minecraft:vault",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Trial spawners release waves of foes. Beat them all to earn a trial key.\n\nThe key opens the vault with the best loot and the seal."
+      },
+      {
+       "t": "items",
+       "title": "Key and vault",
+       "items": [
+        "minecraft:trial_key",
+        "minecraft:vault",
+        "minecraft:trial_spawner"
+       ],
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": "observatory",
+     "name": "Star Observatory",
+     "icon": "minecraft:spyglass",
+     "pages": [
+      {
+       "t": "text",
+       "text": "An abandoned stargazers' tower in mountains, snow and crystal wastes.\n\nGuardian: the Star Warden.\n\nThe beastfolk sell a map."
+      },
+      {
+       "t": "items",
+       "title": "Seal",
+       "items": [
+        "overworld_reborn:star_seal"
+       ],
+       "text": "Waits in the vault."
+      }
+     ]
+    },
+    {
+     "id": "crypt",
+     "name": "Forgotten Necropolis",
+     "icon": "minecraft:skeleton_skull",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Crypts in dark forests, taiga, marshes and the Crimson Grove.\n\nGuardian: the Forgotten King.\n\nThe beastfolk sell a map."
+      },
+      {
+       "t": "items",
+       "title": "Seal",
+       "items": [
+        "overworld_reborn:crypt_seal"
+       ],
+       "text": "Waits in the vault."
+      }
+     ]
+    },
+    {
+     "id": "forge",
+     "name": "Flame Forge",
+     "icon": "minecraft:anvil",
+     "pages": [
+      {
+       "t": "text",
+       "text": "An ancient smithy in the Volcanic Crags. Bring fire resistance.\n\nGuardian: the Forge Keeper.\n\nThe beastfolk sell a map."
+      },
+      {
+       "t": "items",
+       "title": "Seal",
+       "items": [
+        "overworld_reborn:forge_seal"
+       ],
+       "text": "Waits in the vault."
+      }
+     ]
+    },
+    {
+     "id": "sanctum",
+     "name": "Root Sanctum",
+     "icon": "minecraft:moss_block",
+     "pages": [
+      {
+       "t": "text",
+       "text": "A sanctum beneath the forests, overrun by goblins and spiders.\n\nGuardian: the Goblin Chieftain.\n\nThe beastfolk sell a map."
+      },
+      {
+       "t": "items",
+       "title": "Seal",
+       "items": [
+        "overworld_reborn:forest_seal"
+       ],
+       "text": "Waits in the vault."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosses",
+   "name": "Bosses",
+   "icon": "minecraft:nether_star",
+   "desc": "The dungeon guardians and the Amethyst Colossus.",
+   "entries": [
+    {
+     "id": "rules",
+     "name": "Common rules",
+     "icon": "minecraft:shield",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Every boss has a health bar.\n\nAt half health it rages: briefly invulnerable, it throws everyone back.\n\nA fierce burst of hits staggers it, and it takes extra damage."
+      }
+     ]
+    },
+    {
+     "id": "star_warden",
+     "name": "Star Warden",
+     "icon": "overworld_reborn:star_warden_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oKeeper of the Starry Sky§r\n\nHealth: 230\nDamage: 9\n\nStar bolts, burning constellations, a gravity well. Enraged: mirror images and starfall.",
+       "icon": "overworld_reborn:star_warden_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "Keep off the constellation lines. When it splits, do not waste effort on the reflections.",
+       "title": "How to win"
+      },
+      {
+       "t": "items",
+       "title": "Drops",
+       "items": [
+        "overworld_reborn:star_seal",
+        "minecraft:diamond",
+        "minecraft:experience_bottle"
+       ],
+       "text": "Always one rare item of the dungeon. The seal: 50% chance."
+      }
+     ]
+    },
+    {
+     "id": "forgotten_king",
+     "name": "The Forgotten King",
+     "icon": "overworld_reborn:forgotten_king_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oLord of the Necropolis§r\n\nHealth: 260\nDamage: 11\n\nWide sword sweeps, soul volleys, royal decrees that erupt marked ground. Enraged: spectral blades.",
+       "icon": "overworld_reborn:forgotten_king_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "While two bone guards live, the King cannot be hurt. Kill them first. Leave marked ground.",
+       "title": "How to win"
+      },
+      {
+       "t": "items",
+       "title": "Drops",
+       "items": [
+        "overworld_reborn:crypt_seal",
+        "minecraft:diamond",
+        "minecraft:experience_bottle"
+       ],
+       "text": "Always one rare item of the dungeon. The seal: 50% chance."
+      }
+     ]
+    },
+    {
+     "id": "forge_keeper",
+     "name": "Forge Keeper",
+     "icon": "overworld_reborn:forge_keeper_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oLast Master of the Flame Forge§r\n\nHealth: 300\nDamage: 13\n\nHeavy armour cuts damage by 40%. Enraged: meteors and salamanders.",
+       "icon": "overworld_reborn:forge_keeper_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "When the furnace overheats and vents steam, strike hard: double damage and it cannot attack.",
+       "title": "How to win"
+      },
+      {
+       "t": "items",
+       "title": "Drops",
+       "items": [
+        "overworld_reborn:forge_seal",
+        "minecraft:diamond",
+        "minecraft:experience_bottle"
+       ],
+       "text": "Always one rare item of the dungeon. The seal: 50% chance."
+      }
+     ]
+    },
+    {
+     "id": "goblin_chieftain",
+     "name": "Goblin Chieftain",
+     "icon": "overworld_reborn:goblin_chieftain_spawn_egg",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oMaster of the Root Sanctum§r\n\nHealth: 230\nDamage: 10\n\nWar drum buffs allies, bombs leave poison, a bull charge. Enraged: spinning frenzy.",
+       "icon": "overworld_reborn:goblin_chieftain_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "Bait the charge into a wall: the stunned chief takes far more damage.",
+       "title": "How to win"
+      },
+      {
+       "t": "items",
+       "title": "Drops",
+       "items": [
+        "overworld_reborn:forest_seal",
+        "minecraft:diamond",
+        "minecraft:experience_bottle"
+       ],
+       "text": "Always one rare item of the dungeon. The seal: 50% chance."
+      }
+     ]
+    },
+    {
+     "id": "amethyst_colossus",
+     "name": "Amethyst Colossus",
+     "icon": "overworld_reborn:colossus_core",
+     "pages": [
+      {
+       "t": "text",
+       "text": "§oWarden of the Crystal Wastes§r\n\nHealth: 760\n\nAwakened with a Resonant Prism on the lodestone in the arena.",
+       "icon": "overworld_reborn:amethyst_colossus_spawn_egg"
+      },
+      {
+       "t": "text",
+       "text": "Sweeps and stomps up close, waves, crystal volleys, a prism beam, dashes.\n\nBelow half health it also charges; below a quarter it goes into a frenzy.",
+       "title": "Attacks"
+      },
+      {
+       "t": "text",
+       "text": "At half health it raises four amethyst pillars. While they stand it heals and takes little damage.\n\n§lMine the pillars!",
+       "title": "Pillars"
+      },
+      {
+       "t": "items",
+       "title": "Drops",
+       "items": [
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_heart",
+        "overworld_reborn:amethyst_greatsword",
+        "minecraft:diamond",
+        "minecraft:trial_key"
+       ],
+       "text": "Cores always drop; heart and greatsword only sometimes. The key opens the arena vault."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weapons",
+   "name": "Weapons and tools",
+   "icon": "overworld_reborn:star_blade",
+   "desc": "Blades, axes, a bow and pickaxes.",
+   "entries": [
+    {
+     "id": "star_blade",
+     "name": "Star Blade",
+     "icon": "overworld_reborn:star_blade",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:star_blade",
+       "text": "§o§8Forged from a fallen star.§r\n§1▸ +1 damage, +5% speed when held§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Observatory\n• Colossus arena\n• Star Warden\n• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:star_blade",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        "minecraft:diamond_sword",
+        "",
+        "",
+        "minecraft:echo_shard",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "forgotten_king_blade",
+     "name": "Forgotten King's Blade",
+     "icon": "overworld_reborn:forgotten_king_blade",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:forgotten_king_blade",
+       "text": "§o§8The king fell. The blade did not.§r\n§1▸ +1 damage, +2 health when held§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Necropolis\n• Colossus arena\n• The Forgotten King"
+      }
+     ]
+    },
+    {
+     "id": "flame_blade",
+     "name": "Flame Blade",
+     "icon": "overworld_reborn:flame_blade",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:flame_blade",
+       "text": "§o§8Still warm from the forge.§r\n§1▸ +0.5 damage, burn less§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Flame Forge\n• Colossus arena\n• Forge Keeper"
+      }
+     ]
+    },
+    {
+     "id": "jade_katana",
+     "name": "Jade Katana",
+     "icon": "overworld_reborn:jade_katana",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:jade_katana",
+       "text": "§o§8It cuts the wind itself.§r\n§1▸ Use: dashing slash through enemies§r\n§1▸ Cooldown 5 s§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Observatory\n• Star Warden"
+      }
+     ]
+    },
+    {
+     "id": "amethyst_greatsword",
+     "name": "Amethyst Greatsword",
+     "icon": "overworld_reborn:amethyst_greatsword",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:amethyst_greatsword",
+       "text": "§o§8Cut from the Colossus' shoulder.§r\n§1▸ +2 damage§r\n§4▾ Slower swings§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Colossus arena\n• Amethyst Colossus"
+      }
+     ]
+    },
+    {
+     "id": "tyrant_axe",
+     "name": "Crucible Axe",
+     "icon": "overworld_reborn:tyrant_axe",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:tyrant_axe",
+       "text": "§o§8White-hot.§r\n§1▸ +2 damage§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Flame Forge\n• Forge Keeper"
+      }
+     ]
+    },
+    {
+     "id": "reaper_scythe",
+     "name": "Reaper's Scythe",
+     "icon": "overworld_reborn:reaper_scythe",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:reaper_scythe",
+       "text": "§o§8It harvested souls.§r\n§1▸ +4 damage, +0.5 reach§r\n§4▾ Slow swings§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Necropolis\n• Colossus arena\n• The Forgotten King"
+      }
+     ]
+    },
+    {
+     "id": "shadow_dagger",
+     "name": "Shadow Dagger",
+     "icon": "overworld_reborn:shadow_dagger",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:shadow_dagger",
+       "text": "§o§8Light as a breath.§r\n§1▸ Very fast strikes§r\n§4▾ −1 damage§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Necropolis\n• Colossus arena\n• The Forgotten King"
+      }
+     ]
+    },
+    {
+     "id": "pack_leader_fang",
+     "name": "Pack Leader's Fang",
+     "icon": "overworld_reborn:pack_leader_fang",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:pack_leader_fang",
+       "text": "§o§8The fang of a pack leader.§r\n§1▸ Fast strikes§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Colossus arena\n• Goblin Chieftain"
+      }
+     ]
+    },
+    {
+     "id": "forest_hunter_bow",
+     "name": "Forest Hunter's Bow",
+     "icon": "overworld_reborn:forest_hunter_bow",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:forest_hunter_bow",
+       "text": "§o§8Carved from a Great Tree branch.§r\n§1▸ When held: +5% speed§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Colossus arena\n• Goblin Chieftain\n• Beastfolk traders"
+      }
+     ]
+    },
+    {
+     "id": "meteor_pickaxe",
+     "name": "Meteor Pickaxe",
+     "icon": "overworld_reborn:meteor_pickaxe",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:meteor_pickaxe",
+       "text": "§o§8Its metal fell from the sky.§r\n§1▸ Mines faster, +0.5 reach§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Observatory\n• Colossus arena\n• Star Warden\n• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:meteor_pickaxe",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond",
+        "overworld_reborn:crystal_shard",
+        "",
+        "minecraft:stick",
+        "",
+        "",
+        "minecraft:stick",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "deep_pickaxe",
+     "name": "Deep Pickaxe",
+     "icon": "overworld_reborn:deep_pickaxe",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:deep_pickaxe",
+       "text": "§o§8It cut the way to the magma.§r\n§1▸ Mines faster§r\n§4▾ −5% speed§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Flame Forge\n• Colossus arena\n• Forge Keeper"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "armour",
+   "name": "Armour",
+   "icon": "overworld_reborn:colossus_chestplate",
+   "desc": "Rare armour and the Colossus set.",
+   "entries": [
+    {
+     "id": "colossus_helmet",
+     "name": "Colossus Helm",
+     "icon": "overworld_reborn:colossus_helmet",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_helmet",
+       "text": "§o§8Faceted like a crystal.§r\n§1▸ +1 armor, +2 health§r\n§1▸ Full set: resistance and crystal retaliation§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:colossus_helmet",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_helmet",
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        ""
+       ]
+      },
+      {
+       "t": "text",
+       "text": "The full Colossus set grants Resistance. When you are hurt it sometimes answers with three homing shards.",
+       "title": "Set bonus"
+      }
+     ]
+    },
+    {
+     "id": "colossus_chestplate",
+     "name": "Colossus Chestplate",
+     "icon": "overworld_reborn:colossus_chestplate",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_chestplate",
+       "text": "§o§8The Colossus' heart rings within.§r\n§1▸ +1 armor, +4 health§r\n§1▸ Full set: resistance and crystal retaliation§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:colossus_chestplate",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_chestplate",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "The full Colossus set grants Resistance. When you are hurt it sometimes answers with three homing shards.",
+       "title": "Set bonus"
+      }
+     ]
+    },
+    {
+     "id": "colossus_leggings",
+     "name": "Colossus Leggings",
+     "icon": "overworld_reborn:colossus_leggings",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_leggings",
+       "text": "§o§8Heavy, yet they never slow a step.§r\n§1▸ +1 armor, +2 health§r\n§1▸ Full set: resistance and crystal retaliation§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:colossus_leggings",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_leggings",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "",
+        "overworld_reborn:crystal_shard"
+       ]
+      },
+      {
+       "t": "text",
+       "text": "The full Colossus set grants Resistance. When you are hurt it sometimes answers with three homing shards.",
+       "title": "Set bonus"
+      }
+     ]
+    },
+    {
+     "id": "colossus_boots",
+     "name": "Colossus Boots",
+     "icon": "overworld_reborn:colossus_boots",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_boots",
+       "text": "§o§8Crystals grow where they step.§r\n§1▸ +1 armor, safer falls§r\n§1▸ Full set: resistance and crystal retaliation§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:colossus_boots",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:colossus_core",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_boots",
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        ""
+       ]
+      },
+      {
+       "t": "text",
+       "text": "The full Colossus set grants Resistance. When you are hurt it sometimes answers with three homing shards.",
+       "title": "Set bonus"
+      }
+     ]
+    },
+    {
+     "id": "constellation_helm",
+     "name": "Constellation Helm",
+     "icon": "overworld_reborn:constellation_helm",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:constellation_helm",
+       "text": "§o§8A star map is etched on the visor.§r\n§1▸ +2 health, +1 luck§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Observatory\n• Colossus arena\n• Star Warden\n• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:constellation_helm",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_helmet",
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "forgotten_king_crown",
+     "name": "Forgotten King's Crown",
+     "icon": "overworld_reborn:forgotten_king_crown",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:forgotten_king_crown",
+       "text": "§o§8Heavy as his curse.§r\n§1▸ +2 health, +1 armor§r\n§4▾ −5% speed§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Necropolis\n• Colossus arena\n• The Forgotten King"
+      }
+     ]
+    },
+    {
+     "id": "volcano_helm",
+     "name": "Volcano Helm",
+     "icon": "overworld_reborn:volcano_helm",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:volcano_helm",
+       "text": "§o§8It survived an eruption.§r\n§1▸ Explosions barely push you§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Flame Forge\n• Colossus arena\n• Forge Keeper\n• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:volcano_helm",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "minecraft:iron_helmet",
+        "overworld_reborn:salamander_scale",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ronin_mask",
+     "name": "Ronin Mask",
+     "icon": "overworld_reborn:ronin_mask",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:ronin_mask",
+       "text": "§o§8It hides the face, not the fury.§r\n§1▸ +1 damage, +5% speed§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Observatory\n• Star Warden"
+      }
+     ]
+    },
+    {
+     "id": "polar_night_chestplate",
+     "name": "Polar Night Chestplate",
+     "icon": "overworld_reborn:polar_night_chestplate",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:polar_night_chestplate",
+       "text": "§o§8Cold as a mountain sky.§r\n§1▸ +2 health, +1 toughness§r\n§4▾ −5% speed§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Observatory\n• Colossus arena\n• Star Warden"
+      }
+     ]
+    },
+    {
+     "id": "smith_apron",
+     "name": "Smith's Apron",
+     "icon": "overworld_reborn:smith_apron",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:smith_apron",
+       "text": "§o§8Smells of smoke and iron.§r\n§1▸ Burn half as long, +1 armor§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Flame Forge\n• Colossus arena\n• Forge Keeper\n• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:smith_apron",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:salamander_scale",
+        "",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "minecraft:leather_chestplate",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:salamander_scale"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "beastfolk_cloak",
+     "name": "Beastfolk Cloak",
+     "icon": "overworld_reborn:beastfolk_cloak",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:beastfolk_cloak",
+       "text": "§o§8Sewn from hides and leaves.§r\n§1▸ +5% speed, +2 health§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Colossus arena\n• Goblin Chieftain\n• Beastfolk traders"
+      }
+     ]
+    },
+    {
+     "id": "elder_bark_chestplate",
+     "name": "Heartwood Bark",
+     "icon": "overworld_reborn:elder_bark_chestplate",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:elder_bark_chestplate",
+       "text": "§o§8The living bark still grows.§r\n§1▸ +4 health, knockback resistance§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Goblin Chieftain"
+      }
+     ]
+    },
+    {
+     "id": "sandstrider_leggings",
+     "name": "Sandstrider Leggings",
+     "icon": "overworld_reborn:sandstrider_leggings",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:sandstrider_leggings",
+       "text": "§o§8Light as the wind over dunes.§r\n§1▸ +8% speed, quiet steps§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Necropolis\n• The Forgotten King"
+      }
+     ]
+    },
+    {
+     "id": "falling_star_boots",
+     "name": "Falling Star Boots",
+     "icon": "overworld_reborn:falling_star_boots",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:falling_star_boots",
+       "text": "§o§8Their owner fears no height.§r\n§1▸ Safe fall distance +3§r\n§1▸ Slightly higher jumps§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Observatory\n• Colossus arena\n• Star Warden\n• Crafting (next page)"
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:falling_star_boots",
+       "count": 1,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "",
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:crystal_shard",
+        "minecraft:diamond_boots",
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tracker_boots",
+     "name": "Tracker Boots",
+     "icon": "overworld_reborn:tracker_boots",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:tracker_boots",
+       "text": "§o§8They tread the forest silently.§r\n§1▸ +8% speed, step up full blocks§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Colossus arena\n• Goblin Chieftain"
+      }
+     ]
+    },
+    {
+     "id": "yeti_fur_boots",
+     "name": "Fur Boots",
+     "icon": "overworld_reborn:yeti_fur_boots",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:yeti_fur_boots",
+       "text": "§o§8Warm even on ice.§r\n§1▸ +2 armor, +6% speed§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Goblin Chieftain"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "relics",
+   "name": "Relics",
+   "icon": "overworld_reborn:starfall_staff",
+   "desc": "Right-click powers and off-hand charms.",
+   "entries": [
+    {
+     "id": "starfall_staff",
+     "name": "Starfall Staff",
+     "icon": "overworld_reborn:starfall_staff",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:starfall_staff",
+       "text": "§o§8Calls the stars down.§r\n§1▸ Use: rain of falling stars where you look§r\n§1▸ Cooldown 30 s§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Observatory\n• Colossus arena\n• Star Warden"
+      }
+     ]
+    },
+    {
+     "id": "kings_sigil",
+     "name": "King's Sigil",
+     "icon": "overworld_reborn:kings_sigil",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:kings_sigil",
+       "text": "§o§8The order of a dead king.§r\n§1▸ Use: strength and resistance for 30 s§r\n§1▸ Cooldown 60 s§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Necropolis\n• Colossus arena\n• The Forgotten King"
+      }
+     ]
+    },
+    {
+     "id": "tyrant_core",
+     "name": "Forge Core",
+     "icon": "overworld_reborn:tyrant_core",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:tyrant_core",
+       "text": "§o§8Torn from the Forge Keeper's chest.§r\n§1▸ Use: fan of three fireballs§r\n§1▸ Cooldown 6 s§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Flame Forge\n• Colossus arena\n• Forge Keeper"
+      }
+     ]
+    },
+    {
+     "id": "treant_seed",
+     "name": "Heartwood Seed",
+     "icon": "overworld_reborn:treant_seed",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:treant_seed",
+       "text": "§o§8Taken from the Heartwood in the Root Sanctum.§r\n§1▸ Use: heals, regeneration, cures poison§r\n§1▸ Cooldown 45 s§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Colossus arena\n• Goblin Chieftain"
+      }
+     ]
+    },
+    {
+     "id": "colossus_heart",
+     "name": "Colossus Heart",
+     "icon": "overworld_reborn:colossus_heart",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:colossus_heart",
+       "text": "§o§8It beats like crystal.§r\n§1▸ Use: resistance and absorption for 10 s§r\n§1▸ In off hand: +2 armor§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Colossus arena\n• Amethyst Colossus"
+      }
+     ]
+    },
+    {
+     "id": "yeti_fang",
+     "name": "Frost Fang",
+     "icon": "overworld_reborn:yeti_fang",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:yeti_fang",
+       "text": "§o§8The cold bites to the bone.§r\n§1▸ Use: freezes nearby enemies§r\n§1▸ Cooldown 20 s§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Goblin Chieftain"
+      }
+     ]
+    },
+    {
+     "id": "queen_stinger",
+     "name": "Sand Stinger",
+     "icon": "overworld_reborn:queen_stinger",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:queen_stinger",
+       "text": "§o§8The venom still drips.§r\n§1▸ Use: dash forward, poisons enemies§r\n§1▸ Cooldown 12 s§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Necropolis\n• The Forgotten King"
+      }
+     ]
+    },
+    {
+     "id": "bog_eye",
+     "name": "Bog Eye",
+     "icon": "overworld_reborn:bog_eye",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:bog_eye",
+       "text": "§o§8It sees through the murk.§r\n§1▸ Use: night vision, water breathing, invisibility§r\n§1▸ Cooldown 90 s§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Goblin Chieftain"
+      }
+     ]
+    },
+    {
+     "id": "pumpkin_lantern",
+     "name": "Reaper's Lantern",
+     "icon": "overworld_reborn:pumpkin_lantern",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:pumpkin_lantern",
+       "text": "§o§8A light that is feared.§r\n§1▸ Use: terror — enemies are weakened and slowed§r\n§1▸ Cooldown 30 s§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Necropolis\n• The Forgotten King"
+      }
+     ]
+    },
+    {
+     "id": "astronomer_pendant",
+     "name": "Astronomer's Pendant",
+     "icon": "overworld_reborn:astronomer_pendant",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:astronomer_pendant",
+       "text": "§o§8Holds the light of a dead star.§r\n§1▸ In off hand: +2 health§r\n§1▸ Saves you from death like a totem§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Observatory\n• Colossus arena\n• Star Warden"
+      }
+     ]
+    },
+    {
+     "id": "crypt_heart",
+     "name": "Crypt Heart",
+     "icon": "overworld_reborn:crypt_heart",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:crypt_heart",
+       "text": "§o§8It still beats.§r\n§1▸ In off hand: +4 health§r\n§4▾ −8% speed§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Necropolis\n• Colossus arena\n• The Forgotten King"
+      }
+     ]
+    },
+    {
+     "id": "obsidian_aegis",
+     "name": "Obsidian Aegis",
+     "icon": "overworld_reborn:obsidian_aegis",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:obsidian_aegis",
+       "text": "§o§8Heavy as a mountain.§r\n§1▸ In off hand: +3 armor, knockback resistance§r\n§4▾ −10% speed§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Flame Forge\n• Colossus arena\n• Forge Keeper"
+      }
+     ]
+    },
+    {
+     "id": "great_tree_seed",
+     "name": "Great Tree Seed",
+     "icon": "overworld_reborn:great_tree_seed",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:great_tree_seed",
+       "text": "§o§8A new forest sleeps inside.§r\n§1▸ In off hand: +3 health, +1 luck§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Root Sanctum vault\n• Colossus arena\n• Goblin Chieftain"
+      }
+     ]
+    },
+    {
+     "id": "wolf_fang_charm",
+     "name": "Wolf Fang Charm",
+     "icon": "overworld_reborn:wolf_fang_charm",
+     "pages": [
+      {
+       "t": "text",
+       "icon": "overworld_reborn:wolf_fang_charm",
+       "text": "§o§8A beastfolk gift.§r\n§1▸ In off hand: +0.5 damage, +3% speed§r"
+      },
+      {
+       "t": "text",
+       "title": "How to get",
+       "text": "• Root Sanctum and beastfolk villages\n• Colossus arena\n• Beastfolk traders"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "craft",
+   "name": "Craft and nature",
+   "icon": "minecraft:brewing_stand",
+   "desc": "Materials, blocks, plants, shrines and potions.",
+   "entries": [
+    {
+     "id": "materials",
+     "name": "Materials",
+     "icon": "overworld_reborn:crystal_shard",
+     "pages": [
+      {
+       "t": "items",
+       "title": "Materials",
+       "items": [
+        "overworld_reborn:crystal_shard",
+        "overworld_reborn:salamander_scale",
+        "overworld_reborn:colossus_core"
+       ],
+       "text": "Shards from crawlers, scales from salamanders, cores from the Colossus."
+      }
+     ]
+    },
+    {
+     "id": "shrine",
+     "name": "Ancient Shrine",
+     "icon": "overworld_reborn:ancient_shrine",
+     "pages": [
+      {
+       "t": "text",
+       "text": "Found in stone circles, druid groves and frost shrines.\n\nTouch it with an empty hand for a random blessing. It then sleeps and wakes later.",
+       "icon": "overworld_reborn:ancient_shrine"
+      },
+      {
+       "t": "items",
+       "title": "Offerings",
+       "items": [
+        "minecraft:gold_ingot",
+        "minecraft:emerald",
+        "overworld_reborn:crystal_shard"
+       ],
+       "text": "An offering makes the blessing stronger and longer, with a gift."
+      }
+     ]
+    },
+    {
+     "id": "potions",
+     "name": "Potions",
+     "icon": "potion:overworld_reborn:salamander",
+     "pages": [
+      {
+       "t": "items",
+       "title": "Crystal Skin",
+       "items": [
+        "potion:minecraft:awkward",
+        "overworld_reborn:crystal_shard",
+        "potion:overworld_reborn:crystal_skin"
+       ],
+       "text": "Awkward potion + crystal shard. Resistance for 3 minutes. Redstone extends it."
+      },
+      {
+       "t": "items",
+       "title": "Salamander",
+       "items": [
+        "potion:minecraft:awkward",
+        "overworld_reborn:salamander_scale",
+        "potion:overworld_reborn:salamander"
+       ],
+       "text": "Awkward potion + salamander scale. Fire resistance 3 min, strength 1.5 min. Redstone extends it."
+      }
+     ]
+    },
+    {
+     "id": "plants",
+     "name": "Plants",
+     "icon": "overworld_reborn:glow_cap",
+     "pages": [
+      {
+       "t": "items",
+       "title": "Glowing plants",
+       "items": [
+        "overworld_reborn:crystal_sprout",
+        "overworld_reborn:glow_cap",
+        "overworld_reborn:ember_bloom",
+        "overworld_reborn:frost_lily"
+       ],
+       "text": "All of them glow. The beastfolk buy glow caps and ember blooms."
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:glowing_moss",
+       "count": 1,
+       "grid": [
+        "minecraft:moss_block",
+        "overworld_reborn:glow_cap",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stone",
+     "name": "Stone and bricks",
+     "icon": "overworld_reborn:jade_bricks",
+     "pages": [
+      {
+       "t": "items",
+       "title": "New blocks",
+       "items": [
+        "overworld_reborn:volcanic_rock",
+        "overworld_reborn:volcanic_bricks",
+        "overworld_reborn:ash_block",
+        "overworld_reborn:jade_stone",
+        "overworld_reborn:jade_bricks",
+        "overworld_reborn:glowing_moss"
+       ],
+       "text": "Bricks can also be cut on a stonecutter."
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:volcanic_bricks",
+       "count": 4,
+       "grid": [
+        "overworld_reborn:volcanic_rock",
+        "overworld_reborn:volcanic_rock",
+        "",
+        "overworld_reborn:volcanic_rock",
+        "overworld_reborn:volcanic_rock",
+        "",
+        "",
+        "",
+        ""
+       ]
+      },
+      {
+       "t": "recipe",
+       "result": "overworld_reborn:jade_bricks",
+       "count": 4,
+       "grid": [
+        "overworld_reborn:jade_stone",
+        "overworld_reborn:jade_stone",
+        "",
+        "overworld_reborn:jade_stone",
+        "overworld_reborn:jade_stone",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lantern",
+     "name": "Crystal lantern",
+     "icon": "minecraft:soul_lantern",
+     "pages": [
+      {
+       "t": "recipe",
+       "result": "minecraft:soul_lantern",
+       "count": 2,
+       "grid": [
+        "overworld_reborn:crystal_shard",
+        "",
+        "",
+        "minecraft:lantern",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

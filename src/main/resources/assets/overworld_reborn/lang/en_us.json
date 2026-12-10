@@ -339,5 +339,7 @@
   "potion.overworld_reborn.mourner": "Mourner's Tears",
   "potion.overworld_reborn.shadow": "Shadow Brew",
   "potion.overworld_reborn.fireblood": "Fireblood",
-  "potion.overworld_reborn.hunter": "Hunter's Draught"
+  "potion.overworld_reborn.hunter": "Hunter's Draught",
+  "item.overworld_reborn.lexicon": "Lexicon of Rebirth",
+  "item.overworld_reborn.lexicon.hint": "Use to open. All about Overworld Reborn"
 }

@@ -339,5 +339,7 @@
   "potion.overworld_reborn.mourner": "Слёзы Плакальщицы",
   "potion.overworld_reborn.shadow": "Настой Тени",
   "potion.overworld_reborn.fireblood": "Огненная кровь",
-  "potion.overworld_reborn.hunter": "Отвар Охотника"
+  "potion.overworld_reborn.hunter": "Отвар Охотника",
+  "item.overworld_reborn.lexicon": "Лексикон Возрождения",
+  "item.overworld_reborn.lexicon.hint": "ПКМ: открыть. Всё о Overworld Reborn"
 }
