@@ -10,7 +10,6 @@ import sprites_hd
 import armor_paint
 import geo_mobs
 import armor as armor_painter
-import models
 from PIL import Image
 
 ROOT = "/home/claude/mod"
@@ -19,7 +18,7 @@ ASSETS = f"{RES}/assets/overworld_reborn"
 JAVA = f"{ROOT}/src/main/java/com/overworldreborn"
 CJAVA = f"{ROOT}/src/client/java/com/overworldreborn/client"
 
-for d in ("textures/item", "textures/entity", "models/item", "items", "reborn_models", "lang", "equipment"):
+for d in ("textures/item", "textures/entity", "models/item", "items", "lang", "equipment"):
     p = f"{ASSETS}/{d}"
     if os.path.exists(p):
         shutil.rmtree(p)
@@ -264,14 +263,7 @@ for e in ENTITIES:
         nv = 3 if eid in ("beastfolk", "beastfolk_warrior") else 1
         java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new GeoMobRenderer<>(ctx, "{eid}", {shadow}f, {nv}));')
     else:
-        m = models.build(eid)
-        wjson(f"{ASSETS}/reborn_models/{eid}.json", m.spec())
-        variants = models.VARIANTS.get(eid, [None])
-        for i, rec in enumerate(variants):
-            m.paint(seed=i, recolor=rec).save(f"{ASSETS}/textures/entity/{eid}{'' if i == 0 else '_' + str(i)}.png")
-        shadow = round(min(2.0, w * 0.55), 2)
-        java_client.append(f'\t\tEntityModelLayerRegistry.registerModelLayer(SpecRenderer.layer("{eid}"), () -> ModelSpec.get("{eid}").createLayer());')
-        java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new SpecRenderer<{cls}>(ctx, "{eid}", {shadow}f, {e["scale"]}f, {len(variants)}));')
+        raise SystemExit(f"entity {eid}: no renderer (add it to geo_mobs.BUILDERS or mark it geo)")
     vrecolor.egg(e["egg"][0], e["egg"][1], f"{ASSETS}/textures/item/{eid}_spawn_egg.png")
     wjson(f"{ASSETS}/models/item/{eid}_spawn_egg.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"overworld_reborn:item/{eid}_spawn_egg"}})
     wjson(f"{ASSETS}/items/{eid}_spawn_egg.json", {"model": {"type": "minecraft:model", "model": f"overworld_reborn:item/{eid}_spawn_egg"}})
