@@ -37,6 +37,11 @@ public abstract class RebornMonster extends Monster implements GeoEntity {
 	private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
 	@Override
+	protected void tickDeath() {
+		MobAnims.tickDeath(this);
+	}
+
+	@Override
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
 		MobAnims.register(this, controllers);
 	}

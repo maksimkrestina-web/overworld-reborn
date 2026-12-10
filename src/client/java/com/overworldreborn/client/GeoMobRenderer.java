@@ -1,6 +1,7 @@
 package com.overworldreborn.client;
 
 import com.overworldreborn.OverworldReborn;
+import com.overworldreborn.entity.MobAnims;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
@@ -25,10 +26,25 @@ public class GeoMobRenderer<T extends Mob & GeoAnimatable, R extends LivingEntit
 
 	public GeoMobRenderer(EntityRendererProvider.Context context, String name, float shadow, int variants) {
 		super(context, new DefaultedEntityGeoModel<T>(OverworldReborn.id(name), "head") {
+			private String model(int v) {
+				return MobAnims.modelFor(name, v);
+			}
+
+			@Override
+			public Identifier getModelResource(GeoRenderState state) {
+				int v = state.getOrDefaultGeckolibData(VARIANT, 0);
+				return variants > 1 ? OverworldReborn.id("entity/" + model(v)) : super.getModelResource(state);
+			}
+
 			@Override
 			public Identifier getTextureResource(GeoRenderState state) {
 				int v = state.getOrDefaultGeckolibData(VARIANT, 0);
-				return v <= 0 ? super.getTextureResource(state) : OverworldReborn.id("textures/entity/" + name + "_" + v + ".png");
+				return variants > 1 ? OverworldReborn.id("textures/entity/" + model(v) + ".png") : super.getTextureResource(state);
+			}
+
+			@Override
+			public Identifier getAnimationResource(T animatable) {
+				return variants > 1 ? OverworldReborn.id("entity/" + MobAnims.modelOf(animatable)) : super.getAnimationResource(animatable);
 			}
 		});
 		this.variants = variants;
@@ -39,12 +55,12 @@ public class GeoMobRenderer<T extends Mob & GeoAnimatable, R extends LivingEntit
 
 	@Override
 	protected float getDeathMaxRotation(GeoRenderState renderState) {
-		return this.boss ? 0f : super.getDeathMaxRotation(renderState);
+		return 0f;
 	}
 
 	@Override
 	public void extractRenderState(T entity, R state, float partialTick) {
 		super.extractRenderState(entity, state, partialTick);
-		if (this.variants > 1) state.addGeckolibData(VARIANT, Math.floorMod(entity.getUUID().hashCode(), this.variants));
+		if (this.variants > 1) state.addGeckolibData(VARIANT, MobAnims.variantOf(entity));
 	}
 }

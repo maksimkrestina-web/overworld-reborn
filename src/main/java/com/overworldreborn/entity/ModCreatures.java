@@ -55,6 +55,11 @@ public final class ModCreatures {
 		private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
 		@Override
+		protected void tickDeath() {
+			MobAnims.tickDeath(this);
+		}
+
+		@Override
 		public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
 			MobAnims.register(this, controllers);
 		}

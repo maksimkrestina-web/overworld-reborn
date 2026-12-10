@@ -55,6 +55,11 @@ public final class Beastfolk {
 		private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
 		@Override
+		protected void tickDeath() {
+			MobAnims.tickDeath(this);
+		}
+
+		@Override
 		public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
 			MobAnims.register(this, controllers);
 		}
@@ -135,6 +140,7 @@ public final class Beastfolk {
 		@Override
 		public InteractionResult mobInteract(Player player, InteractionHand hand) {
 			this.ensureTrades();
+			if (!this.level().isClientSide() && !this.isDeadOrDying()) this.triggerAnim("action", "cast");
 			return super.mobInteract(player, hand);
 		}
 
@@ -154,6 +160,11 @@ public final class Beastfolk {
 		}
 
 		private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+
+		@Override
+		protected void tickDeath() {
+			MobAnims.tickDeath(this);
+		}
 
 		@Override
 		public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
@@ -194,6 +205,55 @@ public final class Beastfolk {
 			this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 			this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers(Warrior.class));
 			this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, true));
+		}
+
+		@Override
+		public boolean removeWhenFarAway(double distance) {
+			return false;
+		}
+	}
+
+	/** Beastfolk children: harmless, curious, run from danger. */
+	public static class Child extends PathfinderMob implements GeoEntity {
+		private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+
+		public Child(EntityType<? extends PathfinderMob> type, Level level) {
+			super(type, level);
+		}
+
+		public static AttributeSupplier.Builder createAttributes() {
+			return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 14).add(Attributes.MOVEMENT_SPEED, 0.3);
+		}
+
+		@Override
+		protected void registerGoals() {
+			this.goalSelector.addGoal(0, new FloatGoal(this));
+			this.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.PanicGoal(this, 1.6));
+			this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
+			this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
+			this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+		}
+
+		@Override
+		protected void tickDeath() {
+			MobAnims.tickDeath(this);
+		}
+
+		@Override
+		public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+			MobAnims.register(this, controllers);
+		}
+
+		@Override
+		public AnimatableInstanceCache getAnimatableInstanceCache() {
+			return this.geoCache;
+		}
+
+		@Override
+		public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+			boolean hurt = super.hurtServer(level, source, amount);
+			if (hurt && !this.isDeadOrDying()) this.triggerAnim("hurt", "hurt");
+			return hurt;
 		}
 
 		@Override

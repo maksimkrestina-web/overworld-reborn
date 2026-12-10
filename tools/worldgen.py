@@ -84,6 +84,8 @@ for (x, z, eid) in ((cx + 3, cz + 4, "beastfolk"), (cx - 4, cz + 3, "beastfolk")
                     (cx + 3, cz + 10, "beastfolk_warrior"), (cx - 3, cz - 10, "beastfolk_warrior"), (cx - 4, cz - 4, "beastfolk_warrior")):
     add_entity(sh, x, P + 1, z, f"{NS}:{eid}")
 add_entity(sh, cx + 9, G + 1, cz + 2, f"{NS}:beastfolk_warrior")
+for (x, z) in ((cx + 1, cz + 6), (cx - 2, cz - 6)):
+    add_entity(sh, x, P + 1, z, f"{NS}:beastfolk_child")
 add_entity(sh, cx - 9, G + 1, cz - 3, f"{NS}:beastfolk_warrior")
 sh.finalize()
 put(f"data/{NS}/structure/forest_shrine/great_tree_village.nbt"''')

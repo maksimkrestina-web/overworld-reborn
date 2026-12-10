@@ -259,9 +259,9 @@ for e in ENTITIES:
     java_eggs.append(f'\tpublic static final Item {const(eid)}_SPAWN_EGG = register("{eid}_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.{const(eid)})));')
     if e.get("geo"):
         java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ColossusRenderer::new);')
-    elif eid in geo_mobs.BUILDERS:
+    elif eid in geo_mobs.BUILDERS or eid == "beastfolk_child":
         shadow = round(min(1.5, w * 0.55), 2)
-        nv = 3 if eid in ("beastfolk", "beastfolk_warrior") else 1
+        nv = 2 if eid.startswith("beastfolk") else 1
         java_client.append(f'\t\tEntityRenderers.register(ModEntities.{const(eid)}, ctx -> new GeoMobRenderer<>(ctx, "{eid}", {shadow}f, {nv}));')
     else:
         m = models.build(eid)

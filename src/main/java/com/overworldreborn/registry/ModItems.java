@@ -151,6 +151,7 @@ public final class ModItems {
 	public static final Item JADE_MANTIS_SPAWN_EGG = register("jade_mantis_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.JADE_MANTIS)));
 	public static final Item BEASTFOLK_SPAWN_EGG = register("beastfolk_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.BEASTFOLK)));
 	public static final Item BEASTFOLK_WARRIOR_SPAWN_EGG = register("beastfolk_warrior_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.BEASTFOLK_WARRIOR)));
+	public static final Item BEASTFOLK_CHILD_SPAWN_EGG = register("beastfolk_child_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.BEASTFOLK_CHILD)));
 	public static final Item FOREST_DEER_SPAWN_EGG = register("forest_deer_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.FOREST_DEER)));
 	public static final Item CRYSTAL_BEETLE_SPAWN_EGG = register("crystal_beetle_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.CRYSTAL_BEETLE)));
 	public static final Item ASH_BOAR_SPAWN_EGG = register("ash_boar_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.ASH_BOAR)));
