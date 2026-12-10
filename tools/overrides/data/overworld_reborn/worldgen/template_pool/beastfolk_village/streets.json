@@ -1,0 +1,41 @@
+{
+  "fallback": "overworld_reborn:beastfolk_village/terminators",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "overworld_reborn:beastfolk_village/street_long",
+        "processors": "overworld_reborn:beastfolk_street",
+        "projection": "terrain_matching"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "overworld_reborn:beastfolk_village/street_mid",
+        "processors": "overworld_reborn:beastfolk_street",
+        "projection": "terrain_matching"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "overworld_reborn:beastfolk_village/street_short",
+        "processors": "overworld_reborn:beastfolk_street",
+        "projection": "terrain_matching"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "overworld_reborn:beastfolk_village/crossroad",
+        "processors": "overworld_reborn:beastfolk_street",
+        "projection": "terrain_matching"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fallback": "overworld_reborn:beastfolk_village/houses",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "overworld_reborn:beastfolk_village/great_hall",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
