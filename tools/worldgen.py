@@ -4,9 +4,14 @@ import json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import ITEMS, ENTITIES
 
-BUILD = "/home/claude/build"
-RES = "/home/claude/mod/src/main/resources"
+from paths import RES, BUILDER as BUILD, VANILLA_DATA, TOOLS, need, need_vanilla, clean_generated, apply_overrides
+
 PARTS = ["part_head", "part_biomes3", "part_caves", "part_ores", "part_features3", "part_nbt", "part_sign", "part_structures3"]
+need_vanilla()
+for _p in PARTS:
+    need(f"{BUILD}/{_p}.py", f"data-pack builder part {_p}.py",
+         "worldgen.py patches the old v3 data-pack builder, which is not in the repository. "
+         "Put part_*.py into tools/builder/ or set OWR_BUILDER to their folder.")
 src = {p: open(f"{BUILD}/{p}.py", encoding="utf-8").read() for p in PARTS}
 EXTRA_LANG = {}
 
@@ -431,7 +436,7 @@ for key, names in BIOME_DECO.items():
     b["features"][9] += [d for d in DECO_ORDER if d in want]
 
 # ================================================================ BIGGER, PRETTIER VANILLA TREES
-VCF = "/home/claude/vanilla/data/data/minecraft/worldgen/configured_feature"
+VCF = os.path.join(VANILLA_DATA, "worldgen", "configured_feature")
 n_trees = 0
 for fn in sorted(os.listdir(VCF)):
     d = json.load(open(os.path.join(VCF, fn)))
@@ -617,7 +622,7 @@ put(f"data/{NS}/loot_table/entities/magma_salamander.json", {"type": "minecraft:
 
 # ================================================================ WRITE
 DATA = os.path.join(RES, "data")
-if os.path.exists(DATA): shutil.rmtree(DATA)
+clean_generated([DATA])
 n = 0
 for rel, obj in FILES.items():
     if not rel.startswith("data/"): continue
@@ -628,6 +633,10 @@ for rel, obj in FILES.items():
     else:
         t = json.dumps(obj, ensure_ascii=False, indent=1); json.loads(t); open(p, "w", encoding="utf-8").write(t)
     n += 1
+# lang keys for signs, structures, potions... are kept in tools/worldgen_lang.json; gen_mod.py merges them into lang/,
+# so running gen_mod.py on its own never drops them.
+json.dump({k: list(v) for k, v in EXTRA_LANG.items()},
+          open(os.path.join(TOOLS, "worldgen_lang.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for code_, idx in (("ru_ru", 0), ("en_us", 1)):
     p = f"{RES}/assets/{NS}/lang/{code_}.json"
     d = json.load(open(p, encoding="utf-8"))
@@ -635,14 +644,4 @@ for code_, idx in (("ru_ru", 0), ("en_us", 1)):
     json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("data files:", n, "structures:", sorted(G["STRUCT"]))
 
-# ---------------------------------------------------------------- user-made assets win over generated ones
-import shutil as _sh
-_OV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "overrides")
-_n = 0
-for _root, _dirs, _files in os.walk(_OV):
-    for _f in _files:
-        _src = os.path.join(_root, _f)
-        _dst = os.path.join(RES, os.path.relpath(_src, _OV))
-        os.makedirs(os.path.dirname(_dst), exist_ok=True)
-        _sh.copy(_src, _dst); _n += 1
-print("user overrides:", _n)
+apply_overrides()

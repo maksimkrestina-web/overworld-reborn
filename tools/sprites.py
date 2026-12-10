@@ -1,6 +1,6 @@
 """Procedural 16x16 pixel-art item sprites with outlines and shading."""
 from PIL import Image
-import math, random
+import math, random, zlib
 
 
 def hexc(h):
@@ -423,7 +423,7 @@ def moss(p):
 def egg(primary, secondary):
     c = Canvas()
     a, b = shades(primary), shades(secondary)
-    rnd = random.Random(hash(primary + secondary) & 0xffff)
+    rnd = random.Random(zlib.crc32((primary + secondary).encode()) & 0xffff)  # not hash(): str hashes change every run
     for y in range(2, 15):
         for x in range(3, 13):
             if ((x - 7.5) / 4.6) ** 2 + ((y - 8.8) / 6.0) ** 2 <= 1 - (0.15 if y < 5 else 0):

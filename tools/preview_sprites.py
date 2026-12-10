@@ -1,5 +1,6 @@
 import sys
-sys.path.insert(0, "/home/claude/mod/tools")
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sprites import SHAPES, egg
 from PIL import Image
 

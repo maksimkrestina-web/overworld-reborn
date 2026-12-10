@@ -6,7 +6,7 @@ from PIL import Image
 from models import shade, hexc
 from icons import jappa
 
-VT = "/home/claude/va/mca/assets/minecraft/textures"
+from paths import VANILLA_TEXTURES as VT
 STICK = {(40, 30, 11), (73, 54, 21), (104, 78, 30), (137, 103, 39)}
 
 TEMPLATE = {

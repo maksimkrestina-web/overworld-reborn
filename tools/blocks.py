@@ -4,7 +4,8 @@ plants are hand-drawn pixel sprites."""
 import json, os, random
 from PIL import Image
 
-VB = "/home/claude/va/blocks"
+from paths import VANILLA_TEXTURES
+VB = os.path.join(VANILLA_TEXTURES, "block")
 
 BLOCKS = [
     dict(id="volcanic_rock", kind="cube", tool="pickaxe", hard=1.8, sound="BASALT", color="COLOR_BLACK", ru="Вулканическая порода", en="Volcanic Rock"),

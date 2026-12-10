@@ -1,0 +1,122 @@
+{
+ "sign.overworld_reborn.l0": [
+  "Здесь покоится",
+  "Here lies"
+ ],
+ "sign.overworld_reborn.l1": [
+  "Забытый Король",
+  "the Forgotten King"
+ ],
+ "sign.overworld_reborn.l2": [
+  "Не тревожь сон",
+  "Do not wake him"
+ ],
+ "entity.overworld_reborn.named.0": [
+  "Звёздный страж",
+  "Star Guardian"
+ ],
+ "entity.overworld_reborn.named.1": [
+  "Страж склепа",
+  "Crypt Guard"
+ ],
+ "entity.overworld_reborn.named.2": [
+  "Иссохший латник",
+  "Withered Man-at-Arms"
+ ],
+ "entity.overworld_reborn.named.3": [
+  "Костяной лучник",
+  "Bone Archer"
+ ],
+ "entity.overworld_reborn.named.4": [
+  "Забытый Король",
+  "The Forgotten King"
+ ],
+ "entity.overworld_reborn.named.5": [
+  "Гигантский паук",
+  "Giant Spider"
+ ],
+ "entity.overworld_reborn.named.6": [
+  "Ядовитый прыгун",
+  "Venomous Leaper"
+ ],
+ "entity.overworld_reborn.named.7": [
+  "Пламенный дух",
+  "Flame Spirit"
+ ],
+ "entity.overworld_reborn.named.8": [
+  "Сердце горна",
+  "Forge Heart"
+ ],
+ "entity.overworld_reborn.named.9": [
+  "Кузнец-изгнанник",
+  "Exiled Smith"
+ ],
+ "entity.overworld_reborn.named.10": [
+  "Лесной браконьер",
+  "Forest Poacher"
+ ],
+ "entity.overworld_reborn.named.11": [
+  "Звёздный ползун",
+  "Star Crawler"
+ ],
+ "entity.overworld_reborn.named.12": [
+  "Утопленник склепа",
+  "Crypt Drowned"
+ ],
+ "entity.overworld_reborn.named.13": [
+  "Хранитель горна",
+  "Forge Keeper"
+ ],
+ "entity.overworld_reborn.named.14": [
+  "Вождь гоблинов",
+  "Goblin Chieftain"
+ ],
+ "entity.overworld_reborn.named.15": [
+  "Саламандра горна",
+  "Forge Salamander"
+ ],
+ "entity.overworld_reborn.named.16": [
+  "Гоблин-налётчик",
+  "Goblin Raider"
+ ],
+ "structure.overworld_reborn.boss_arena_crystal": [
+  "Арена Колосса",
+  "Colossus Arena"
+ ],
+ "filled_map.overworld_reborn.abandoned_observatory": [
+  "Карта Звёздной обсерватории",
+  "Star Observatory Map"
+ ],
+ "filled_map.overworld_reborn.forgotten_crypt": [
+  "Карта Забытого некрополя",
+  "Forgotten Necropolis Map"
+ ],
+ "filled_map.overworld_reborn.flame_forge": [
+  "Карта Пламенной кузни",
+  "Flame Forge Map"
+ ],
+ "filled_map.overworld_reborn.root_sanctum": [
+  "Карта Святилища корней",
+  "Root Sanctum Map"
+ ],
+ "potion.overworld_reborn.stargazer": [
+  "Эликсир Звездочёта",
+  "Stargazer's Elixir"
+ ],
+ "potion.overworld_reborn.mourner": [
+  "Слёзы Плакальщицы",
+  "Mourner's Tears"
+ ],
+ "potion.overworld_reborn.shadow": [
+  "Настой Тени",
+  "Shadow Brew"
+ ],
+ "potion.overworld_reborn.fireblood": [
+  "Огненная кровь",
+  "Fireblood"
+ ],
+ "potion.overworld_reborn.hunter": [
+  "Отвар Охотника",
+  "Hunter's Draught"
+ ]
+}

@@ -6,7 +6,8 @@ import colorsys, json, math, os, random
 from PIL import Image
 
 OUT_C = (10, 14, 48, 255)
-USER_STAR = "/mnt/user-data/uploads/5dbe749f-image.png"
+# the user's own hand-drawn star blade (14-frame strip); also copied by paths.apply_overrides()
+USER_STAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "overrides", "assets", "overworld_reborn", "textures", "item", "star_blade.png")
 
 
 def hx(h):
