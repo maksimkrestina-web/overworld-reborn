@@ -514,7 +514,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
-		this.heaveBudget = 40;
+		this.heaveBudget = 26;            // floor blocks set jumping per tick: keeps phones smooth
 		this.soundBudget = 4;
 		if (this.center == null) this.center = this.findArenaCenter(level);
 		boolean charging = this.attack == Attack.CHARGE && this.attackTick > Action.WINDUP.ticks;
@@ -819,12 +819,12 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				continue;
 			}
 			for (double r = from; r < w.radius; r += 0.7) {       // the floor jumps along the front
-				int steps = Math.max(8, (int) (r * Math.PI * 2 / 1.25));
+				int steps = Math.max(8, (int) (r * Math.PI * 2 / 1.5));
 				double off = this.random.nextDouble();
 				for (int i = 0; i < steps; i++) {
 					double a = (i + off) * Math.PI * 2 / steps;
 					BlockPos b = BlockPos.containing(w.center.x + Math.cos(a) * r, w.center.y - 1, w.center.z + Math.sin(a) * r);
-					if (w.popped.add(b.asLong())) this.heave(level, b, w.lift, 9);
+					if (w.popped.add(b.asLong())) this.heave(level, b, w.lift, 8);
 				}
 			}
 			if (w.damage <= 0) continue;
