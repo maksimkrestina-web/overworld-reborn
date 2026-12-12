@@ -9,6 +9,8 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import org.jspecify.annotations.Nullable;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -37,6 +39,12 @@ public class ColossusRenderer<R extends LivingEntityRenderState & GeoRenderState
 	@Override
 	protected float getDeathMaxRotation(GeoRenderState renderState) {
 		return 0f;
+	}
+
+	/** Red when hit, but not for the whole five-second death: it cracks apart in its own colours. */
+	@Override
+	public int getPackedOverlay(Colossus entity, @Nullable Void related, float u, float partialTick) {
+		return OverlayTexture.pack(OverlayTexture.u(u), OverlayTexture.v(entity.hurtTime > 0 && entity.deathTime == 0));
 	}
 
 	/** A beam reaches far past the body, so it must stay visible when the boss itself is off screen. */

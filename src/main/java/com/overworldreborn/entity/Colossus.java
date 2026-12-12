@@ -1307,7 +1307,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			this.impact(level, this.position(), 7, this.dmg(13f), 2.4, 1.15f);
 			this.debris(level, core, 16, 0.6, 0.7f);
 			this.spikeRing(this.position(), 3, 8, 0, 0, 0.9f, 40, 24);
-			Cinema.flash(level, this.position(), 20, 0x66C060FF, 8);
+			Cinema.flash(level, this.position(), 20, 0x4CC060FF, 8);
 			if (this.phase() >= 1) this.groundWave(level, this.position(), 8, 14, this.dmg(6f));
 		}
 	}
@@ -1335,7 +1335,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 						if (level.getEntitiesOfClass(LivingEntity.class, new AABB(p)).isEmpty()) this.hazards.barrier(level, p, life);
 					}
 					Vec3 p = mid.add(dx, 0, dz);
-					this.spike(p, Math.abs(dx + dz) % 3, 0, 1.25f + this.random.nextFloat() * 0.2f, -10, yawBetween(p, mid), life);
+					this.spike(p, Math.abs(dx + dz) % 3, 0, 0.95f + this.random.nextFloat() * 0.15f, 4, yawBetween(p, mid), life);
 				}
 			}
 			Vec3 out = Vec3.atBottomCenterOf(this.cage.relative(gap, 2));
@@ -1396,7 +1396,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		if (t == BLEND + 88) {
 			this.playSound(ModSounds.ROAR, 5.0f, 0.9f);
 			this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 3.0f, 0.6f);
-			Cinema.flash(level, this.position(), 48, 0x70C060FF, 12);
+			Cinema.flash(level, this.position(), 48, 0x58C060FF, 12);
 			Cinema.shake(level, this.position(), 48, 1.0f, 24);
 			ColossusFx.create(level, Kind.RING, floor(level, this.position()), 0, 1.6f, 16).length(16).color(VIOLET).spawn();
 			this.spikeRing(this.position(), 7, 12, 0, 0, 1.1f, 25, 40);
