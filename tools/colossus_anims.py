@@ -135,6 +135,15 @@ def main():
     }
     for name, anim in made.items():
         anims[PREFIX + name] = anim
+    fists = lambda bone, ch, t, v: fists_up(bone, ch, v)
+    # tear a boulder out of the floor, lift it overhead and hurl it
+    made["boulder_throw"] = build(anims, 3.0, [(0.0, *idle), (0.5, "attack_slam", 1.2), (1.0, "skyfall", 1.5), (1.7, "skyfall", 1.5),
+                                               (1.85, "attack_slam", 1.2), (2.4, "attack_slam", 1.75), (3.0, *idle)], fists)
+    # both fists driven into the floor and held there while the crystal forest grows
+    made["forest"] = build(anims, 4.5, [(0.0, *idle), (0.5, "attack_slam", 0.85), (0.8, "attack_slam", 1.2), (3.6, "attack_slam", 1.2),
+                                        (4.0, "attack_slam", 1.75), (4.5, *idle)], chain(fists, shake(0.9, 3.5, ("chest", "arm_l", "arm_r"), 1.5)))
+    for name, anim in made.items():
+        anims[PREFIX + name] = anim
     for path in FILES:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
