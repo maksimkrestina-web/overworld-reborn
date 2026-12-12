@@ -813,13 +813,18 @@
       },
       {
        "t": "text",
-       "text": "Sweeps and stomps, spike lines, volleys, a chest beam, a blink behind you.\n\n§lLeap§r: lands on the red circle.\n§lStarfall§r: step out of the circles.\n§lVortex§r: drags you in and bursts.",
+       "text": "A §lred rune§r on the floor fills up: when it is full, something hits there. A red lane works the same along a line.\n\n§lLeap§r and §lStarfall§r land on runes.\n§lBoulder§r: thrown at a rune, it bursts into shards.",
        "title": "Attacks"
       },
       {
        "t": "text",
-       "text": "§lCage§r: leave through the gap.\n§lRings§r on the ground: jump them.\n\nBelow half: a charge (stunned if it hits a pillar) and a §lspinning beam§r: stand close or jump.\n\nBelow a quarter: frenzy.",
-       "title": "Defence"
+       "text": "A §lwave§r through the floor: jump as the blocks heave next to you.\n§lVortex§r drags you in and bursts: run between the pulls.\n§lCage§r: leave through the gap before the middle is impaled.",
+       "title": "Dodging"
+      },
+      {
+       "t": "text",
+       "text": "Below half: a §lcharge§r (stunned if it hits a pillar), a §lspinning beam§r (stand close or jump) and the §lcrystal forest§r: a chessboard of runes, stand on the empty squares.\n\nBelow a quarter: frenzy.",
+       "title": "Rage"
       },
       {
        "t": "text",
