@@ -33,6 +33,13 @@ public class CrystalShard extends AbstractHurtingProjectile implements GeoEntity
 	private int homingTicks;
 	private double speed = 0.9;
 	private boolean arcing;
+	private boolean harmless;
+
+	/** A shard that is only there to be seen (the Colossus's meteors deal their damage on the floor). */
+	public CrystalShard harmless() {
+		this.harmless = true;
+		return this;
+	}
 
 	public enum Kind { AMETHYST, SOUL, FIRE, STAR, POISON, FROST }
 
@@ -114,7 +121,7 @@ public class CrystalShard extends AbstractHurtingProjectile implements GeoEntity
 
 	@Override
 	protected boolean canHitEntity(Entity target) {
-		if (!super.canHitEntity(target) || target == this.getOwner()) return false;
+		if (this.harmless || !super.canHitEntity(target) || target == this.getOwner()) return false;
 		if (this.getOwner() instanceof net.minecraft.world.entity.player.Player) {
 			return !(target instanceof net.minecraft.world.entity.player.Player) && target instanceof net.minecraft.world.entity.LivingEntity;
 		}

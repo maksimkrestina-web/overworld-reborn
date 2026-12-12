@@ -813,8 +813,13 @@
       },
       {
        "t": "text",
-       "text": "Sweeps and stomps up close, waves, crystal volleys, a prism beam, dashes.\n\nBelow half health it also charges; below a quarter it goes into a frenzy.",
+       "text": "Sweeps and stomps, spike lines, volleys, a chest beam, a blink behind you.\n\n§lLeap§r: lands on the red circle.\n§lStarfall§r: step out of the circles.\n§lVortex§r: drags you in and bursts.",
        "title": "Attacks"
+      },
+      {
+       "t": "text",
+       "text": "§lCage§r: leave through the gap.\n§lRings§r on the ground: jump them.\n\nBelow half: a charge (stunned if it hits a pillar) and a §lspinning beam§r: stand close or jump.\n\nBelow a quarter: frenzy.",
+       "title": "Defence"
       },
       {
        "t": "text",

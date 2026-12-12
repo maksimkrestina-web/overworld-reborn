@@ -96,6 +96,22 @@ public abstract class RebornBoss extends RebornMonster {
 		return this.staggerTicks > 0;
 	}
 
+	/** Knocks the boss off balance outright (it rammed something): same as a guard break. */
+	protected void stun(ServerLevel level, int ticks) {
+		if (this.staggerTicks >= ticks) return;
+		this.staggerTicks = ticks;
+		this.recentDamage = 0;
+		this.pendingAbility = -1;
+		this.onStagger(level);
+		Abilities.sound(level, this, SoundEvents.ANVIL_LAND, 1.2f, 0.6f);
+	}
+
+	/** For bosses that save their fight: the phase change already happened before the world was closed. */
+	protected void restoreEnraged(BossEvent.BossBarColor color) {
+		this.enraged = true;
+		this.bossEvent.setColor(color);
+	}
+
 	private void introduce(ServerLevel level) {
 		this.introduced = true;
 		String path = BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()).getPath();

@@ -305,8 +305,10 @@ def build(code):
         entry("amethyst_colossus", lang[f"entity.{NS}.amethyst_colossus"], M("colossus_core"), [
             text(f"§o{lang[f'boss.{NS}.amethyst_colossus.title']}§r\n\nЗдоровье: 760\n\nПробуждается Резонансной призмой на магнетите в центре арены.",
                  f"§o{lang[f'boss.{NS}.amethyst_colossus.title']}§r\n\nHealth: 760\n\nAwakened with a Resonant Prism on the lodestone in the arena.", icon=M("amethyst_colossus_spawn_egg")),
-            text("Взмахи и топот вблизи, волны, залпы кристаллов, луч из призмы, рывки.\n\nНиже половины здоровья добавляется таранный разбег, ниже четверти — кристальное безумие.",
-                 "Sweeps and stomps up close, waves, crystal volleys, a prism beam, dashes.\n\nBelow half health it also charges; below a quarter it goes into a frenzy.", title=("Атаки", "Attacks")),
+            text("Взмахи и топот, волны шипов, залпы, луч из груди, рывок за спину.\n\n§lПрыжок§r: падает в красный круг.\n§lЗвездопад§r: уходите из кругов.\n§lВихрь§r: тянет к себе и взрывается.",
+                 "Sweeps and stomps, spike lines, volleys, a chest beam, a blink behind you.\n\n§lLeap§r: lands on the red circle.\n§lStarfall§r: step out of the circles.\n§lVortex§r: drags you in and bursts.", title=("Атаки", "Attacks")),
+            text("§lКлетка§r: выбегайте через проход.\n§lКольца§r по земле перепрыгивайте.\n\nНиже половины: таранный разбег (врежется в столп — оглушён) и §lкруговой луч§r: встаньте вплотную или прыгайте.\n\nНиже четверти — безумие.",
+                 "§lCage§r: leave through the gap.\n§lRings§r on the ground: jump them.\n\nBelow half: a charge (stunned if it hits a pillar) and a §lspinning beam§r: stand close or jump.\n\nBelow a quarter: frenzy.", title=("Защита", "Defence")),
             text("На половине здоровья Колосс поднимает четыре аметистовых столпа. Пока они стоят, он лечится и почти не получает урона.\n\n§lРазбейте столпы киркой!",
                  "At half health it raises four amethyst pillars. While they stand it heals and takes little damage.\n\n§lMine the pillars!", title=("Столпы", "Pillars")),
             shelf(("Добыча", "Drops"), [M("colossus_core"), M("crystal_shard"), M("colossus_heart"), M("amethyst_greatsword"), V("diamond"), V("trial_key")],
