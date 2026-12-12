@@ -3,13 +3,19 @@ package com.overworldreborn.entity;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
+import com.overworldreborn.entity.fx.Cinema;
+import com.overworldreborn.entity.fx.ColossusFx;
+import com.overworldreborn.entity.fx.ColossusFx.Kind;
+import com.overworldreborn.entity.fx.HeaveBlock;
 import com.overworldreborn.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -18,6 +24,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -58,7 +65,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * The Amethyst Colossus. A state-machine boss: every attack is a timed sequence that plays a GeckoLib
- * animation and acts on specific ticks. Its crystals are real blocks that shatter again after a few seconds.
+ * animation and acts on specific ticks. What it does to the arena is shown with real geometry
+ * ({@link ColossusFx}: crystals bursting from the floor, runes, shockwave walls, falling crystal masses, and
+ * {@link HeaveBlock}: the floor itself heaving) and with camera shake, flashes and cinema bars ({@link Cinema}).
+ * Particles are only accents.
  *
  * The body animation is chosen by the server and synced as entity data ({@link Action}); the client's
  * controller just plays it. (GeckoLib's triggered animations are not used for the body: a finished trigger
@@ -75,6 +85,12 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private static final EntityDataAccessor<Boolean> WALKING = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Byte> ACTION = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.BYTE);
 	private static final EntityDataAccessor<Integer> ACTION_SEQ = SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.INT);
+	@SuppressWarnings("unchecked")
+	private static final EntityDataAccessor<Optional<BlockPos>>[] PYLON = new EntityDataAccessor[] {
+			SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.OPTIONAL_BLOCK_POS),
+			SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.OPTIONAL_BLOCK_POS),
+			SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.OPTIONAL_BLOCK_POS),
+			SynchedEntityData.defineId(Colossus.class, EntityDataSerializers.OPTIONAL_BLOCK_POS)};
 
 	public static final int BEAM_OFF = 0, BEAM_AIM = 1, BEAM_FIRE = 2, BEAM_TWIN = 3, BEAM_TWIN_AIM = 4;
 	/** Half angle between the two beams of the twin sweep, degrees. */
@@ -87,9 +103,10 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private static final int BLEND = 6;
 	private static final int BEAM_CHARGE_END = BLEND + 48, BEAM_FIRE_END = BLEND + 96;   // laser_start / laser_end
 	private static final int LEAP_START = BLEND + 11, LEAP_LAND = BLEND + 32;
-	private static final int METEOR_FALL = 24;
+	private static final int METEOR_FALL = 30, BOULDER_FLIGHT = 20;
+	private static final float BOULDER_GRAVITY = 0.06f;
 	private static final String MODEL = "amethyst_colossus";
-	private static final int PURPLE = 0xB040FF, PALE = 0xE0A8FF, DANGER = 0xFF3060;
+	private static final int RED = ColossusFx.RED, VIOLET = ColossusFx.VIOLET, PALE = ColossusFx.PALE;
 
 	/** Body animations with their on-screen length in ticks. */
 	private enum Action {
@@ -97,7 +114,8 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		SLAM("attack_slam", 54), VOLLEY("shard_volley", 64), FISTS("shoot_projectiles", 58), LASER("laser", 132),
 		WINDUP("dash_windup", 18), CHARGE("dash_windup", 18, "dash", 10, "dash_end", 20), ROAR("roar", 68),
 		STAGGER("stagger", 30), PHASE("stagger", 30, "roar", 68), COMBO("attack_combo", 97), LEAP("leap_slam", 52),
-		SKYFALL("skyfall", 70), VORTEX("vortex", 80), PRISON("prison", 60);
+		SKYFALL("skyfall", 70), VORTEX("vortex", 80), PRISON("prison", 60), SPAWN("spawn", 112),
+		BOULDER("boulder_throw", 60), FOREST("forest", 90);
 
 		final RawAnimation animation;
 		final int ticks;
@@ -117,7 +135,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 
 	private enum Attack {
 		NONE(0), SWEEP(50), STOMP(90), BARRAGE(120), FAN(110), WAVE(130), BEAM(260), BLINK(140), ROAR(0), CHARGE(170),
-		SHATTER(200), PHASE(0), LEAP(150), METEOR(260), VORTEX(280), PRISON(300), SPIN(360);
+		SHATTER(200), PHASE(0), LEAP(150), METEOR(260), VORTEX(280), PRISON(300), SPIN(360), INTRO(0), BOULDER(220), FOREST(340);
 
 		final int cooldown;
 
@@ -126,33 +144,44 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		}
 	}
 
-	/** An expanding ring of force along the floor; jump over it. */
+	/** A heave travelling outward along the floor: the blocks jump as it passes. Jump over it. */
 	private static final class Wave {
 		final Vec3 center;
 		final Set<UUID> hit = new HashSet<>();
+		final Set<Long> popped = new HashSet<>();
+		final double speed, max;
+		final float damage, lift;
 		int delay;
-		double radius = 1.5;
+		double radius = 1.2;
 
-		Wave(Vec3 center, int delay) {
+		Wave(Vec3 center, int delay, double speed, double max, float damage, float lift) {
 			this.center = center;
 			this.delay = delay;
+			this.speed = speed;
+			this.max = max;
+			this.damage = damage;
+			this.lift = lift;
 		}
 	}
 
-	private static final class Meteor {
+	/** Something big on its way down: a meteor or a thrown boulder. */
+	private static final class Falling {
 		final Vec3 at;
-		int ticks = METEOR_FALL;
+		final boolean boulder;
+		int ticks;
 
-		Meteor(Vec3 at) {
+		Falling(Vec3 at, int ticks, boolean boulder) {
 			this.at = at;
+			this.ticks = ticks;
+			this.boulder = boulder;
 		}
 	}
 
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private final List<BlockPos> pylons = new ArrayList<>();
-	private final ColossusCrystals crystals = new ColossusCrystals(this.pylons);
+	private final ColossusHazards hazards = new ColossusHazards(this.pylons);
 	private final List<Wave> waves = new ArrayList<>();
-	private final List<Meteor> meteors = new ArrayList<>();
+	private final List<Falling> falling = new ArrayList<>();
 	private final int[] cooldowns = new int[Attack.values().length];
 	private final Set<UUID> chargeHit = new HashSet<>();
 	private Attack attack = Attack.NONE;
@@ -163,12 +192,17 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private int closeTicks;
 	private int hurtAnimCooldown;
 	private int staggerAnimTicks;
+	private int heaveBudget;
+	private int soundBudget;
 	private boolean pylonsPending;
+	private boolean awakened;
 	private BlockPos center;
 	private Vec3 chargeDir;
 	private Vec3 leapFrom;
 	private Vec3 leapTo;
 	private BlockPos cage;
+	private ColossusFx held;
+	private ColossusFx vortexFx;
 	private float spinStart;
 	private float spinDirection = 1;
 
@@ -207,6 +241,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		builder.define(WALKING, false);
 		builder.define(ACTION, (byte) 0);
 		builder.define(ACTION_SEQ, 0);
+		for (EntityDataAccessor<Optional<BlockPos>> p : PYLON) builder.define(p, Optional.empty());
 	}
 
 	@Override
@@ -247,8 +282,12 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		return this.entityData.get(AIMING) ? this.entityData.get(AIM_YAW) : this.yBodyRot;
 	}
 
+	private static float yawBetween(Vec3 from, Vec3 to) {
+		return (float) (Mth.atan2(to.z - from.z, to.x - from.x) * Mth.RAD_TO_DEG) - 90f;
+	}
+
 	private float yawTo(Vec3 p) {
-		return (float) (Mth.atan2(p.z - this.getZ(), p.x - this.getX()) * Mth.RAD_TO_DEG) - 90f;
+		return yawBetween(this.position(), p);
 	}
 
 	/** Turns the whole body, not just the head, so that attacks leave from where they are drawn. */
@@ -280,6 +319,13 @@ public class Colossus extends RebornBoss implements GeoEntity {
 
 	public float beamLength(float partialTick, boolean second) {
 		return second ? Mth.lerp(partialTick, this.beamLen2O, this.beamLen2) : Mth.lerp(partialTick, this.beamLenO, this.beamLen);
+	}
+
+	/** Bases of the standing resonance pillars, for the tethers drawn to the boss. */
+	public List<BlockPos> pylonBases() {
+		List<BlockPos> list = new ArrayList<>(4);
+		for (EntityDataAccessor<Optional<BlockPos>> p : PYLON) this.entityData.get(p).ifPresent(list::add);
+		return list;
 	}
 
 	/** 0 = first phase, 1 = below 50% (pillars), 2 = below 25% (frenzy). */
@@ -353,42 +399,123 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	}
 
 	private static Vec3 flatDirection(Vec3 from, Vec3 to) {
-		return to.subtract(from).multiply(1, 0, 1).normalize();
+		Vec3 d = to.subtract(from).multiply(1, 0, 1);
+		return d.lengthSqr() < 1.0e-6 ? new Vec3(1, 0, 0) : d.normalize();
 	}
 
-	private void ring(ServerLevel level, Vec3 c, double radius, int color, float size) {
-		int points = Math.max(10, (int) (radius * 4.5));
-		for (int i = 0; i < points; i++) {
-			double a = Math.PI * 2 * i / points;
-			Abilities.fx(level, Abilities.dust(color, size), c.x + Math.cos(a) * radius, c.y + 0.15, c.z + Math.sin(a) * radius, 1, 0.05, 0.02, 0.05, 0);
+	// ------------------------------------------------------------ staging helpers
+	/** The walking surface at or near {@code p}. */
+	private static Vec3 floor(ServerLevel level, Vec3 p) {
+		BlockPos b = BlockPos.containing(p.x, p.y + 3, p.z);
+		for (int i = 0; i < 9; i++, b = b.below()) {
+			BlockPos below = b.below();
+			if (level.getBlockState(below).isFaceSturdy(level, below, Direction.UP) && level.getBlockState(b).getCollisionShape(level, b).isEmpty()) {
+				return new Vec3(p.x, b.getY(), p.z);
+			}
 		}
+		return p;
 	}
 
-	private void crystal(ServerLevel level, double x, double y, double z, int delay, float damage, int life) {
-		this.crystals.grow(level, BlockPos.containing(x, y, z), delay, damage, life, this.getBoundingBox().inflate(0.3, 0, 0.3));
+	private void heave(ServerLevel level, BlockPos floorBlock, float lift, int duration) {
+		if (this.heaveBudget <= 0) return;
+		if (HeaveBlock.pop(level, floorBlock, lift, duration)) this.heaveBudget--;
 	}
 
-	private void crystalRing(ServerLevel level, Vec3 c, double radius, int count, int delay, float damage, int life) {
+	private void sound(ServerLevel level, Vec3 at, SoundEvent sound, float volume, float pitch) {
+		if (this.soundBudget-- > 0) level.playSound(null, at.x, at.y, at.z, sound, SoundSource.HOSTILE, volume, pitch);
+	}
+
+	/** A rune on the floor that fills up in {@code ticks}: the moment it is full, something hits there. */
+	private void rune(ServerLevel level, Vec3 at, double radius, int ticks, int color) {
+		ColossusFx.create(level, Kind.RUNE, floor(level, at), this.random.nextFloat() * 360, (float) radius, ticks + 8).timer(ticks).color(color).spawn();
+	}
+
+	/** A glowing lane along the floor, from {@code from} in the direction {@code yaw}. */
+	private void lane(ServerLevel level, Vec3 from, float yaw, double length, double width, int ticks, int color) {
+		ColossusFx.create(level, Kind.LINE, floor(level, from), yaw, (float) width, ticks + 8).length((float) length).timer(ticks).color(color).spawn();
+	}
+
+	/** A crystal bursting out of the floor after {@code delay} ticks. Positive {@code tilt} leans it away from where {@code faceYaw} looks. */
+	private void spike(Vec3 at, int delay, float damage, float size, float tilt, float faceYaw, int life) {
+		this.hazards.spike(at, delay, damage, size, tilt, faceYaw, life);
+	}
+
+	/** Crystals on a circle, leaning outward by {@code outward} degrees. */
+	private void spikeRing(Vec3 c, double radius, int count, int delay, float damage, float size, float outward, int life) {
+		double spin = this.random.nextDouble() * Math.PI * 2;
 		for (int i = 0; i < count; i++) {
-			double a = i * Math.PI * 2 / count;
-			this.crystal(level, c.x + Math.cos(a) * radius, c.y, c.z + Math.sin(a) * radius, delay, damage, life);
+			double a = spin + i * Math.PI * 2 / count;
+			Vec3 p = c.add(Math.cos(a) * radius, 0, Math.sin(a) * radius);
+			this.spike(p, delay, damage, size * (0.85f + this.random.nextFloat() * 0.3f), outward, yawBetween(p, c), life);
 		}
+	}
+
+	private void erupt(ServerLevel level, ColossusHazards.Spike s) {
+		Vec3 at = floor(level, s.at);
+		ColossusFx.create(level, Kind.SPIKE, at, s.yaw, s.size, s.life).tilt(s.tilt).spawn();
+		BlockPos under = BlockPos.containing(at.x, at.y - 1, at.z);
+		if (s.damage > 0) {
+			double r = 0.45 + 0.6 * s.size;
+			for (LivingEntity v : this.victims(level, new AABB(at, at).inflate(r + 0.5, 0.5, r + 0.5).expandTowards(0, 2.4 * s.size, 0))) {
+				double dx = v.getX() - at.x, dz = v.getZ() - at.z;
+				if (Math.sqrt(dx * dx + dz * dz) > r + v.getBbWidth() / 2) continue;
+				this.strike(level, v, s.damage);
+				shove(v, 0, 0.7, 0);
+			}
+		}
+		if (s.size >= 0.8) {
+			this.heave(level, under, 0.3f, 8);
+			for (Direction d : Direction.Plane.HORIZONTAL) this.heave(level, under.relative(d), 0.18f, 7);
+		}
+		Abilities.fx(level, new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(under)), at.x, at.y + 0.1, at.z, (int) (4 + 6 * s.size), 0.35 * s.size, 0.1, 0.35 * s.size, 0.15);
+		this.sound(level, at, SoundEvents.AMETHYST_CLUSTER_BREAK, 1.3f, 1.25f - s.size * 0.35f);
+	}
+
+	/** Crystal fragments thrown from {@code at}. */
+	private void debris(ServerLevel level, Vec3 at, int count, double speed, float size) {
+		for (int i = 0; i < count; i++) {
+			double a = this.random.nextDouble() * Math.PI * 2, h = speed * (0.35 + this.random.nextDouble() * 0.65);
+			Vec3 v = new Vec3(Math.cos(a) * h, speed * (0.6 + this.random.nextDouble() * 0.7), Math.sin(a) * h);
+			ColossusFx.create(level, Kind.CHUNK, at, this.random.nextFloat() * 360, size * (0.7f + this.random.nextFloat() * 0.6f), 24 + this.random.nextInt(10))
+					.motion(v, 0.05f).spawn();
+		}
+	}
+
+	/** A slam: the shockwave wall, the floor heaving outward, damage and knockback, and the camera shaking. */
+	private void impact(ServerLevel level, Vec3 at, double radius, float damage, double knock, float shake) {
+		at = floor(level, at);
+		ColossusFx.create(level, Kind.RING, at, 0, (float) (0.8 + radius * 0.08), 12).length((float) (radius + 1.5)).color(PALE).spawn();
+		this.waves.add(new Wave(at, 0, 1.0, radius + 1, 0, 0.45f));
+		for (LivingEntity p : this.victims(level, new AABB(at, at).inflate(radius + 1, 2.5, radius + 1))) {
+			if (p.position().distanceTo(at) > radius + 1) continue;
+			if (damage > 0) this.strike(level, p, damage);
+			Vec3 away = flatDirection(at, p.position());
+			shove(p, away.x * knock, 0.55, away.z * knock);
+		}
+		Cinema.shake(level, at, radius * 3 + 10, shake, 14);
+		Abilities.fx(level, ParticleTypes.EXPLOSION, at.x, at.y + 0.5, at.z, 2, radius * 0.25, 0.2, radius * 0.25, 0);
+		level.playSound(null, at.x, at.y, at.z, ModSounds.SLAM, SoundSource.HOSTILE, 2.5f, 0.7f);
+		level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.4f, 0.55f);
+	}
+
+	/** A heave rolling out to {@code max} blocks that hurts whoever is on the floor where it passes. */
+	private void groundWave(ServerLevel level, Vec3 at, int delay, double max, float damage) {
+		at = floor(level, at);
+		this.waves.add(new Wave(at, delay, 0.55, max, damage, 0.6f));
+		ColossusFx.create(level, Kind.RING, at, 0, 0.9f, delay + (int) ((max - 0.6) / 0.55)).length((float) max).timer(1).color(VIOLET).spawn();
 	}
 
 	// ------------------------------------------------------------ main loop
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
+		this.heaveBudget = 40;
+		this.soundBudget = 4;
 		if (this.center == null) this.center = this.findArenaCenter(level);
-		boolean charging = this.attack == Attack.CHARGE && this.attackTick > BLEND * 4;
-		this.crystals.tick(level, this.getBoundingBox().inflate(charging ? 1.2 : 0.3, 0, charging ? 1.2 : 0.3), this.tickCount, (box, damage) -> {
-			for (LivingEntity e : this.victims(level, box)) {
-				this.strike(level, e, damage);
-				shove(e, 0, 0.75, 0);
-			}
-		});
+		boolean charging = this.attack == Attack.CHARGE && this.attackTick > Action.WINDUP.ticks;
+		this.hazards.tick(level, this.getBoundingBox().inflate(charging ? 1.2 : 0.3, 0, charging ? 1.2 : 0.3), s -> this.erupt(level, s));
 		this.tickWaves(level);
-		this.tickMeteors(level);
+		this.tickFalling(level);
 		this.tickPylons(level);
 		if (this.hurtAnimCooldown > 0) this.hurtAnimCooldown--;
 		if (this.staggerAnimTicks > 0 && --this.staggerAnimTicks == 0 && this.attack == Attack.NONE) this.play(Action.NONE);
@@ -417,6 +544,12 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			this.runAttack(level, target);
 			return;
 		}
+		if (!this.awakened && target instanceof Player && this.distanceTo(target) < 40) {
+			this.awakened = true;
+			this.setInvulnerableFor(Action.SPAWN.ticks);
+			this.startAttack(level, Attack.INTRO);
+			return;
+		}
 		if (this.pylonsPending) {
 			this.startAttack(level, Attack.ROAR);
 			return;
@@ -427,13 +560,16 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		if (dist > 4.5) this.getNavigation().moveTo(target, this.phase() == 2 ? 1.3 : 1.0);
 		else this.getNavigation().stop();
 		this.closeTicks = dist < 6 ? this.closeTicks + 1 : 0;
-		if (this.tickCount % 18 == 0 && this.getDeltaMovement().horizontalDistanceSqr() > 0.003) this.playSound(ModSounds.STEP, 1.5f, 0.9f);
+		if (this.tickCount % 18 == 0 && this.getDeltaMovement().horizontalDistanceSqr() > 0.003) {
+			this.playSound(ModSounds.STEP, 1.5f, 0.9f);
+			Cinema.shake(level, this.position(), 9, 0.12f, 5);
+		}
 		if (--this.globalCooldown <= 0) this.chooseAttack(level, target, dist);
 	}
 
-	/** Roars, the frenzy transition and a jump in mid-air cannot be cut short. */
+	/** Roars, the awakening, the frenzy transition and a jump in mid-air cannot be cut short. */
 	private boolean interruptible() {
-		return this.attack != Attack.ROAR && this.attack != Attack.PHASE
+		return this.attack != Attack.ROAR && this.attack != Attack.PHASE && this.attack != Attack.INTRO
 				&& !(this.attack == Attack.LEAP && this.attackTick > LEAP_START && this.attackTick <= LEAP_LAND);
 	}
 
@@ -455,9 +591,11 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			if (this.closeTicks > 80) this.offer(pool, Attack.BLINK, 2);
 			if (phase == 2) this.offer(pool, Attack.SHATTER, 5);
 			if (phase >= 1) this.offer(pool, Attack.SPIN, 2);
+			if (phase >= 1) this.offer(pool, Attack.FOREST, 2);
 		} else if (dist < 15) {
 			if (phase >= 1) this.offer(pool, Attack.CHARGE, phase == 2 ? 5 : 3);
 			if (phase >= 1) this.offer(pool, Attack.SPIN, 4);
+			if (phase >= 1) this.offer(pool, Attack.FOREST, 4);
 			this.offer(pool, Attack.BARRAGE, 3);
 			this.offer(pool, Attack.FAN, 3);
 			this.offer(pool, Attack.WAVE, 3);
@@ -467,6 +605,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			this.offer(pool, Attack.METEOR, 4);
 			this.offer(pool, Attack.VORTEX, 4);
 			this.offer(pool, Attack.PRISON, 3);
+			this.offer(pool, Attack.BOULDER, 4);
 		} else {
 			this.offer(pool, Attack.BLINK, 4);
 			this.offer(pool, Attack.LEAP, 5);
@@ -474,6 +613,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			this.offer(pool, Attack.BEAM, 3);
 			this.offer(pool, Attack.BARRAGE, 2);
 			this.offer(pool, Attack.METEOR, 4);
+			this.offer(pool, Attack.BOULDER, 5);
 		}
 		if (pool.stream().anyMatch(a -> a != this.lastAttack)) pool.removeIf(a -> a == this.lastAttack);
 		if (pool.isEmpty()) {
@@ -513,24 +653,35 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			case METEOR -> Action.SKYFALL;
 			case VORTEX -> Action.VORTEX;
 			case PRISON -> Action.PRISON;
+			case INTRO -> Action.SPAWN;
+			case BOULDER -> Action.BOULDER;
+			case FOREST -> Action.FOREST;
 			case NONE -> Action.NONE;
 		};
 		this.play(action);
 		this.attackLength = switch (a) {
 			case BLINK -> Action.WINDUP.ticks + Action.SWEEP.ticks;
 			case LEAP -> LEAP_LAND + 20;
+			case FOREST -> this.phase() == 2 ? 116 : action.ticks;
 			default -> action.ticks;
 		};
 		switch (a) {
 			case CHARGE -> this.playSound(ModSounds.ROAR, 3.0f, 1.4f);
-			case PHASE -> this.playSound(ModSounds.BEAM_CHARGE, 4.0f, 0.6f);
+			case PHASE -> {
+				this.playSound(ModSounds.BEAM_CHARGE, 4.0f, 0.6f);
+				Cinema.bars(level, this.position(), 48, Action.PHASE.ticks);
+			}
+			case ROAR -> Cinema.bars(level, this.position(), 48, 64);
+			case INTRO -> Cinema.bars(level, this.position(), 56, Action.SPAWN.ticks + 6);
 			case BEAM, SPIN -> {
 				this.playSound(ModSounds.BEAM_CHARGE, 3.0f, a == Attack.SPIN ? 0.7f : 1.0f);
 				this.spinStart = this.aimYaw();
 				this.spinDirection = this.random.nextBoolean() ? 1 : -1;
 				this.entityData.set(BEAM_PITCH, a == Attack.SPIN ? SPIN_PITCH : 10f);
+				ColossusFx.create(level, Kind.ORB, this.position().add(coreOffset(this.aimYaw())), this.aimYaw(), 1.1f, BEAM_FIRE_END + 2)
+						.timer(BEAM_CHARGE_END).color(0xFFFFC8FF).anchor(this, (float) CORE_UP, (float) CORE_FORWARD).spawn();
 			}
-			case METEOR, VORTEX, PRISON -> this.playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 3.0f, 0.6f);
+			case METEOR, VORTEX, PRISON, FOREST -> this.playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 3.0f, 0.6f);
 			default -> {
 			}
 		}
@@ -544,6 +695,14 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		this.leapTo = null;
 		this.cage = null;
 		this.chargeDir = null;
+		if (this.held != null) {
+			this.held.discard();
+			this.held = null;
+		}
+		if (this.vortexFx != null) {
+			this.vortexFx.discard();
+			this.vortexFx = null;
+		}
 		this.globalCooldown = this.phase() == 2 ? 8 : this.phase() == 1 ? 12 : 18;
 	}
 
@@ -554,7 +713,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			case STOMP -> this.tickStomp(level, target, t);
 			case BARRAGE -> this.tickBarrage(level, target, t);
 			case FAN -> this.tickFan(level, target, t);
-			case WAVE -> this.tickWave(level, target, t);
+			case WAVE -> this.tickFissure(level, target, t);
 			case BEAM -> this.tickBeam(level, target, t);
 			case SPIN -> this.tickSpin(level, t);
 			case BLINK -> this.tickBlink(level, target, t);
@@ -563,9 +722,12 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			case PHASE -> this.tickPhaseChange(level, t);
 			case ROAR -> this.tickRoar(level, t);
 			case LEAP -> this.tickLeap(level, target, t);
-			case METEOR -> this.tickMeteorCall(level, target, t);
+			case METEOR -> this.tickStarfall(level, target, t);
 			case VORTEX -> this.tickVortex(level, t);
 			case PRISON -> this.tickPrison(level, target, t);
+			case INTRO -> this.tickIntro(level, t);
+			case BOULDER -> this.tickBoulder(level, target, t);
+			case FOREST -> this.tickForest(level, target, t);
 			default -> {
 			}
 		}
@@ -573,8 +735,9 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	}
 
 	// ------------------------------------------------------------ close combat
-	private void arcStrike(ServerLevel level, float damage, double knock) {
-		Vec3 fwd = forward(this.aimYaw());
+	private void arcStrike(ServerLevel level, float damage, double knock, boolean fromRight) {
+		float yaw = this.aimYaw();
+		Vec3 fwd = forward(yaw);
 		for (LivingEntity p : this.victims(level, this.getBoundingBox().inflate(4.5, 1, 4.5))) {
 			Vec3 to = p.position().subtract(this.position()).multiply(1, 0, 1);
 			if (to.length() < 6 && to.normalize().dot(fwd) > 0.15) {
@@ -583,13 +746,15 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				p.hurtMarked = true;
 			}
 		}
-		double facing = Math.atan2(fwd.z, fwd.x);
-		for (int i = -6; i <= 6; i++) {
-			double a = facing + i * 0.15;
-			Abilities.fx(level, ParticleTypes.SWEEP_ATTACK, this.getX() + Math.cos(a) * 3.5, this.getY() + 1.6, this.getZ() + Math.sin(a) * 3.5, 1, 0, 0, 0, 0);
-			Abilities.fx(level, Abilities.dust(PALE, 1.8f), this.getX() + Math.cos(a) * 4.2, this.getY() + 1.4, this.getZ() + Math.sin(a) * 4.2, 3, 0.2, 0.3, 0.2, 0);
+		// the fist scrapes the floor: a fan of crystals tears up along the arc, in the order of the swing
+		for (int i = 0; i < 5; i++) {
+			float off = (fromRight ? -1 : 1) * (-60 + i * 30);
+			Vec3 p = this.position().add(forward(yaw + off).scale(3.4));
+			this.spike(p, i, 0, 0.5f + this.random.nextFloat() * 0.15f, 30, yawBetween(p, this.position()), 22);
 		}
+		Cinema.shake(level, this.position(), 14, 0.35f, 8);
 		this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.0f, 0.5f);
+		this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 2.0f, 0.6f);
 	}
 
 	/** Steps into a swing so that backing off one pace is not enough. */
@@ -604,17 +769,18 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		boolean twice = this.attackLength > Action.SWEEP.ticks;
 		if (t < first - 5 || (twice && t > first + 6 && t < second - 5)) this.turnTowards(target, 12f);
 		if ((t >= first - 5 && t < first) || (twice && t >= second - 5 && t < second)) this.lunge(target);
-		if (t == first || (twice && t == second)) this.arcStrike(level, this.dmg(10f), 1.4);
+		if (t == first) this.arcStrike(level, this.dmg(10f), 1.4, true);
+		if (twice && t == second) this.arcStrike(level, this.dmg(10f), 1.4, false);
 	}
 
 	private void tickStomp(ServerLevel level, LivingEntity target, int t) {
 		int impact = BLEND + 17;
 		if (t < impact - 6) this.turnTowards(target, 10f);
-		if (t > 4 && t < impact && t % 4 == 0) this.ring(level, this.position(), 4.5, DANGER, 1.4f);
+		if (t == 2) this.rune(level, this.position(), 4.5, impact - 2, RED);
 		if (t != impact) return;
-		this.shockwave(level, 4.5, this.dmg(8f), 1.6);
-		for (int i = 0; i <= this.phase(); i++) this.waves.add(new Wave(this.position(), i * 11));
-		this.crystalRing(level, this.position(), 4, 10, 2, 0, 50);
+		this.impact(level, this.position(), 4.5, this.dmg(8f), 1.6, 0.75f);
+		for (int i = 0; i <= this.phase(); i++) this.groundWave(level, this.position(), 2 + i * 11, 13, this.dmg(6f));
+		this.spikeRing(this.position(), 3.8, 10, 1, 0, 0.75f, 25, 26);
 		this.closeTicks = 0;
 	}
 
@@ -622,26 +788,16 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		int first = BLEND + 13, second = BLEND + 34, slam = BLEND + 67;
 		if (t < first - 4 || (t > first + 5 && t < second - 4) || (t > second + 5 && t < slam - 14)) this.turnTowards(target, 12f);
 		if ((t >= first - 5 && t < first) || (t >= second - 5 && t < second)) this.lunge(target);
-		if (t == first || t == second) this.arcStrike(level, this.dmg(9f), 0.8);
-		if (t > second && t < slam && t % 4 == 0) this.ring(level, this.position(), 9, DANGER, 1.5f);
+		if (t == first) this.arcStrike(level, this.dmg(9f), 0.8, true);
+		if (t == second) this.arcStrike(level, this.dmg(9f), 0.8, false);
+		if (t == second + 6) this.rune(level, this.position(), 9, slam - second - 6, RED);
 		if (t == slam) {
-			this.shockwave(level, 9, this.dmg(12f), 2.6);
-			this.crystalRing(level, this.position(), 5, 14, 4, this.dmg(7f), 50);
-			this.crystalRing(level, this.position(), 8.5, 20, 12, this.dmg(7f), 50);
-			this.crystalRing(level, this.position(), 12, 28, 20, this.dmg(7f), 50);
+			this.impact(level, this.position(), 9, this.dmg(12f), 2.6, 1.1f);
+			this.spikeRing(this.position(), 5, 14, 2, this.dmg(7f), 0.9f, 20, 30);
+			this.spikeRing(this.position(), 8.5, 20, 9, this.dmg(7f), 1.0f, 20, 30);
+			this.spikeRing(this.position(), 12, 26, 16, this.dmg(7f), 1.1f, 20, 30);
+			Cinema.flash(level, this.position(), 16, 0x55FFFFFF, 6);
 		}
-	}
-
-	private void shockwave(ServerLevel level, double radius, float damage, double knock) {
-		for (int r = 1; r <= (int) radius; r++) this.ring(level, this.position(), r, PALE, 1.6f);
-		Abilities.fx(level, ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.5, this.getZ(), 3, 1.5, 0.2, 1.5, 0);
-		for (LivingEntity p : this.victims(level, this.getBoundingBox().inflate(radius, 2, radius))) {
-			if (p.distanceTo(this) > radius + 1) continue;
-			this.strike(level, p, damage);
-			Vec3 away = flatDirection(this.position(), p.position());
-			shove(p, away.x * knock, 0.55, away.z * knock);
-		}
-		this.playSound(ModSounds.SLAM, 2.5f, 0.7f);
 	}
 
 	private void tickWaves(ServerLevel level) {
@@ -651,18 +807,28 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				w.delay--;
 				continue;
 			}
-			w.radius += 0.55;
-			if (w.radius > 13) {
+			double from = w.radius;
+			w.radius += w.speed;
+			if (w.radius > w.max) {
 				this.waves.remove(w);
 				continue;
 			}
-			this.ring(level, w.center, w.radius, PALE, 1.7f);
+			for (double r = from; r < w.radius; r += 0.7) {       // the floor jumps along the front
+				int steps = Math.max(8, (int) (r * Math.PI * 2 / 1.25));
+				double off = this.random.nextDouble();
+				for (int i = 0; i < steps; i++) {
+					double a = (i + off) * Math.PI * 2 / steps;
+					BlockPos b = BlockPos.containing(w.center.x + Math.cos(a) * r, w.center.y - 1, w.center.z + Math.sin(a) * r);
+					if (w.popped.add(b.asLong())) this.heave(level, b, w.lift, 9);
+				}
+			}
+			if (w.damage <= 0) continue;
 			AABB box = new AABB(w.center, w.center).inflate(w.radius + 1, 2, w.radius + 1);
 			for (LivingEntity e : this.victims(level, box)) {
 				double dx = e.getX() - w.center.x, dz = e.getZ() - w.center.z, height = e.getY() - w.center.y;
-				if (Math.abs(Math.sqrt(dx * dx + dz * dz) - w.radius) > 0.55 + e.getBbWidth() / 2) continue;
+				if (Math.abs(Math.sqrt(dx * dx + dz * dz) - w.radius) > 0.6 + e.getBbWidth() / 2) continue;
 				if (height > 0.45 || height < -1.5 || !w.hit.add(e.getUUID())) continue;   // jumped over it
-				this.strike(level, e, this.dmg(6f));
+				this.strike(level, e, w.damage);
 				Vec3 away = flatDirection(w.center, e.position());
 				shove(e, away.x * 0.6, 0.5, away.z * 0.6);
 			}
@@ -686,6 +852,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				CrystalShard.fire(level, this, from, dir.yRot(off), 0.9, this.dmg(4f), null);
 			}
 			this.playSound(ModSounds.SHOOT, 2.0f, 1.2f + volley * 0.15f);
+			Cinema.shake(level, this.position(), 12, 0.15f, 5);
 		}
 		if (this.phase() == 2 && t == BLEND + 56) {                          // parting ring
 			for (int i = 0; i < 14; i++) {
@@ -712,28 +879,33 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		this.playSound(ModSounds.SHOOT, 2.5f, side > 0 ? 0.9f : 1.1f);
 	}
 
-	private void tickWave(ServerLevel level, LivingEntity target, int t) {
-		int impact = BLEND + 24;
-		if (t < impact - 6) this.turnTowards(target, 14f);
+	/** Fists into the floor; lanes of crystals tear outward, each crystal bigger than the last. */
+	private void tickFissure(ServerLevel level, LivingEntity target, int t) {
+		int impact = BLEND + 24, mark = 4;
+		if (t < mark) this.turnTowards(target, 14f);
 		int lines = this.phase() == 2 ? 5 : this.phase() == 1 ? 3 : 1;
-		double base = Math.toRadians(this.aimYaw() + 90);
-		if (t < impact && t % 4 == 0) {
+		float base = this.aimYaw();
+		if (t == mark) {
 			for (int l = 0; l < lines; l++) {
-				double a = base + (l - (lines - 1) / 2.0) * 0.42;
-				for (int i = 2; i <= 14; i += 2) {
-					Abilities.fx(level, Abilities.dust(DANGER, 1.2f), this.getX() + Math.cos(a) * i, this.getY() + 0.15, this.getZ() + Math.sin(a) * i, 1, 0, 0, 0, 0);
-				}
+				float yaw = base + (l - (lines - 1) / 2f) * 24;
+				this.lane(level, this.position().add(forward(yaw).scale(1.5)), yaw, 16, 1.8, impact - mark, RED);
 			}
+			if (this.phase() == 2 && target != null) this.rune(level, target.position(), 3.2, impact - mark + 18, RED);
 		}
 		if (t != impact) return;
-		this.shockwave(level, 3.5, this.dmg(6f), 1.2);
+		this.impact(level, this.position().add(forward(base).scale(2)), 3.5, this.dmg(6f), 1.2, 0.9f);
 		for (int l = 0; l < lines; l++) {
-			double a = base + (l - (lines - 1) / 2.0) * 0.42;
-			for (int i = 2; i <= 16; i++) {
-				this.crystal(level, this.getX() + Math.cos(a) * i, this.getY(), this.getZ() + Math.sin(a) * i, (i - 2) * 2, this.dmg(7f), 36);
+			float yaw = base + (l - (lines - 1) / 2f) * 24;
+			for (int i = 0; i < 8; i++) {
+				Vec3 p = this.position().add(forward(yaw).scale(2.5 + i * 1.9)).add(leftOf(yaw).scale((this.random.nextDouble() - 0.5) * 0.6));
+				this.spike(p, i * 2, this.dmg(7f), 0.7f + i * 0.11f, 12 + this.random.nextFloat() * 10, yaw + 180, 28);
 			}
 		}
-		if (this.phase() == 2 && target != null) this.crystalRing(level, target.position(), 3, 12, 22, this.dmg(7f), 36);
+		if (this.phase() == 2 && target != null) {
+			Vec3 c = target.position();
+			this.spikeRing(c, 2.6, 9, 18, this.dmg(7f), 0.95f, -12, 30);
+			this.spike(c, 18, this.dmg(7f), 1.3f, 0, 0, 30);
+		}
 	}
 
 	// ------------------------------------------------------------ prism beam
@@ -745,9 +917,9 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			BlockHitResult hit = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
 			if (hit.getType() == HitResult.Type.MISS) return BEAM_RANGE;
 			BlockState state = level.getBlockState(hit.getBlockPos());
-			boolean crystal = state.is(Blocks.AMETHYST_CLUSTER) || state.is(Blocks.LARGE_AMETHYST_BUD)
-					|| state.is(Blocks.MEDIUM_AMETHYST_BUD) || state.is(Blocks.SMALL_AMETHYST_BUD);
-			if (!crystal) return from.distanceTo(hit.getLocation());
+			boolean seeThrough = state.is(Blocks.AMETHYST_CLUSTER) || state.is(Blocks.LARGE_AMETHYST_BUD)
+					|| state.is(Blocks.MEDIUM_AMETHYST_BUD) || state.is(Blocks.SMALL_AMETHYST_BUD) || state.is(Blocks.BARRIER);
+			if (!seeThrough) return from.distanceTo(hit.getLocation());
 			start = hit.getLocation().add(dir);
 			if (start.distanceTo(from) >= BEAM_RANGE) return BEAM_RANGE;
 		}
@@ -766,6 +938,13 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		this.entityData.set(BEAM_PITCH, pitch + Mth.clamp((want - pitch) * Math.max(follow, 0.2f), -maxStep, maxStep));
 	}
 
+	/** Where a beam hits the floor it leaves a trail of crystals. */
+	private void scorch(ServerLevel level, Vec3 end, int t, float damage) {
+		if (t % 3 != 0) return;
+		this.spike(end, 0, damage, 0.42f + this.random.nextFloat() * 0.2f, this.random.nextFloat() * 25, this.random.nextFloat() * 360, 26);
+		this.heave(level, BlockPos.containing(end.x, end.y - 0.5, end.z), 0.2f, 6);
+	}
+
 	private void tickBeam(ServerLevel level, LivingEntity target, int t) {
 		if (t >= BEAM_FIRE_END) {                 // recovery: the chest closes
 			this.entityData.set(BEAM, (byte) BEAM_OFF);
@@ -782,29 +961,27 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		this.entityData.set(BEAM_LENGTH, (float) len);
 		this.entityData.set(BEAM, (byte) (t < BLEND + 8 ? BEAM_OFF : firing ? BEAM_FIRE : BEAM_AIM));
 		if (!firing) {
-			if (t % 4 == 0) Abilities.fx(level, ParticleTypes.WITCH, core.x, core.y, core.z, 6, 0.3, 0.3, 0.3, 0.02);
+			if (t % 10 == 0) Cinema.shake(level, this.position(), 16, 0.12f + t / (float) BEAM_CHARGE_END * 0.15f, 12);
 			if (t == BEAM_CHARGE_END - 8) this.playSound(SoundEvents.BEACON_ACTIVATE, 3.0f, 1.8f);
 			return;
 		}
 		int ft = t - BEAM_CHARGE_END;
-		if (ft % 20 == 0) this.playSound(ModSounds.BEAM_LOOP, 3.0f, 1.0f);
-		Vec3 end = core.add(dir.scale(len));
-		if (ft % 3 == 0) {
-			for (double d = 1; d < len; d += 2.5) {
-				Vec3 p = core.add(dir.scale(d));
-				Abilities.fx(level, this.random.nextBoolean() ? ParticleTypes.PORTAL : ParticleTypes.END_ROD, p.x, p.y, p.z, 1, 0.15, 0.15, 0.15, 0.02);
-			}
-			Abilities.fx(level, ParticleTypes.END_ROD, end.x, end.y, end.z, 6, 0.3, 0.3, 0.3, 0.08);
+		if (ft == 0) {
+			Cinema.flash(level, this.position(), 28, 0x66C060FF, 7);
+			Cinema.shake(level, this.position(), 24, 0.55f, 10);
+			this.playSound(SoundEvents.WARDEN_SONIC_BOOM, 2.0f, 1.6f);
 		}
+		if (ft % 20 == 0) this.playSound(ModSounds.BEAM_LOOP, 3.0f, 1.0f);
+		if (ft % 10 == 5) Cinema.shake(level, this.position(), 18, 0.2f, 12);
+		Vec3 end = core.add(dir.scale(len));
+		if (ft % 4 == 0) Abilities.fx(level, ParticleTypes.END_ROD, end.x, end.y, end.z, 4, 0.25, 0.25, 0.25, 0.08);
 		if (ft % 5 == 0) {
 			for (LivingEntity p : this.victims(level, new AABB(core, end).inflate(1.0))) {
 				AABB body = p.getBoundingBox().inflate(0.35);
 				if (body.contains(core) || body.clip(core, end).isPresent()) this.burn(level, p, this.dmg(3.5f));
 			}
 		}
-		if (ft % 4 == 0 && len < BEAM_RANGE - 0.5) {   // the scorched trail bursts into spikes once enraged
-			this.crystal(level, end.x, end.y + 0.1, end.z, this.phase() >= 1 ? 14 : 2, this.phase() >= 1 ? this.dmg(6f) : 0, 30);
-		}
+		if (len < BEAM_RANGE - 0.5) this.scorch(level, end, ft, this.phase() >= 1 ? this.dmg(5f) : 0);
 	}
 
 	private void burn(ServerLevel level, LivingEntity p, float damage) {
@@ -835,19 +1012,24 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		this.entityData.set(BEAM_LENGTH_2, (float) lengths[lengths.length - 1]);
 		this.entityData.set(BEAM, (byte) (t < BLEND + 8 ? BEAM_OFF : !firing ? (twin ? BEAM_TWIN_AIM : BEAM_AIM) : twin ? BEAM_TWIN : BEAM_FIRE));
 		if (!firing) {
-			if (t % 3 == 0) {                              // shows which way it will turn
-				for (int i = 1; i <= 8; i++) {
-					Vec3 p = this.position().add(forward(yaw + this.spinDirection * i * 9).scale(6));
-					Abilities.fx(level, Abilities.dust(DANGER, 2.0f - i * 0.18f), p.x, p.y + 0.3, p.z, 1, 0, 0, 0, 0);
-				}
+			if (t == BLEND + 8) {       // where it starts and which way it will sweep
+				for (float off : offsets) this.lane(level, this.position().add(forward(yaw + off).scale(2)), yaw + off, 13, 1.4, BEAM_CHARGE_END - t, RED);
+				this.lane(level, this.position().add(forward(yaw + 40 * this.spinDirection).scale(4)), yaw + 40 * this.spinDirection, 8, 0.8, BEAM_CHARGE_END - t, VIOLET);
 			}
+			if (t % 10 == 0) Cinema.shake(level, this.position(), 16, 0.15f, 12);
 			return;
 		}
-		if ((t - BEAM_CHARGE_END) % 20 == 0) this.playSound(ModSounds.BEAM_LOOP, 3.0f, 0.8f);
+		int ft = t - BEAM_CHARGE_END;
+		if (ft == 0) {
+			Cinema.flash(level, this.position(), 28, 0x66C060FF, 7);
+			this.playSound(SoundEvents.WARDEN_SONIC_BOOM, 2.0f, 1.3f);
+		}
+		if (ft % 20 == 0) this.playSound(ModSounds.BEAM_LOOP, 3.0f, 0.8f);
+		if (ft % 10 == 5) Cinema.shake(level, this.position(), 20, 0.25f, 12);
 		for (int i = 0; i < offsets.length; i++) {
 			Vec3 dir = Vec3.directionFromRotation(SPIN_PITCH, yaw + offsets[i]);
 			Vec3 end = core.add(dir.scale(lengths[i]));
-			Abilities.fx(level, ParticleTypes.END_ROD, end.x, end.y, end.z, 4, 0.2, 0.2, 0.2, 0.06);
+			if (lengths[i] < BEAM_RANGE - 0.5) this.scorch(level, end, ft, 0);
 			double flatLength = Math.sqrt((end.x - core.x) * (end.x - core.x) + (end.z - core.z) * (end.z - core.z));
 			float from = previous + offsets[i];
 			for (LivingEntity p : this.victims(level, this.getBoundingBox().inflate(BEAM_RANGE, 6, BEAM_RANGE))) {
@@ -884,12 +1066,11 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		return null;
 	}
 
-	/** Appears behind the target and swings at once. */
+	/** Bursts into crystal fragments and reforms behind the target, swinging. */
 	private void tickBlink(ServerLevel level, LivingEntity target, int t) {
 		int jump = Action.WINDUP.ticks - 2, hit = Action.WINDUP.ticks + BLEND + 13;
 		if (t == 1) this.playSound(ModSounds.DASH, 2.5f, 0.8f);
 		if (t < jump) this.turnTowards(target, 20f);
-		if (t < jump && t % 3 == 0) Abilities.fx(level, ParticleTypes.REVERSE_PORTAL, this.getX(), this.getY() + 2, this.getZ(), 14, 0.9, 1.4, 0.9, 0.02);
 		if (t == jump && target != null) {
 			Vec3 from = this.position();
 			float facing = target.getYRot();
@@ -897,34 +1078,30 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				Vec3 p = target.position().add(forward(facing + off).scale(3.6));
 				Vec3 spot = this.standingSpot(level, p.x, target.getY(), p.z);
 				if (spot == null) continue;
+				this.debris(level, from.add(0, 2.5, 0), 10, 0.45, 0.55f);
 				this.teleportTo(spot.x, spot.y, spot.z);
-				double total = from.distanceTo(spot);
-				for (double d = 0; d < total; d += 0.5) {
-					Vec3 q = from.lerp(spot, d / total).add(0, 2.2, 0);
-					Abilities.fx(level, Abilities.dust(PURPLE, 2.2f), q.x, q.y, q.z, 2, 0.4, 0.8, 0.4, 0);
-				}
+				this.spikeRing(spot, 2.4, 7, 0, 0, 0.6f, 35, 20);
+				ColossusFx.create(level, Kind.RING, floor(level, spot), 0, 0.8f, 10).length(5).color(VIOLET).spawn();
+				Cinema.shake(level, spot, 14, 0.45f, 8);
 				this.playSound(ModSounds.DASH, 2.5f, 1.3f);
+				this.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 3.0f, 0.6f);
 				break;
 			}
 			this.aimAt(this.yawTo(target.position()));
 		}
 		if (t == Action.WINDUP.ticks) this.play(Action.SWEEP);
 		if (t > Action.WINDUP.ticks && t < hit - 6) this.turnTowards(target, 14f);
-		if (t == hit) this.arcStrike(level, this.dmg(11f), 1.5);
+		if (t == hit) this.arcStrike(level, this.dmg(11f), 1.5, true);
 	}
 
 	private void tickCharge(ServerLevel level, LivingEntity target, int t) {
 		int lock = BLEND + 12, go = Action.WINDUP.ticks, stop = go + 18;
 		if (t < lock) this.turnTowards(target, 15f);
-		Vec3 dir = forward(this.aimYaw());
-		if (t < go && t % 2 == 0) {
-			for (int i = 2; i <= 18; i++) {
-				Abilities.fx(level, Abilities.dust(DANGER, 1.3f), this.getX() + dir.x * i, this.getY() + 0.15, this.getZ() + dir.z * i, 1, 0.3, 0, 0.3, 0);
-			}
-		}
+		if (t == lock) this.lane(level, this.position().add(forward(this.aimYaw()).scale(1.5)), this.aimYaw(), 18, 3, go - lock, RED);
 		if (t == go) {
-			this.chargeDir = dir;
+			this.chargeDir = forward(this.aimYaw());
 			this.chargeHit.clear();
+			Cinema.shake(level, this.position(), 18, 0.4f, 10);
 		}
 		if (t < go || t >= stop || this.chargeDir == null) return;
 		if (!this.inArena(this.position().add(this.chargeDir.scale(1.5)))) {   // pull up at the edge of the arena
@@ -933,8 +1110,12 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			return;
 		}
 		this.setDeltaMovement(this.chargeDir.x * 1.0, this.getDeltaMovement().y, this.chargeDir.z * 1.0);
-		Abilities.fx(level, Abilities.dust(PURPLE, 2.0f), this.getX(), this.getY() + 0.4, this.getZ(), 6, 0.8, 0.2, 0.8, 0);
-		if (t % 2 == 0) this.crystal(level, this.getX() - this.chargeDir.x * 2.5, this.getY(), this.getZ() - this.chargeDir.z * 2.5, 4, 0, 30);
+		Vec3 back = this.position().subtract(this.chargeDir.scale(2.2));
+		if (t % 2 == 0) this.spike(back, 0, 0, 0.6f + this.random.nextFloat() * 0.25f, 28, yawBetween(back, this.position()) + 180, 20);
+		Vec3 side = leftOf(this.aimYaw()).scale(1.8);
+		this.heave(level, BlockPos.containing(back.x + side.x, this.getY() - 1, back.z + side.z), 0.35f, 8);
+		this.heave(level, BlockPos.containing(back.x - side.x, this.getY() - 1, back.z - side.z), 0.35f, 8);
+		if (t % 4 == 0) Cinema.shake(level, this.position(), 12, 0.25f, 6);
 		for (LivingEntity p : this.victims(level, this.getBoundingBox().inflate(0.9))) {
 			if (!this.chargeHit.add(p.getUUID())) continue;
 			this.strike(level, p, this.dmg(12f));
@@ -942,7 +1123,10 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			this.playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 2.0f, 0.5f);
 		}
 		if (t > go + 2 && this.horizontalCollision) {      // rammed a wall or a pillar: stunned, hit it now
-			this.shockwave(level, 4.5, this.dmg(6f), 1.5);
+			Vec3 at = this.position().add(this.chargeDir.scale(1.5));
+			this.impact(level, at, 4.5, this.dmg(6f), 1.5, 1.2f);
+			this.debris(level, at.add(0, 2, 0), 12, 0.5, 0.6f);
+			this.playSound(SoundEvents.ANVIL_LAND, 2.0f, 0.5f);
 			this.stun(level, 50);
 		}
 	}
@@ -956,7 +1140,6 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				Vec3 want = target.position();
 				for (int i = 0; i < 10; i++) {
 					Vec3 p = want.lerp(this.leapFrom, i / 10.0);
-					this.crystals.crush(level, this.getType().getDimensions().makeBoundingBox(p.x, p.y, p.z));
 					Vec3 spot = this.standingSpot(level, p.x, want.y, p.z);
 					if (spot != null) {
 						this.leapTo = spot;
@@ -965,23 +1148,27 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				}
 				this.aimAt(this.yawTo(this.leapTo));
 			}
+			this.rune(level, this.leapTo, 5, LEAP_LAND - LEAP_START, RED);
+			this.debris(level, this.position().add(0, 0.5, 0), 6, 0.35, 0.5f);
+			Cinema.shake(level, this.position(), 16, 0.45f, 8);
 			this.playSound(ModSounds.DASH, 3.0f, 0.6f);
 		}
 		if (this.leapTo == null) return;
 		if (t >= LEAP_START && t < LEAP_LAND) {
 			double f = (t - LEAP_START + 1) / (double) (LEAP_LAND - LEAP_START);
-			Vec3 next = this.leapFrom.lerp(this.leapTo, f).add(0, 20 * f * (1 - f), 0);
+			Vec3 next = this.leapFrom.lerp(this.leapTo, f).add(0, 36 * f * (1 - f), 0);
 			this.setDeltaMovement(next.subtract(this.position()));
 			this.resetFallDistance();
-			if (t % 3 == 0) this.ring(level, this.leapTo, 5, DANGER, 1.8f);
 		}
 		if (t == LEAP_LAND) {
 			this.setDeltaMovement(Vec3.ZERO);
-			this.shockwave(level, 5, this.dmg(11f), 1.8);
-			this.waves.add(new Wave(this.position(), 5));
-			if (this.phase() >= 1) this.waves.add(new Wave(this.position(), 17));
-			this.crystalRing(level, this.position(), 5.5, 16, 2, 0, 40);
-			Abilities.fx(level, ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 0.5, this.getZ(), 1, 0, 0, 0, 0);
+			this.impact(level, this.position(), 5, this.dmg(11f), 1.8, 1.25f);
+			this.groundWave(level, this.position(), 3, 14, this.dmg(6f));
+			if (this.phase() >= 1) this.groundWave(level, this.position(), 15, 14, this.dmg(6f));
+			this.spikeRing(this.position(), 5.5, 14, 2, 0, 0.9f, 32, 30);
+			this.debris(level, this.position().add(0, 0.5, 0), 10, 0.5, 0.6f);
+			Cinema.flash(level, this.position(), 12, 0x40FFFFFF, 5);
+			this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 3.0f, 0.5f);
 		}
 	}
 
@@ -990,18 +1177,20 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		return false;
 	}
 
-	// ------------------------------------------------------------ crystal meteors
-	private void tickMeteorCall(ServerLevel level, LivingEntity target, int t) {
+	// ------------------------------------------------------------ falling crystal masses
+	/** Calls giant crystals down from the sky onto every runed circle. */
+	private void tickStarfall(ServerLevel level, LivingEntity target, int t) {
 		this.turnTowards(target, 8f);
 		int first = BLEND + 14;
+		if (t == first) Cinema.shake(level, this.position(), 30, 0.3f, 50);
 		if (t < first || (t - first) % 14 != 0 || t > first + 28) return;
 		List<LivingEntity> near = this.victims(level, this.getBoundingBox().inflate(28, 8, 28));
 		for (int i = 0; i < Math.min(4, near.size()); i++) {
 			LivingEntity v = near.get(i);
 			this.callMeteor(level, v.position());
-			int extra = this.phase() == 2 ? 5 : this.phase() == 1 ? 3 : 2;
+			int extra = this.phase() == 2 ? 4 : this.phase() == 1 ? 3 : 2;
 			for (int k = 0; k < extra; k++) {
-				double a = this.random.nextDouble() * Math.PI * 2, r = 3 + this.random.nextDouble() * 5;
+				double a = this.random.nextDouble() * Math.PI * 2, r = 3.5 + this.random.nextDouble() * 5;
 				this.callMeteor(level, v.position().add(Math.cos(a) * r, 0, Math.sin(a) * r));
 			}
 		}
@@ -1009,50 +1198,90 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	}
 
 	private void callMeteor(ServerLevel level, Vec3 near) {
-		BlockPos p = BlockPos.containing(near.x, near.y + 0.5, near.z);
-		for (int i = 0; i < 6 && !level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP); i++) p = p.below();
-		Vec3 at = new Vec3(near.x, p.getY(), near.z);
-		this.meteors.add(new Meteor(at));
-		for (int i = 0; i < 3; i++) {
-			Vec3 from = at.add((i - 1) * 0.3, 13 + i * 0.4, (i % 2) * 0.3);
-			CrystalShard.fire(level, this, from, new Vec3(0, -1, 0), 13.0 / METEOR_FALL / 0.95, 0, null).harmless();
+		Vec3 at = floor(level, near);
+		this.falling.add(new Falling(at, METEOR_FALL, false));
+		this.rune(level, at, 2.6, METEOR_FALL, RED);
+		double a = this.random.nextDouble() * Math.PI * 2;
+		Vec3 from = at.add(Math.cos(a) * 6, 24, Math.sin(a) * 6);
+		ColossusFx.create(level, Kind.METEOR, from, this.random.nextFloat() * 360, 0.85f + this.random.nextFloat() * 0.3f, METEOR_FALL)
+				.motion(at.add(0, 0.8, 0).subtract(from).scale(1.0 / METEOR_FALL), 0).spawn();
+	}
+
+	private void tickFalling(ServerLevel level) {
+		for (Falling f : List.copyOf(this.falling)) {
+			if (f.ticks == 8 && !f.boulder) this.sound(level, f.at, SoundEvents.TRIDENT_THUNDER.value(), 0.8f, 1.8f);
+			if (--f.ticks > 0) continue;
+			this.falling.remove(f);
+			Vec3 at = f.at;
+			double radius = f.boulder ? 3.2 : 2.6;
+			for (LivingEntity v : this.victims(level, new AABB(at, at).inflate(radius, 2.5, radius))) {
+				if (v.position().distanceTo(at) > radius + 0.6) continue;
+				this.strike(level, v, this.dmg(f.boulder ? 10f : 9f));
+				Vec3 away = flatDirection(at, v.position());
+				shove(v, away.x * 0.8, 0.6, away.z * 0.8);
+			}
+			ColossusFx.create(level, Kind.RING, at, 0, 0.9f, 11).length((float) radius + 2).color(PALE).spawn();
+			this.waves.add(new Wave(at, 0, 0.9, radius + 1.5, 0, 0.5f));
+			this.debris(level, at.add(0, 0.6, 0), f.boulder ? 9 : 5, 0.45, 0.55f);
+			this.spike(at, 0, 0, f.boulder ? 1.25f : 1.0f, this.random.nextFloat() * 15, this.random.nextFloat() * 360, 30);
+			Cinema.shake(level, at, 18, f.boulder ? 0.8f : 0.6f, 10);
+			level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.6f, 0.75f);
+			level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 2.5f, 0.6f);
+			if (f.boulder) {                                   // the boulder bursts into a ring of shards
+				for (int i = 0; i < 10; i++) {
+					float a = i * 36f + this.random.nextFloat() * 10;
+					CrystalShard.fire(level, this, at.add(0, 1.0, 0).add(forward(a).scale(1.2)), forward(a).add(0, 0.05, 0), 0.6, this.dmg(4f), null);
+				}
+			}
 		}
 	}
 
-	private void tickMeteors(ServerLevel level) {
-		for (Meteor m : List.copyOf(this.meteors)) {
-			if (m.ticks % 3 == 0) {
-				this.ring(level, m.at, 2.2, DANGER, 1.3f);
-				this.ring(level, m.at, 2.2 * m.ticks / METEOR_FALL, DANGER, 1.0f);
+	/** Tears a crystal boulder out of the floor, lifts it over its head and throws it at the target. */
+	private void tickBoulder(ServerLevel level, LivingEntity target, int t) {
+		int grab = BLEND + 9, lift = BLEND + 19, toss = BLEND + 36;
+		if (t < toss - 2) this.turnTowards(target, 10f);
+		float yaw = this.aimYaw();
+		if (t == grab) {
+			Vec3 p = this.position().add(forward(yaw).scale(2.6));
+			this.spike(p, 0, 0, 1.25f, 0, yaw, 12);
+			this.waves.add(new Wave(floor(level, p), 0, 0.8, 3.5, 0, 0.5f));
+			Cinema.shake(level, this.position(), 16, 0.5f, 10);
+			this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.4f, 0.8f);
+		}
+		if (t == lift) {
+			this.held = ColossusFx.create(level, Kind.METEOR, this.position().add(0, 6.6, 0), yaw, 0.95f, toss - lift + 6)
+					.anchor(this, 6.6f, 0.3f).spawn();
+			this.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 3.0f, 0.5f);
+		}
+		if (t == toss) {
+			Vec3 from = this.position().add(forward(yaw).scale(0.3)).add(0, 6.6, 0);
+			if (this.held != null) {
+				this.held.discard();
+				this.held = null;
 			}
-			if (--m.ticks > 0) continue;
-			this.meteors.remove(m);
-			Abilities.fx(level, ParticleTypes.EXPLOSION, m.at.x, m.at.y + 0.5, m.at.z, 2, 0.6, 0.2, 0.6, 0);
-			Abilities.fx(level, Abilities.dust(PALE, 2.0f), m.at.x, m.at.y + 0.6, m.at.z, 24, 0.9, 0.5, 0.9, 0);
-			level.playSound(null, m.at.x, m.at.y, m.at.z, SoundEvents.AMETHYST_BLOCK_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 2.5f, 0.6f);
-			for (LivingEntity v : this.victims(level, new AABB(m.at, m.at).inflate(2.2, 2.5, 2.2))) {
-				this.strike(level, v, this.dmg(9f));
-				shove(v, 0, 0.6, 0);
-			}
-			for (Direction d : Direction.Plane.HORIZONTAL) {
-				this.crystal(level, m.at.x + d.getStepX(), m.at.y, m.at.z + d.getStepZ(), 0, 0, 30);
-			}
+			Vec3 aim = target != null ? target.position().add(target.getDeltaMovement().multiply(BOULDER_FLIGHT * 0.5, 0, BOULDER_FLIGHT * 0.5))
+					: this.position().add(forward(yaw).scale(12));
+			Vec3 at = floor(level, aim);
+			Vec3 d = at.add(0, 0.8, 0).subtract(from);
+			int n = BOULDER_FLIGHT;
+			Vec3 v = new Vec3(d.x / n, (d.y + BOULDER_GRAVITY * n * (n - 1) / 2.0) / n, d.z / n);
+			ColossusFx.create(level, Kind.METEOR, from, yaw, 0.95f, n).motion(v, BOULDER_GRAVITY).spawn();
+			this.falling.add(new Falling(at, n, true));
+			this.rune(level, at, 3.2, n, RED);
+			Cinema.shake(level, this.position(), 16, 0.35f, 8);
+			this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 3.0f, 0.4f);
+			this.playSound(ModSounds.DASH, 3.0f, 0.5f);
 		}
 	}
 
 	// ------------------------------------------------------------ resonance vortex
-	/** Drags everyone in with pulses of resonance, then bursts. Run out between the pulls. */
+	/** A ring of giant crystals circles in and drags everyone with it, then bursts. Run out between the pulls. */
 	private void tickVortex(ServerLevel level, int t) {
-		int nova = BLEND + 62;
+		int nova = BLEND + 62, start = BLEND + 12;
 		Vec3 core = this.position().add(coreOffset(this.aimYaw()));
-		if (t < nova && t % 4 == 0) {
-			this.ring(level, this.position(), 7, DANGER, 1.6f);
-			for (int i = 0; i < 16; i++) {
-				double a = this.random.nextDouble() * Math.PI * 2, r = 4 + this.random.nextDouble() * 8;
-				Vec3 from = this.position().add(Math.cos(a) * r, 0.3 + this.random.nextDouble() * 2, Math.sin(a) * r);
-				Vec3 to = core.subtract(from).scale(0.12);
-				Abilities.fx(level, ParticleTypes.END_ROD, from.x, from.y, from.z, 0, to.x, to.y, to.z, 1.0);
-			}
+		if (t == start) {
+			this.vortexFx = ColossusFx.create(level, Kind.VORTEX, this.position(), 0, 1.0f, nova - start + 2).timer(nova - start).spawn();
+			this.rune(level, this.position(), 7, nova - start, RED);
 		}
 		if (t >= BLEND + 16 && t <= BLEND + 46 && (t - (BLEND + 16)) % 10 == 0) {
 			for (LivingEntity v : this.victims(level, this.getBoundingBox().inflate(18, 6, 18))) {
@@ -1060,80 +1289,137 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				Vec3 in = flatDirection(v.position(), this.position());
 				v.setDeltaMovement(in.x * 0.75, 0.3, in.z * 0.75);
 				v.hurtMarked = true;
-				Abilities.line(level, v.position().add(0, 1, 0), core, Abilities.dust(PURPLE, 1.2f));
 			}
+			Cinema.shake(level, this.position(), 22, 0.35f, 8);
 			this.playSound(SoundEvents.WARDEN_HEARTBEAT, 4.0f, 1.4f);
 			this.playSound(ModSounds.BEAM_CHARGE, 2.0f, 1.6f);
 		}
 		if (t == nova) {
-			this.shockwave(level, 7, this.dmg(13f), 2.4);
-			Abilities.fx(level, ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 2, this.getZ(), 2, 1, 0.5, 1, 0);
-			Abilities.fx(level, ParticleTypes.END_ROD, core.x, core.y, core.z, 120, 0.5, 0.5, 0.5, 0.6);
-			if (this.phase() >= 1) this.waves.add(new Wave(this.position(), 8));
+			if (this.vortexFx != null) {
+				this.vortexFx.discard();
+				this.vortexFx = null;
+			}
+			this.impact(level, this.position(), 7, this.dmg(13f), 2.4, 1.15f);
+			this.debris(level, core, 16, 0.6, 0.7f);
+			this.spikeRing(this.position(), 3, 8, 0, 0, 0.9f, 40, 24);
+			Cinema.flash(level, this.position(), 20, 0x66C060FF, 8);
+			if (this.phase() >= 1) this.groundWave(level, this.position(), 8, 14, this.dmg(6f));
 		}
 	}
 
 	// ------------------------------------------------------------ crystal cage
-	/** Walls in the target with one gap, then spikes fill the cage. */
+	/** Walls in the target with giant crystals and one gap, then impales the middle. */
 	private void tickPrison(ServerLevel level, LivingEntity target, int t) {
 		this.turnTowards(target, 10f);
-		int rise = BLEND + 10, spikes = BLEND + 42;
+		int rise = BLEND + 10, impale = BLEND + 42;
 		if (t == rise && target != null) {
 			this.cage = target.blockPosition();
+			Vec3 mid = Vec3.atBottomCenterOf(this.cage);
 			List<Direction> sides = new ArrayList<>();
 			Direction.Plane.HORIZONTAL.forEach(sides::add);
 			Vec3 toBoss = flatDirection(target.position(), this.position());
 			sides.removeIf(d -> d.getStepX() * toBoss.x + d.getStepZ() * toBoss.z > 0.7);
 			Direction gap = sides.get(this.random.nextInt(sides.size()));
+			int life = impale - rise + 26;
 			for (int dx = -2; dx <= 2; dx++) {
 				for (int dz = -2; dz <= 2; dz++) {
 					if (Math.max(Math.abs(dx), Math.abs(dz)) != 2 || (Math.abs(dx) == 2 && Math.abs(dz) == 2)) continue;
 					if (dx == gap.getStepX() * 2 && dz == gap.getStepZ() * 2) continue;
-					for (int dy = 0; dy < 2; dy++) {
+					for (int dy = 0; dy < 3; dy++) {
 						BlockPos p = this.cage.offset(dx, dy, dz);
-						if (level.getEntitiesOfClass(LivingEntity.class, new AABB(p)).isEmpty()) this.crystals.raise(level, p, spikes - rise + 25);
+						if (level.getEntitiesOfClass(LivingEntity.class, new AABB(p)).isEmpty()) this.hazards.barrier(level, p, life);
 					}
+					Vec3 p = mid.add(dx, 0, dz);
+					this.spike(p, Math.abs(dx + dz) % 3, 0, 1.25f + this.random.nextFloat() * 0.2f, -10, yawBetween(p, mid), life);
 				}
 			}
-			BlockPos out = this.cage.relative(gap, 2);
-			Abilities.fx(level, ParticleTypes.END_ROD, out.getX() + 0.5, out.getY() + 1, out.getZ() + 0.5, 30, 0.2, 0.8, 0.2, 0.02);
+			Vec3 out = Vec3.atBottomCenterOf(this.cage.relative(gap, 2));
+			this.lane(level, mid, yawBetween(mid, out), 3.2, 1, impale - rise, VIOLET);
+			this.rune(level, mid, 1.7, impale - rise, RED);
+			Cinema.shake(level, mid, 14, 0.6f, 10);
 			this.playSound(ModSounds.CRYSTAL_GROW, 3.0f, 0.5f);
 		}
-		if (this.cage == null) return;
+		if (this.cage == null || t != impale) return;
 		Vec3 mid = Vec3.atBottomCenterOf(this.cage);
-		if (t > rise && t < spikes && t % 4 == 0) {
-			for (int dx = -1; dx <= 1; dx++) {
-				for (int dz = -1; dz <= 1; dz++) {
-					Abilities.fx(level, Abilities.dust(DANGER, 1.4f), mid.x + dx, mid.y + 0.15, mid.z + dz, 2, 0.3, 0, 0.3, 0);
-				}
-			}
+		this.spike(mid, 0, this.dmg(11f), 1.9f, 0, 0, 24);
+		Cinema.shake(level, mid, 16, 0.8f, 10);
+		level.playSound(null, mid.x, mid.y, mid.z, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 3.0f, 0.5f);
+	}
+
+	// ------------------------------------------------------------ crystal forest
+	/** Fists in the floor; a chessboard of crystals erupts across the arena, one colour of squares at a time. */
+	private void tickForest(ServerLevel level, LivingEntity target, int t) {
+		int fists = BLEND + 16;
+		if (t < fists) this.turnTowards(target, 10f);
+		if (t == fists) {
+			this.impact(level, this.position().add(forward(this.aimYaw()).scale(2)), 3, this.dmg(5f), 1.0, 0.8f);
+			Cinema.shake(level, this.position(), 30, 0.3f, 70);
 		}
-		if (t == spikes) {
-			for (LivingEntity v : this.victims(level, new AABB(mid, mid).inflate(1.6, 2.5, 1.6))) {
-				this.strike(level, v, this.dmg(11f));
-				shove(v, 0, 0.9, 0);
-			}
-			for (int dx = -1; dx <= 1; dx++) {
-				for (int dz = -1; dz <= 1; dz++) this.crystal(level, mid.x + dx, mid.y, mid.z + dz, 0, 0, 24);
-			}
-			level.playSound(null, mid.x, mid.y, mid.z, SoundEvents.AMETHYST_BLOCK_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 3.0f, 0.5f);
+		int[] waves = this.phase() == 2 ? new int[] {fists + 2, fists + 32, fists + 62} : new int[] {fists + 2, fists + 32};
+		for (int w = 0; w < waves.length; w++) {
+			if (t == waves[w]) this.forestWave(level, target, w % 2);
 		}
 	}
 
-	// ------------------------------------------------------------ phase changes
+	private void forestWave(ServerLevel level, LivingEntity target, int parity) {
+		Vec3 c = this.center != null ? Vec3.atBottomCenterOf(this.center.above()) : this.position();
+		if (target != null && target.position().distanceTo(c) > 12) c = target.position();
+		int cell = 4, warn = 24;
+		int cx0 = Mth.floor(c.x / cell), cz0 = Mth.floor(c.z / cell);
+		for (int i = -3; i <= 3; i++) {
+			for (int j = -3; j <= 3; j++) {
+				if (Math.floorMod(cx0 + i + cz0 + j, 2) != parity) continue;
+				Vec3 p = new Vec3((cx0 + i + 0.5) * cell, c.y, (cz0 + j + 0.5) * cell);
+				if (p.distanceTo(c) > 13 || p.distanceTo(this.position()) < 3 || !this.inArena(p)) continue;
+				this.rune(level, p, 1.9, warn, RED);
+				this.spike(p, warn, this.dmg(9f), 1.15f + this.random.nextFloat() * 0.2f, this.random.nextFloat() * 12, this.random.nextFloat() * 360, 26);
+			}
+		}
+		this.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 4.0f, 0.5f + parity * 0.2f);
+	}
+
+	// ------------------------------------------------------------ awakening and phase changes
+	/** The boss rises out of the floor (the spawn animation) behind a ring of crystals and roars. */
+	private void tickIntro(ServerLevel level, int t) {
+		if (t == 0) {
+			this.groundWave(level, this.position(), 0, 10, 0);
+			this.debris(level, this.position().add(0, 0.5, 0), 10, 0.45, 0.6f);
+		}
+		if (t < BLEND + 88 && t % 12 == 0) Cinema.shake(level, this.position(), 40, 0.22f + t / 400f, 14);
+		if (t == BLEND + 30) this.spikeRing(this.position(), 4, 8, 0, 0, 1.0f, 20, 70);
+		if (t == BLEND + 60) this.playSound(ModSounds.BEAM_CHARGE, 4.0f, 0.5f);
+		if (t == BLEND + 88) {
+			this.playSound(ModSounds.ROAR, 5.0f, 0.9f);
+			this.playSound(SoundEvents.ENDER_DRAGON_GROWL, 3.0f, 0.6f);
+			Cinema.flash(level, this.position(), 48, 0x70C060FF, 12);
+			Cinema.shake(level, this.position(), 48, 1.0f, 24);
+			ColossusFx.create(level, Kind.RING, floor(level, this.position()), 0, 1.6f, 16).length(16).color(VIOLET).spawn();
+			this.spikeRing(this.position(), 7, 12, 0, 0, 1.1f, 25, 40);
+			this.spikeRing(this.position(), 11, 16, 6, 0, 1.25f, 25, 40);
+			this.groundWave(level, this.position(), 0, 16, 0);
+		}
+	}
+
 	private void tickRoar(ServerLevel level, int t) {
 		if (t == BLEND + 12) {
 			this.playSound(ModSounds.ROAR, 5.0f, 1.0f);
-			this.shockwave(level, 9, 6f, 2.8);
+			Cinema.flash(level, this.position(), 40, 0x60C060FF, 10);
+			this.impact(level, this.position(), 9, 6f, 2.8, 1.0f);
+			this.spikeRing(this.position(), 6, 12, 2, 0, 1.0f, 25, 34);
 		}
 		if (t == BLEND + 24) this.raisePylons(level);
 	}
 
 	private void tickPhaseChange(ServerLevel level, int t) {
-		if (t != Action.STAGGER.ticks + BLEND + 12) return;
+		int roar = Action.STAGGER.ticks + BLEND + 12;
+		if (t < roar && t % 8 == 0) Cinema.shake(level, this.position(), 30, 0.25f, 10);
+		if (t == Action.STAGGER.ticks / 2) this.debris(level, this.position().add(0, 3, 0), 8, 0.4, 0.5f);
+		if (t != roar) return;
 		this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 5.0f, 0.7f);
 		this.playSound(ModSounds.ROAR, 5.0f, 0.7f);
-		this.shockwave(level, 11, 6f, 3.0);
+		Cinema.flash(level, this.position(), 48, 0x99FFFFFF, 14);
+		this.impact(level, this.position(), 11, 6f, 3.0, 1.35f);
+		ColossusFx.create(level, Kind.RING, floor(level, this.position()), 0, 1.8f, 18).length(16).color(VIOLET).spawn();
 		for (int i = 0; i < 6; i++) {
 			double a = i * Math.PI / 3;
 			var bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
@@ -1143,8 +1429,10 @@ public class Colossus extends RebornBoss implements GeoEntity {
 				level.addFreshEntity(bolt);
 			}
 		}
-		Abilities.fx(level, ParticleTypes.END_ROD, this.getX(), this.getY() + 3, this.getZ(), 150, 2.5, 2.5, 2.5, 0.4);
-		Abilities.fx(level, ParticleTypes.REVERSE_PORTAL, this.getX(), this.getY() + 2, this.getZ(), 120, 3, 2, 3, 0.2);
+		this.spikeRing(this.position(), 6, 12, 0, 0, 1.0f, 25, 34);
+		this.spikeRing(this.position(), 9, 16, 5, 0, 1.15f, 25, 34);
+		this.spikeRing(this.position(), 12, 20, 10, 0, 1.3f, 25, 34);
+		this.debris(level, this.position().add(0, 3, 0), 14, 0.55, 0.6f);
 	}
 
 	// ------------------------------------------------------------ phase two: resonance pillars the player must mine
@@ -1161,7 +1449,6 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private void raisePylons(ServerLevel level) {
 		this.pylonsPending = false;
 		BlockPos c = this.center != null ? this.center : this.blockPosition();
-		this.crystals.crumbleAll(level);
 		for (int i = 0; i < 4; i++) {
 			double a = Math.PI / 4 + Math.PI / 2 * i;
 			BlockPos base = BlockPos.containing(c.getX() + 0.5 + Math.cos(a) * 8, c.getY(), c.getZ() + 0.5 + Math.sin(a) * 8);
@@ -1170,9 +1457,17 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			level.setBlock(base.above(), Blocks.BUDDING_AMETHYST.defaultBlockState(), Block.UPDATE_ALL);
 			level.setBlock(base.above(2), Blocks.AMETHYST_CLUSTER.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), Block.UPDATE_ALL);
 			this.pylons.add(base);
-			Abilities.fx(level, ParticleTypes.END_ROD, base.getX() + 0.5, base.getY() + 1.5, base.getZ() + 0.5, 30, 0.3, 1.2, 0.3, 0.08);
+			Vec3 p = Vec3.atBottomCenterOf(base);
+			this.spikeRing(p, 1.6, 5, 0, 0, 0.8f, 30, 26);
+			this.waves.add(new Wave(floor(level, p), 0, 0.8, 4, 0, 0.5f));
 		}
+		Cinema.shake(level, this.position(), 32, 0.7f, 14);
+		this.syncPylons();
 		this.playSound(SoundEvents.BEACON_POWER_SELECT, 4.0f, 0.5f);
+	}
+
+	private void syncPylons() {
+		for (int i = 0; i < PYLON.length; i++) this.entityData.set(PYLON[i], i < this.pylons.size() ? Optional.of(this.pylons.get(i)) : Optional.empty());
 	}
 
 	private boolean pylonStanding(ServerLevel level, BlockPos p) {
@@ -1181,16 +1476,17 @@ public class Colossus extends RebornBoss implements GeoEntity {
 
 	private void tickPylons(ServerLevel level) {
 		if (this.pylons.isEmpty()) return;
+		int before = this.pylons.size();
 		this.pylons.removeIf(p -> !this.pylonStanding(level, p));
+		if (this.pylons.size() != before) {
+			this.syncPylons();
+			Cinema.shake(level, this.position(), 30, 0.4f, 8);
+		}
 		if (this.pylons.isEmpty()) {
 			this.playSound(SoundEvents.AMETHYST_BLOCK_BREAK, 4.0f, 0.4f);
+			Cinema.flash(level, this.position(), 40, 0x50FFD080, 8);
 			Abilities.announce(level, this, Component.translatable("boss.overworld_reborn.shield_broken").withStyle(ChatFormatting.GOLD));
 			return;
-		}
-		if (this.tickCount % 4 == 0) {
-			for (BlockPos p : this.pylons) {
-				Abilities.line(level, p.getCenter().add(0, 1.2, 0), this.position().add(0, this.getBbHeight() * 0.6, 0), Abilities.dust(PURPLE, 1.0f));
-			}
 		}
 		if (this.tickCount % 20 == 0) this.heal(0.6f * this.pylons.size());
 		LivingEntity target = this.getTarget();
@@ -1213,6 +1509,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			}
 		}
 		this.pylons.clear();
+		this.syncPylons();
 	}
 
 	private BlockPos findArenaCenter(ServerLevel level) {
@@ -1229,9 +1526,10 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		super.addAdditionalSaveData(output);
 		output.putInt("ColossusPhase", this.phase());
 		output.putBoolean("PylonsPending", this.pylonsPending);
+		output.putBoolean("Awakened", this.awakened);
 		if (this.center != null) output.store("ArenaCenter", BlockPos.CODEC, this.center);
 		output.store("Pylons", BlockPos.CODEC.listOf(), this.pylons);
-		output.store("Crystals", BlockPos.CODEC.listOf(), this.crystals.positions());
+		output.store("Barriers", BlockPos.CODEC.listOf(), this.hazards.barrierPositions());
 	}
 
 	@Override
@@ -1241,24 +1539,24 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		this.entityData.set(PHASE, (byte) phase);
 		if (phase > 0) this.restoreEnraged(phase == 2 ? BossEvent.BossBarColor.WHITE : BossEvent.BossBarColor.RED);
 		this.pylonsPending = input.getBooleanOr("PylonsPending", false);
+		this.awakened = input.getBooleanOr("Awakened", phase > 0);
 		this.center = input.read("ArenaCenter", BlockPos.CODEC).orElse(null);
 		this.pylons.clear();
 		input.read("Pylons", BlockPos.CODEC.listOf()).ifPresent(this.pylons::addAll);
-		input.read("Crystals", BlockPos.CODEC.listOf()).ifPresent(this.crystals::restore);
+		input.read("Barriers", BlockPos.CODEC.listOf()).ifPresent(this.hazards::restore);
+		this.syncPylons();
 	}
 
 	// ------------------------------------------------------------ damage, hurt and death
 	@Override
 	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-		if (!this.pylons.isEmpty()) {
-			amount *= 0.2f;
-			Abilities.fx(level, Abilities.dust(PURPLE, 1.5f), this.getX(), this.getY() + this.getBbHeight() * 0.6, this.getZ(), 12, 1.0, 1.2, 1.0, 0.05);
-		}
+		if (!this.pylons.isEmpty()) amount *= 0.2f;
 		boolean hurt = super.hurtServer(level, source, amount);
 		if (hurt && this.hurtAnimCooldown <= 0 && !this.isDeadOrDying()) {
 			this.hurtAnimCooldown = 10;
 			if (this.attack == Attack.NONE && !this.isStaggered()) this.triggerAnim("flinch", "hurt");
 			this.playSound(ModSounds.HURT, 1.6f, 0.9f + this.random.nextFloat() * 0.2f);
+			if (!this.pylons.isEmpty()) this.playSound(SoundEvents.AMETHYST_BLOCK_HIT, 2.0f, 0.6f);
 		}
 		return hurt;
 	}
@@ -1269,6 +1567,8 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		if (this.attack != Attack.NONE) this.endAttack();
 		this.play(Action.STAGGER);
 		this.staggerAnimTicks = Action.STAGGER.ticks;
+		this.debris(level, this.position().add(0, 3, 0), 6, 0.35, 0.45f);
+		Cinema.shake(level, this.position(), 16, 0.4f, 8);
 	}
 
 	@Override
@@ -1278,10 +1578,14 @@ public class Colossus extends RebornBoss implements GeoEntity {
 
 	/** Takes everything the fight put into the world with it. */
 	private void cleanUp(ServerLevel level) {
-		this.crystals.crumbleAll(level);
+		this.hazards.clear(level);
 		this.removePylons(level);
 		this.waves.clear();
-		this.meteors.clear();
+		this.falling.clear();
+		if (this.held != null) this.held.discard();
+		if (this.vortexFx != null) this.vortexFx.discard();
+		this.held = null;
+		this.vortexFx = null;
 	}
 
 	@Override
@@ -1290,6 +1594,8 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		if (this.level() instanceof ServerLevel level && this.isDeadOrDying()) {
 			if (this.attack != Attack.NONE) this.endAttack();
 			this.cleanUp(level);
+			Cinema.bars(level, this.position(), 56, BLEND + 112);
+			Cinema.shake(level, this.position(), 40, 0.6f, 20);
 		}
 	}
 
@@ -1302,18 +1608,28 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	@Override
 	protected void tickDeath() {
 		this.deathTime++;
-		if (this.level() instanceof ServerLevel level) {
-			if (this.deathTime % 4 == 0) {
-				Abilities.fx(level, Abilities.dust(PALE, 2.0f), this.getX(), this.getY() + 2.5, this.getZ(), 20, 1.2, 1.6, 1.2, 0.1);
-				this.playSound(SoundEvents.AMETHYST_CLUSTER_BREAK, 2.0f, 0.5f + this.deathTime / 120f);
-			}
-			if (this.deathTime >= BLEND + 104 && !this.isRemoved()) {      // the whole death animation
-				Abilities.fx(level, ParticleTypes.END_ROD, this.getX(), this.getY() + 2.5, this.getZ(), 120, 1.5, 2.0, 1.5, 0.3);
-				Abilities.fx(level, ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 2, this.getZ(), 1, 0, 0, 0, 0);
-				this.playSound(SoundEvents.AMETHYST_BLOCK_BREAK, 5.0f, 0.3f);
-				level.broadcastEntityEvent(this, (byte) 60);
-				this.remove(Entity.RemovalReason.KILLED);
-			}
+		if (!(this.level() instanceof ServerLevel level)) return;
+		int end = BLEND + 104;
+		if (this.deathTime % 8 == 0 && this.deathTime < end) {      // it cracks apart while it falls
+			this.debris(level, this.position().add(0, 2 + this.random.nextDouble() * 2, 0), 2 + this.deathTime / 30, 0.35, 0.5f);
+			this.playSound(SoundEvents.AMETHYST_CLUSTER_BREAK, 2.0f, 0.5f + this.deathTime / 120f);
+		}
+		if (this.deathTime % 12 == 0 && this.deathTime < end) Cinema.shake(level, this.position(), 40, 0.2f + this.deathTime / 160f, 14);
+		if (this.deathTime == end - 30) this.playSound(ModSounds.BEAM_CHARGE, 4.0f, 0.4f);
+		if (this.deathTime >= end && !this.isRemoved()) {      // the whole death animation, then it shatters
+			Vec3 body = this.position().add(0, 1.5, 0);
+			this.debris(level, body, 26, 0.75, 0.75f);
+			ColossusFx.create(level, Kind.RING, floor(level, this.position()), 0, 1.8f, 18).length(15).color(PALE).spawn();
+			this.heaveBudget = 60;
+			this.waves.add(new Wave(floor(level, this.position()), 0, 1.0, 6, 0, 0.5f));
+			for (int i = 0; i < 5; i++) this.tickWaves(level);
+			Cinema.flash(level, this.position(), 56, 0xCCFFFFFF, 18);
+			Cinema.shake(level, this.position(), 56, 1.4f, 26);
+			Abilities.fx(level, ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 2, this.getZ(), 1, 0, 0, 0, 0);
+			this.playSound(SoundEvents.AMETHYST_BLOCK_BREAK, 5.0f, 0.3f);
+			this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 4.0f, 0.5f);
+			level.broadcastEntityEvent(this, (byte) 60);
+			this.remove(Entity.RemovalReason.KILLED);
 		}
 	}
 
