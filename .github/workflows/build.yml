@@ -22,6 +22,12 @@ jobs:
         run: gradle build --stacktrace 2>&1 | tee build.log
       - name: check result
         run: test -n "$(ls build/libs/*.jar 2>/dev/null | grep -v sources)"
+      - name: production client boot
+        timeout-minutes: 12
+        run: |
+          sudo apt-get install -y -q xvfb > /dev/null 2>&1 || true
+          gradle prodClient --stacktrace > prod.log 2>&1 && echo "PROD BOOT OK" || { echo "PROD BOOT FAILED"; grep -vE "ApiStatus" prod.log | tail -120; }
+          grep -iE "mixin.*(error|fail)|InvalidInjection|overworld_reborn" prod.log | head -30 || true
       - name: inspect jar
         run: |
           jar=$(ls build/libs/*.jar | grep -v sources | head -1)
@@ -60,7 +66,7 @@ jobs:
         timeout-minutes: 20
         run: |
           sudo apt-get install -y -q xvfb libgl1-mesa-dri imagemagick > /dev/null 2>&1 || true
-          xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --stacktrace > shots.log 2>&1 || { grep -A40 "Client gametests failed" shots.log | head -60; }
+          xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --stacktrace > shots.log 2>&1 || { grep -vE "Mixin|ApiStatus" shots.log | grep -E "^\[" | tail -150; }
           find . -path "*screenshots*" -name "*.png" | sort | while read f; do
             convert "$f" -resize 720x -quality 72 /tmp/s.jpg
             echo "@@SHOT $(basename "$f" .png)"
