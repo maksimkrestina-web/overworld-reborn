@@ -18,12 +18,14 @@ jobs:
         run: gradle genSources --stacktrace > gen.log 2>&1 || tail -50 gen.log
       - name: print
         run: |
-          jar=$(find ~/.gradle .gradle -name "minecraft-*sources.jar" 2>/dev/null | grep -i merged | head -1)
-          echo "JAR $jar"
-          mkdir -p /tmp/src && cd /tmp/src && unzip -q -o "$jar"
+          find ~/.gradle .gradle -name "*sources.jar" 2>/dev/null | grep -i minecraft | sed 's/^/JAR /'
+          mkdir -p /tmp/src && cd /tmp/src
+          for jar in $(find ~/.gradle $GITHUB_WORKSPACE/.gradle -name "*sources.jar" 2>/dev/null | grep -i minecraft); do unzip -q -o "$jar" || true; done
+          ls /tmp/src/net/minecraft | head
+          set +e
           for c in net/minecraft/client/Camera net/minecraft/world/entity/item/FallingBlockEntity \
                    net/minecraft/client/renderer/entity/FallingBlockRenderer net/minecraft/client/renderer/SubmitNodeCollector \
-                   net/minecraft/client/renderer/entity/state/FallingBlockRenderState net/minecraft/client/renderer/entity/LightningBoltRenderer; do
+                   net/minecraft/client/renderer/entity/state/FallingBlockRenderState net/minecraft/client/renderer/entity/LightningBoltRenderer net/minecraft/client/renderer/entity/DisplayRenderer net/minecraft/world/entity/Display; do
             echo "@@FILE $c"; cat $c.java | sed 's/^/@@ /'
           done
           for c in net/minecraft/client/gui/GuiGraphics net/minecraft/world/entity/Entity net/minecraft/client/renderer/GameRenderer net/minecraft/client/renderer/entity/EntityRenderer; do
