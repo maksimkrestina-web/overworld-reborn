@@ -29,7 +29,7 @@ public class ShotTest implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			world.getClientWorld().waitForChunksRender();
-			world.getServer().runCommand("time set 12500");
+			world.getServer().runCommand("time set 6000");
 			world.getServer().runCommand("weather clear");
 			world.getServer().runCommand("difficulty normal");
 			world.getServer().runCommand("gamemode spectator @a");
@@ -38,21 +38,19 @@ public class ShotTest implements FabricClientGameTest {
 			world.getServer().runOnServer(this::arena);
 			context.runOnClient(mc -> mc.options.hideGui = true);
 
-			// legs: attack first, then walk
-			this.camera(context, world, 15, 3.5, 5, 90, 8);
-			world.getServer().runOnServer(s -> this.place(14));
-			context.waitTicks(30);
-			context.takeScreenshot("01_idle");
+			// legs: attack first, then walk; close side views a few ticks apart
+			this.camera(context, world, 8, 2.5, 4, 90, 4);
+			world.getServer().runOnServer(s -> this.place(22));
+			this.holding(context, world, 20);
 			world.getServer().runOnServer(s -> this.force(s, "SWEEP"));
-			context.waitTicks(70);
-			for (int i = 0; i < 3; i++) {
+			this.holding(context, world, 40);
+			for (int i = 0; i < 4; i++) {
 				context.takeScreenshot("02_walk_after_attack_" + i);
-				context.waitTicks(5);
+				this.holding(context, world, 7);
 			}
 
-			// beam leaving the core: side and three-quarter views
-			this.shoot(context, world, "BEAM", 14, 75, "03_beam_side", 11, 3.5, 4, 90, 6);
-			this.shoot(context, world, "BEAM", 14, 75, "04_beam_front", 6, 4.5, 10, 147, 14);
+			this.shoot(context, world, "BEAM", 14, 75, "03_beam_side", 9, 3, 3, 90, 4);
+			this.shoot(context, world, "BEAM", 14, 75, "04_beam_front", 3, 3.5, 7, 157, 6);
 			this.shoot(context, world, "SPIN", 14, 70, "05_spin", 0, 16, -12, 0, 48);
 			this.shoot(context, world, "LEAP", 12, 29, "06_leap", 18, 5, 6, 90, 6);
 			this.shoot(context, world, "METEOR", 10, 36, "07_starfall", 14, 9, -4, 58, 24);
@@ -62,16 +60,24 @@ public class ShotTest implements FabricClientGameTest {
 		}
 	}
 
+	/** Waits without letting the boss start an attack of its own. */
+	private void holding(ClientGameTestContext context, TestSingleplayerContext world, int ticks) {
+		for (int i = 0; i < ticks; i++) {
+			world.getServer().runOnServer(s -> this.hold());
+			context.waitTicks(1);
+		}
+	}
+
 	private void shoot(ClientGameTestContext context, TestSingleplayerContext world, String attack, double distance, int ticks, String name,
 			double x, double y, double z, float yaw, float pitch) {
 		world.getServer().runOnServer(s -> this.place(distance));
 		this.camera(context, world, x, y, z, yaw, pitch);
-		context.waitTicks(130);
+		this.holding(context, world, 130);
 		world.getServer().runOnServer(s -> {
 			this.place(distance);
 			this.force(s, attack);
 		});
-		context.waitTicks(ticks);
+		this.holding(context, world, ticks);
 		context.takeScreenshot(name);
 	}
 

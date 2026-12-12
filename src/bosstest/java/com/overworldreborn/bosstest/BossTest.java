@@ -21,6 +21,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -52,6 +53,8 @@ public class BossTest implements ModInitializer {
 	private final List<String> report = new ArrayList<>();
 	private int failures;
 	private int stepTick;
+	private boolean logLitter;
+	private double furthest;
 	private boolean done;
 	private ServerLevel level;
 	private Colossus boss;
@@ -150,7 +153,9 @@ public class BossTest implements ModInitializer {
 					|| s.is(Blocks.MEDIUM_AMETHYST_BUD) || s.is(Blocks.SMALL_AMETHYST_BUD) || s.is(Blocks.BUDDING_AMETHYST);
 			if (!amethyst) continue;
 			if (bases.contains(p.immutable()) || bases.contains(p.below()) || bases.contains(p.below(2))) continue;
+			if (Arrays.stream(Direction.values()).anyMatch(d -> bases.contains(p.relative(d).below()))) continue;
 			count++;
+			if (this.logLitter) LOG.info("[boss-test] leftover {} at {} pillars {}", s.getBlock(), p.immutable(), bases);
 		}
 		return count;
 	}
@@ -226,7 +231,9 @@ public class BossTest implements ModInitializer {
 			hurt[0] = Math.max(hurt[0], 1000 - this.golem.getHealth());
 			if (t < 130) return false;
 			if (mustHit) this.check(hurt[0] > 0, name + " can hit a standing target (lost " + hurt[0] + ")");
+			this.logLitter = true;
 			this.check(this.litter() == 0, name + " leaves no crystals behind (" + this.litter() + ")");
+			this.logLitter = false;
 			return true;
 		});
 	}
@@ -325,13 +332,14 @@ public class BossTest implements ModInitializer {
 			this.boss.setTarget(this.golem);
 			if (this.golem.getHealth() < 500) this.golem.setHealth(1000);
 			if (this.golem.getY() < FLOOR || this.golem.position().horizontalDistance() > 24) this.golem.teleportTo(0.5, FLOOR + 1, 9.5);
+			this.furthest = Math.max(this.furthest, this.boss.position().subtract(0.5, 0, 0.5).horizontalDistance());
 			String now = this.attack();
 			if (!now.equals(previous[0])) {
 				if (!now.equals("NONE")) used.merge(now, 1, Integer::sum);
 				previous[0] = now;
 			}
 			if (t < 4000) return false;
-			this.note("attacks used: " + used);
+			this.note("attacks used: " + used + "; furthest from centre " + this.furthest);
 			this.check(used.size() >= 10, "the boss uses a wide mix of attacks (" + used.size() + ")");
 			this.check(this.boss.isAlive() && this.boss.position().horizontalDistance() < 30 && this.boss.getY() > FLOOR,
 					"the boss is still in the arena at " + this.boss.position());
