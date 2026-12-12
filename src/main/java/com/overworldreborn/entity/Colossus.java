@@ -105,6 +105,8 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	private static final int LEAP_START = BLEND + 11, LEAP_LAND = BLEND + 32;
 	private static final int METEOR_FALL = 30, BOULDER_FLIGHT = 20;
 	private static final float BOULDER_GRAVITY = 0.06f;
+	/** Model size of a crystal formation per unit of "size" in the attack code. */
+	private static final float SPIKE_SCALE = 1.35f;
 	private static final String MODEL = "amethyst_colossus";
 	private static final int RED = ColossusFx.RED, VIOLET = ColossusFx.VIOLET, PALE = ColossusFx.PALE;
 
@@ -409,7 +411,9 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		BlockPos b = BlockPos.containing(p.x, p.y + 3, p.z);
 		for (int i = 0; i < 9; i++, b = b.below()) {
 			BlockPos below = b.below();
-			if (level.getBlockState(below).isFaceSturdy(level, below, Direction.UP) && level.getBlockState(b).getCollisionShape(level, b).isEmpty()) {
+			BlockState here = level.getBlockState(b), ground = level.getBlockState(below);
+			if (!ground.is(Blocks.BARRIER) && ground.isFaceSturdy(level, below, Direction.UP)
+					&& (here.is(Blocks.BARRIER) || here.getCollisionShape(level, b).isEmpty())) {
 				return new Vec3(p.x, b.getY(), p.z);
 			}
 		}
@@ -452,11 +456,12 @@ public class Colossus extends RebornBoss implements GeoEntity {
 
 	private void erupt(ServerLevel level, ColossusHazards.Spike s) {
 		Vec3 at = floor(level, s.at);
-		ColossusFx.create(level, Kind.SPIKE, at, s.yaw, s.size, s.life).tilt(s.tilt).spawn();
+		float size = s.size * SPIKE_SCALE;
+		ColossusFx.create(level, Kind.SPIKE, at, s.yaw, size, s.life).tilt(s.tilt).spawn();
 		BlockPos under = BlockPos.containing(at.x, at.y - 1, at.z);
 		if (s.damage > 0) {
-			double r = 0.45 + 0.6 * s.size;
-			for (LivingEntity v : this.victims(level, new AABB(at, at).inflate(r + 0.5, 0.5, r + 0.5).expandTowards(0, 2.4 * s.size, 0))) {
+			double r = 0.35 + 0.5 * size;
+			for (LivingEntity v : this.victims(level, new AABB(at, at).inflate(r + 0.5, 0.5, r + 0.5).expandTowards(0, 2.2 * size, 0))) {
 				double dx = v.getX() - at.x, dz = v.getZ() - at.z;
 				if (Math.sqrt(dx * dx + dz * dz) > r + v.getBbWidth() / 2) continue;
 				this.strike(level, v, s.damage);
@@ -1203,7 +1208,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		this.rune(level, at, 2.6, METEOR_FALL, RED);
 		double a = this.random.nextDouble() * Math.PI * 2;
 		Vec3 from = at.add(Math.cos(a) * 6, 24, Math.sin(a) * 6);
-		ColossusFx.create(level, Kind.METEOR, from, this.random.nextFloat() * 360, 0.85f + this.random.nextFloat() * 0.3f, METEOR_FALL)
+		ColossusFx.create(level, Kind.METEOR, from, this.random.nextFloat() * 360, 1.25f + this.random.nextFloat() * 0.35f, METEOR_FALL)
 				.motion(at.add(0, 0.8, 0).subtract(from).scale(1.0 / METEOR_FALL), 0).spawn();
 	}
 
@@ -1249,12 +1254,12 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.4f, 0.8f);
 		}
 		if (t == lift) {
-			this.held = ColossusFx.create(level, Kind.METEOR, this.position().add(0, 6.6, 0), yaw, 0.95f, toss - lift + 6)
-					.anchor(this, 6.6f, 0.3f).spawn();
+			this.held = ColossusFx.create(level, Kind.METEOR, this.position().add(0, 7.0, 0), yaw, 1.3f, toss - lift + 6)
+					.anchor(this, 7.0f, 0.3f).spawn();
 			this.playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 3.0f, 0.5f);
 		}
 		if (t == toss) {
-			Vec3 from = this.position().add(forward(yaw).scale(0.3)).add(0, 6.6, 0);
+			Vec3 from = this.position().add(forward(yaw).scale(0.3)).add(0, 7.0, 0);
 			if (this.held != null) {
 				this.held.discard();
 				this.held = null;
@@ -1265,7 +1270,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			Vec3 d = at.add(0, 0.8, 0).subtract(from);
 			int n = BOULDER_FLIGHT;
 			Vec3 v = new Vec3(d.x / n, (d.y + BOULDER_GRAVITY * n * (n - 1) / 2.0) / n, d.z / n);
-			ColossusFx.create(level, Kind.METEOR, from, yaw, 0.95f, n).motion(v, BOULDER_GRAVITY).spawn();
+			ColossusFx.create(level, Kind.METEOR, from, yaw, 1.3f, n).motion(v, BOULDER_GRAVITY).spawn();
 			this.falling.add(new Falling(at, n, true));
 			this.rune(level, at, 3.2, n, RED);
 			Cinema.shake(level, this.position(), 16, 0.35f, 8);
@@ -1280,7 +1285,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		int nova = BLEND + 62, start = BLEND + 12;
 		Vec3 core = this.position().add(coreOffset(this.aimYaw()));
 		if (t == start) {
-			this.vortexFx = ColossusFx.create(level, Kind.VORTEX, this.position(), 0, 1.0f, nova - start + 2).timer(nova - start).spawn();
+			this.vortexFx = ColossusFx.create(level, Kind.VORTEX, this.position(), 0, 1.4f, nova - start + 2).timer(nova - start).spawn();
 			this.rune(level, this.position(), 7, nova - start, RED);
 		}
 		if (t >= BLEND + 16 && t <= BLEND + 46 && (t - (BLEND + 16)) % 10 == 0) {
