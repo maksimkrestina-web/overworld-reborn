@@ -336,7 +336,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	/** Players, plus whatever else the boss is fighting. */
 	private boolean isVictim(Entity e) {
 		if (e == this || !e.isAlive()) return false;
-		if (e instanceof Player p) return !p.isSpectator();
+		if (e instanceof Player p) return !p.isSpectator() && !p.isCreative();
 		return e == this.getTarget();
 	}
 
@@ -358,7 +358,7 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	}
 
 	private void ring(ServerLevel level, Vec3 c, double radius, int color, float size) {
-		int points = Math.max(8, (int) (radius * 7));
+		int points = Math.max(10, (int) (radius * 4.5));
 		for (int i = 0; i < points; i++) {
 			double a = Math.PI * 2 * i / points;
 			Abilities.fx(level, Abilities.dust(color, size), c.x + Math.cos(a) * radius, c.y + 0.15, c.z + Math.sin(a) * radius, 1, 0.05, 0.02, 0.05, 0);
@@ -489,6 +489,10 @@ public class Colossus extends RebornBoss implements GeoEntity {
 		this.lastAttack = a;
 		this.attackTick = 0;
 		this.staggerAnimTicks = 0;
+		this.entityData.set(BEAM, (byte) BEAM_OFF);
+		this.leapTo = null;
+		this.cage = null;
+		this.chargeDir = null;
 		this.cooldowns[a.ordinal()] = (int) (a.cooldown * (this.phase() == 2 ? 0.55f : this.phase() == 1 ? 0.75f : 1.0f));
 		this.getNavigation().stop();
 		LivingEntity target = this.getTarget();
@@ -925,6 +929,11 @@ public class Colossus extends RebornBoss implements GeoEntity {
 			this.chargeHit.clear();
 		}
 		if (t < go || t >= stop || this.chargeDir == null) return;
+		if (!this.inArena(this.position().add(this.chargeDir.scale(1.5)))) {   // pull up at the edge of the arena
+			this.chargeDir = null;
+			this.setDeltaMovement(0, this.getDeltaMovement().y, 0);
+			return;
+		}
 		this.setDeltaMovement(this.chargeDir.x * 1.0, this.getDeltaMovement().y, this.chargeDir.z * 1.0);
 		Abilities.fx(level, Abilities.dust(PURPLE, 2.0f), this.getX(), this.getY() + 0.4, this.getZ(), 6, 0.8, 0.2, 0.8, 0);
 		if (t % 2 == 0) this.crystal(level, this.getX() - this.chargeDir.x * 2.5, this.getY(), this.getZ() - this.chargeDir.z * 2.5, 4, 0, 30);
