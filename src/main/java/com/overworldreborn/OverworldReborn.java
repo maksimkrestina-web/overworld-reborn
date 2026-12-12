@@ -1,5 +1,7 @@
 package com.overworldreborn;
 
+import com.overworldreborn.entity.fx.Cinema;
+import com.overworldreborn.entity.fx.FxTypes;
 import com.overworldreborn.registry.ModBlocks;
 import com.overworldreborn.registry.ModEntities;
 import com.overworldreborn.registry.ModFeatures;
@@ -23,6 +25,8 @@ public class OverworldReborn implements ModInitializer {
 		ModSounds.init();
 		ModBlocks.init();
 		ModEntities.init();
+		FxTypes.init();
+		Cinema.init();
 		ModItems.init();
 		ModFeatures.init();
 		LOGGER.info("Overworld Reborn loaded");
