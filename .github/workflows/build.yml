@@ -53,7 +53,7 @@ jobs:
         timeout-minutes: 20
         run: |
           sudo apt-get install -y -q xvfb libgl1-mesa-dri imagemagick > /dev/null 2>&1 || true
-          xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --stacktrace > shots.log 2>&1 || tail -120 shots.log
+          xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --stacktrace > shots.log 2>&1 || { grep -A40 "Client gametests failed" shots.log | head -60; }
           find . -path "*screenshots*" -name "*.png" | sort | while read f; do
             convert "$f" -resize 720x -quality 72 /tmp/s.jpg
             echo "@@SHOT $(basename "$f" .png)"
