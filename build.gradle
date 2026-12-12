@@ -13,6 +13,13 @@ repositories {
 	maven { url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/" }
 }
 
+sourceSets {
+	bosstest {
+		compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+		runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+	}
+}
+
 loom {
 	splitEnvironmentSourceSets()
 
@@ -21,6 +28,39 @@ loom {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
+		"overworld_reborn_bosstest" {
+			sourceSet sourceSets.bosstest
+		}
+	}
+
+	runs {
+		bossTest {
+			server()
+			source sourceSets.bosstest
+			runDir "build/bosstest"
+			ideConfigGenerated false
+		}
+	}
+}
+
+def bossTestDir = file("build/bosstest")
+
+tasks.matching { it.name == "runBossTest" }.configureEach {
+	doFirst {
+		bossTestDir.mkdirs()
+		new File(bossTestDir, "eula.txt").text = "eula=true\n"
+		new File(bossTestDir, "server.properties").text = ["level-type=minecraft\\:flat", "online-mode=false", "max-tick-time=-1",
+			"pause-when-empty-seconds=-1", "sync-chunk-writes=false", "view-distance=5", "simulation-distance=5"].join("\n") + "\n"
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "overworld_reborn_gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
 	}
 }
 
