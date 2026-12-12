@@ -2,7 +2,6 @@ package com.overworldreborn.entity;
 
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -646,16 +645,15 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	}
 
 	private void tickWaves(ServerLevel level) {
-		Iterator<Wave> it = this.waves.iterator();
-		while (it.hasNext()) {
-			Wave w = it.next();
+		// a copy: thorns can kill the boss in the middle of a hit, and its death clears the list
+		for (Wave w : List.copyOf(this.waves)) {
 			if (w.delay > 0) {
 				w.delay--;
 				continue;
 			}
 			w.radius += 0.55;
 			if (w.radius > 13) {
-				it.remove();
+				this.waves.remove(w);
 				continue;
 			}
 			this.ring(level, w.center, w.radius, PALE, 1.7f);
@@ -1022,15 +1020,13 @@ public class Colossus extends RebornBoss implements GeoEntity {
 	}
 
 	private void tickMeteors(ServerLevel level) {
-		Iterator<Meteor> it = this.meteors.iterator();
-		while (it.hasNext()) {
-			Meteor m = it.next();
+		for (Meteor m : List.copyOf(this.meteors)) {
 			if (m.ticks % 3 == 0) {
 				this.ring(level, m.at, 2.2, DANGER, 1.3f);
 				this.ring(level, m.at, 2.2 * m.ticks / METEOR_FALL, DANGER, 1.0f);
 			}
 			if (--m.ticks > 0) continue;
-			it.remove();
+			this.meteors.remove(m);
 			Abilities.fx(level, ParticleTypes.EXPLOSION, m.at.x, m.at.y + 0.5, m.at.z, 2, 0.6, 0.2, 0.6, 0);
 			Abilities.fx(level, Abilities.dust(PALE, 2.0f), m.at.x, m.at.y + 0.6, m.at.z, 24, 0.9, 0.5, 0.9, 0);
 			level.playSound(null, m.at.x, m.at.y, m.at.z, SoundEvents.AMETHYST_BLOCK_BREAK, net.minecraft.sounds.SoundSource.HOSTILE, 2.5f, 0.6f);
