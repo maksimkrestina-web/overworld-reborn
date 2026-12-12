@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "overworld_reborn_bosstest",
+  "version": "1.0.0",
+  "name": "Colossus fight test (dev only)",
+  "environment": "server",
+  "entrypoints": { "main": ["com.overworldreborn.bosstest.BossTest"] },
+  "depends": { "overworld_reborn": "*", "fabric-api": "*" }
+}
