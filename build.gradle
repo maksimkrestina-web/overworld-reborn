@@ -64,6 +64,10 @@ fabricApi {
 	}
 }
 
+loom.runs.matching { it.name == "clientGameTest" }.configureEach {
+	vmArg "-Dfabric.client.gametest.disableNetworkSynchronizer=true"
+}
+
 tasks.register("prodClient", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
 	jvmArgs.add("-Dfabric.client.gametest")
 }

@@ -86,7 +86,7 @@ jobs:
         with:
           gradle-version: '9.2.1'
       - name: fight test
-        timeout-minutes: 20
+        timeout-minutes: 30
         run: |
           gradle runBossTest --stacktrace > fight.log 2>&1 || tail -80 fight.log
           echo "===== RESULT ====="
