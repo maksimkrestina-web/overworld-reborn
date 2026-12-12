@@ -64,30 +64,34 @@ public class ShotTest implements FabricClientGameTest {
 				mc.options.gamma().set(0.8);
 			});
 
-			this.shoot(context, world, s("01_arena_overview", null, 12, 60, v(-17, 10, 3), v(0, 3, 0), 70, DUSK));
-			this.shoot(context, world, s("02_awakening", "INTRO", 12, 40, v(-8, 1.6, -7), v(0, 2.5, 0), 80, DUSK));
-			this.shoot(context, world, s("03_awakening_roar", "INTRO", 12, 97, v(-9, 2.0, 6), v(0, 4.5, 0), 80, DUSK));
-			this.shoot(context, world, s("04_stomp", "STOMP", 6, 30, v(-10, 2.5, -8), v(0, 1.5, 0), 75, NIGHT));
-			this.shoot(context, world, s("05_fissure", "WAVE", 12, 40, v(-9, 3.5, 6), v(7, 1.5, 0), 75, NIGHT));
-			this.shoot(context, world, s("06_beam", "BEAM", 14, 76, v(4, 2.5, -10), v(4, 4.5, 0), 75, NIGHT));
-			this.shoot(context, world, s("07_leap", "LEAP", 12, 28, v(-4, 2, -12), v(8, 5, 0), 75, DUSK));
-			this.shoot(context, world, s("08_leap_slam", "LEAP", 12, 41, v(-6, 2.5, -12), v(12, 2, 0), 75, DUSK));
-			this.shoot(context, world, s("09_starfall", "METEOR", 10, 42, v(-8, 2.0, -8), v(8, 8, 0), 80, NIGHT));
-			this.shoot(context, world, s("10_vortex", "VORTEX", 9, 66, v(-9, 2, 7), v(3, 3, 0), 75, NIGHT));
-			this.shoot(context, world, s("11_cage", "PRISON", 10, 50, v(2, 3, -10), v(10, 3, 0), 75, NIGHT));
-			this.shoot(context, world, s("12_boulder_lift", "BOULDER", 13, 34, v(-9, 2.5, 6), v(3, 5, 0), 75, DUSK));
-			this.shoot(context, world, s("13_boulder_throw", "BOULDER", 13, 52, v(-9, 2.5, 6), v(3, 5, 0), 75, DUSK));
+			this.shoot(context, world, s("00_icon_a", null, 12, 30, v(3.6, 4.0, 0.6), v(0, 3.9, 0), 42, NIGHT));
+			this.shoot(context, world, s("00_icon_b", null, 12, 30, v(3.0, 3.3, 2.3), v(0, 3.9, 0), 42, NIGHT));
+			this.shoot(context, world, s("00_icon_c", "INTRO", 12, 97, v(3.8, 4.4, 0.6), v(0, 4.4, 0), 45, DUSK));
+			this.shoot(context, world, s("01_arena_overview", null, 12, 60, v(10, 8, 8.4), v(0, 2.5, 0), 65, DUSK));
+			this.shoot(context, world, s("02_awakening", "INTRO", 12, 40, v(6, 1.2, -6.5), v(0, 2.2, 0), 65, DUSK));
+			this.shoot(context, world, s("03_awakening_roar", "INTRO", 12, 97, v(5.5, 1.0, 3.5), v(0, 4, 0), 65, DUSK));
+			this.shoot(context, world, s("04_stomp", "STOMP", 6, 30, v(8, 1.5, -7), v(0, 1.5, 0), 62, NIGHT));
+			this.shoot(context, world, s("05_fissure", "WAVE", 12, 40, v(-7, 3, 5), v(8, 1.5, 0), 62, NIGHT));
+			this.shoot(context, world, s("06_beam", "BEAM", 14, 76, v(3, 2.0, -9), v(3, 3.6, 0), 62, NIGHT));
+			this.shoot(context, world, s("07_leap", "LEAP", 12, 28, v(-1.7, 2.5, -9.8), v(5, 5, 0), 60, DUSK));
+			this.shoot(context, world, s("08_leap_slam", "LEAP", 12, 41, v(5, 2.5, -8.7), v(11, 1.5, 0), 60, DUSK));
+			this.shoot(context, world, s("09_starfall", "METEOR", 10, 42, v(-3, 1.8, -8), v(8, 7, 0), 62, NIGHT));
+			this.shoot(context, world, s("10_vortex", "VORTEX", 9, 66, v(2, 2, -9), v(7, 2.5, 0), 60, NIGHT));
+			this.shoot(context, world, s("11_cage", "PRISON", 10, 50, v(3, 2.5, -9), v(10, 2.5, 0), 55, NIGHT));
+			this.shoot(context, world, s("12_boulder_lift", "BOULDER", 13, 34, v(6, 1.2, -5), v(0, 4.5, 0), 65, DUSK));
+			this.shoot(context, world, s("13_boulder_throw", "BOULDER", 13, 52, v(-5, 2, -6), v(6, 5, 0), 62, DUSK));
 
 			this.phaseTwo(context, world);
 
-			this.shoot(context, world, s("16_crystal_forest", "FOREST", 9, 52, v(-16, 18, -4), v(2, 0, 0), 70, NIGHT));
-			this.shoot(context, world, s("17_spinning_beam", "SPIN", 14, 82, v(-12, 3, -4), v(0, 3.5, 0), 80, NIGHT));
-			this.shoot(context, world, s("18_charge", "CHARGE", 14, 20, v(-12, 2, -9), v(10, 2, 0), 75, DUSK));
-			this.shoot(context, world, s("19_shatter", "SHATTER", 4, 80, v(-15, 6, -9), v(0, 1, 0), 75, NIGHT));
+			this.shoot(context, world, s("16_crystal_forest", "FOREST", 9, 52, v(-11, 15, -3), v(2, 0, 0), 60, NIGHT));
+			this.shoot(context, world, s("17_spinning_beam", "SPIN", 14, 82, v(7, 1.5, -6.5), v(0, 3.5, 0), 65, NIGHT));
+			this.shoot(context, world, s("18_charge", "CHARGE", 14, 20, v(12, 1.8, 0), v(0, 2.5, 0), 65, DUSK));
+			this.shoot(context, world, s("19_shatter", "SHATTER", 4, 80, v(9, 3, -8), v(0, 1.5, 0), 62, NIGHT));
 
 			world.getServer().runCommand("time set " + DUSK);
 			world.getServer().runOnServer(s -> this.place(9));
-			this.camera(context, world, v(-9, 2.5, -8), v(0, 3, 0), 75);
+			context.runOnClient(mc -> mc.options.fov().set(60));
+			this.camera(context, world, v(7, 2, -6), v(0, 3, 0), 60);
 			this.holding(context, world, 100);
 			world.getServer().runOnServer(s -> this.boss.hurtServer(s.overworld(), s.overworld().damageSources().genericKill(), 1_000_000f));
 			context.waitTicks(60);
@@ -101,7 +105,8 @@ public class ShotTest implements FabricClientGameTest {
 	private void phaseTwo(ClientGameTestContext context, TestSingleplayerContext world) {
 		world.getServer().runCommand("time set " + NIGHT);
 		world.getServer().runOnServer(s -> this.place(12));
-		this.camera(context, world, v(-14, 6, 10), v(0, 3, 0), 70);
+		context.runOnClient(mc -> mc.options.fov().set(65));
+		this.camera(context, world, v(8, 1.5, -7), v(0, 3.5, 0), 65);
 		this.holding(context, world, 100);
 		world.getServer().runOnServer(s -> {
 			this.place(12);
@@ -109,7 +114,9 @@ public class ShotTest implements FabricClientGameTest {
 		});
 		this.holding(context, world, 38);
 		this.take(context, "14_phase_two_roar");
-		this.holding(context, world, 90);
+		context.runOnClient(mc -> mc.options.fov().set(60));
+		this.camera(context, world, v(8.4, 6, -10), v(0, 2.5, 0), 60);
+		this.holding(context, world, 80);
 		this.take(context, "15_pillars");
 	}
 
