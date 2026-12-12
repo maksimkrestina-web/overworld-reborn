@@ -1,13 +1,9 @@
 name: build
 on:
   push:
-  workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
-  build:
+  sources:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -18,22 +14,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
-      - name: build
-        run: gradle build --stacktrace 2>&1 | tee build.log
-      - name: check result
-        run: test -n "$(ls build/libs/*.jar 2>/dev/null | grep -v sources)"
-      - name: upload log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: build.log
-      - name: publish jar
-        if: success() && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Overworld Reborn (latest build)
-          make_latest: true
-          files: |
-            build/libs/overworld-reborn-*.jar
+      - name: decompile
+        run: gradle genSources --stacktrace > gen.log 2>&1 || tail -50 gen.log
+      - name: print
+        run: |
+          jar=$(find ~/.gradle .gradle -name "minecraft-*sources.jar" 2>/dev/null | grep -i merged | head -1)
+          echo "JAR $jar"
+          mkdir -p /tmp/src && cd /tmp/src && unzip -q -o "$jar"
+          for c in net/minecraft/client/Camera net/minecraft/world/entity/item/FallingBlockEntity \
+                   net/minecraft/client/renderer/entity/FallingBlockRenderer net/minecraft/client/renderer/SubmitNodeCollector \
+                   net/minecraft/client/renderer/entity/state/FallingBlockRenderState net/minecraft/client/renderer/entity/LightningBoltRenderer; do
+            echo "@@FILE $c"; cat $c.java | sed 's/^/@@ /'
+          done
+          for c in net/minecraft/client/gui/GuiGraphics net/minecraft/world/entity/Entity net/minecraft/client/renderer/GameRenderer net/minecraft/client/renderer/entity/EntityRenderer; do
+            echo "@@SIG $c"; grep -nE "^\s*(public|protected|private)[^=]*\(" $c.java | sed 's/^/@@ /'
+          done
+          echo "@@FIND rendertype"; grep -rlE "entityTranslucentEmissive|static RenderType eyes" net/minecraft | sed 's/^/@@ /'
+          f=$(grep -rlE "RenderType entityTranslucentEmissive" net/minecraft | head -1); grep -nE "public static RenderType" $f | sed 's/^/@@ /'
