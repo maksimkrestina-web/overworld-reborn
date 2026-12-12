@@ -90,6 +90,7 @@ final class ColossusCrystals {
 
 	/** {@code hurt} is called with the block space and the damage when a spike bursts out. */
 	void tick(ServerLevel level, AABB bossBox, int age, BiConsumer<AABB, Float> hurt) {
+		List<Growth> burst = new ArrayList<>();   // hurt afterwards: the damage may come back and clear these lists
 		Iterator<Growth> it = this.growing.iterator();
 		while (it.hasNext()) {
 			Growth g = it.next();
@@ -111,7 +112,7 @@ final class ColossusCrystals {
 			if (g.stage == STAGES.length) {
 				level.playSound(null, g.pos, ModSounds.CRYSTAL_GROW, SoundSource.HOSTILE, 0.8f, 0.8f + level.getRandom().nextFloat() * 0.4f);
 				Abilities.fx(level, ParticleTypes.END_ROD, g.pos.getX() + 0.5, g.pos.getY() + 0.8, g.pos.getZ() + 0.5, 3, 0.2, 0.3, 0.2, 0.04);
-				if (g.damage > 0) hurt.accept(new AABB(g.pos).inflate(0.4, 1.0, 0.4), g.damage);
+				if (g.damage > 0) burst.add(g);
 				this.standing.put(g.pos, g.life);
 				it.remove();
 			}
@@ -130,6 +131,7 @@ final class ColossusCrystals {
 		}
 
 		this.crush(level, bossBox);
+		for (Growth g : burst) hurt.accept(new AABB(g.pos).inflate(0.4, 1.0, 0.4), g.damage);
 	}
 
 	/** The boss smashes every bud and cluster it touches (its own and natural ones) and its own cage walls. */
