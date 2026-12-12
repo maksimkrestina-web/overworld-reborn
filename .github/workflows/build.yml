@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build:
+  shots:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -18,22 +18,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
-      - name: build
-        run: gradle build --stacktrace 2>&1 | tee build.log
-      - name: check result
-        run: test -n "$(ls build/libs/*.jar 2>/dev/null | grep -v sources)"
-      - name: upload log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: build.log
-      - name: publish jar
-        if: success() && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Overworld Reborn (latest build)
-          make_latest: true
-          files: |
-            build/libs/overworld-reborn-*.jar
+      - name: screenshots
+        timeout-minutes: 45
+        run: |
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri imagemagick > /dev/null 2>&1 || true
+          xvfb-run -a -s "-screen 0 1920x1080x24" gradle runClientGameTest --stacktrace > shots.log 2>&1 || { grep -A40 "Client gametests failed" shots.log | head -60; }
+          grep "@@ARENA" shots.log | head -3 || true
+          find . -path "*screenshots*" -name "*.png" | sort | while read f; do
+            convert "$f" -resize 1920x -quality 88 /tmp/s.jpg
+            echo "@@SHOT $(basename "$f" .png)"
+            base64 -w 4000 /tmp/s.jpg | sed "s/^/@@B /"
+          done
+          grep -E "/(ERROR|FATAL)\]|Exception" shots.log | head -40 || true

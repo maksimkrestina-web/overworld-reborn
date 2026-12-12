@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "overworld_reborn_gametest",
+  "version": "1.0.0",
+  "name": "Colossus screenshots (dev only)",
+  "environment": "*",
+  "entrypoints": { "fabric-client-gametest": ["com.overworldreborn.gametest.ShotTest"] }
+}
