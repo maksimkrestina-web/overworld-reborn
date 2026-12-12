@@ -77,14 +77,41 @@ def shake(start, end, bones, amount):
     return tweak
 
 
+def fists_up(bone, ch, v):
+    """The slam wind-up throws the arms far behind the back; held for long it reads as a tilted plank."""
+    if ch == "rotation" and bone.startswith("arm_"):
+        v[0] = max(v[0], -145.0)
+    if ch == "rotation" and bone.startswith("forearm_"):
+        v[0] = max(v[0], -12.0)
+    if ch == "rotation" and bone == "chest":
+        v[0] = max(v[0], -4.0)
+    return v
+
+
+def raised(bone, ch, t, v):
+    v = fists_up(bone, ch, v)
+    if ch == "rotation" and bone.startswith("shin_") and v[0] > 8:
+        v[0] = 8.0       # feet stay flat on the floor
+    return v
+
+
 def tucked_legs(bone, ch, t, v):
     """Knees up while in the air."""
+    v = fists_up(bone, ch, v)
     k = max(0.0, 1.0 - abs(t - 1.05) / 0.45)
     if ch == "rotation" and bone.startswith("leg_"):
         v[0] -= 45 * k
     if ch == "rotation" and bone.startswith("shin_"):
         v[0] += 70 * k
     return v
+
+
+def chain(*tweaks):
+    def tweak(bone, ch, t, v):
+        for f in tweaks:
+            v = f(bone, ch, t, v)
+        return v
+    return tweak
 
 
 def main():
@@ -98,7 +125,7 @@ def main():
                                         (1.6, "attack_slam", 1.2), (2.05, "attack_slam", 1.75), (2.6, *idle)], tucked_legs),
         # both arms to the sky, calling the crystals down
         "skyfall": build(anims, 3.5, [(0.0, *idle), (0.6, "attack_slam", 0.85), (2.7, "attack_slam", 0.85), (3.0, "roar", 0.8),
-                                      (3.5, *idle)], shake(0.7, 2.7, ("arm_l", "arm_r", "chest"), 2.5)),
+                                      (3.5, *idle)], chain(raised, shake(0.7, 2.7, ("arm_l", "arm_r", "chest"), 2.5))),
         # chest doors open and pull, then the arms rise and slam at 3.1 s
         "vortex": build(anims, 4.0, [(0.0, *idle), (0.7, "laser", 1.2), (2.4, "laser", 2.2), (2.85, "attack_slam", 0.85),
                                      (3.1, "attack_slam", 1.2), (3.45, "attack_slam", 1.75), (4.0, *idle)], shake(0.8, 2.4, ("chest", "waist"), 1.2)),
